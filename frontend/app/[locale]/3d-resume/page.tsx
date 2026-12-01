@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Loader2, Monitor, SkipForward } from 'lucide-react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import { syncThemeChrome } from '@/lib/theme-chrome';
 
 // Dynamic import for 3D components (no SSR)
 const World3D = dynamic(() => import('@/components/3d-resume/World3D'), {
@@ -74,6 +75,11 @@ export default function Resume3DPage() {
     const [introComplete, setIntroComplete] = useState(false);
     const [skipIntro, setSkipIntro] = useState(false);
     const [showUI, setShowUI] = useState(false);
+
+    // Keep browser chrome dark on the 3D space scene without overwriting theme cookie
+    useEffect(() => {
+        syncThemeChrome('dark', { updateDataset: false });
+    }, []);
 
     // Check localStorage for skip preference
     useEffect(() => {

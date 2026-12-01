@@ -203,7 +203,7 @@ export default function Hero() {
             </p>
 
             {/* CTAs */}
-            <div className="hero-actions flex flex-row gap-3.5 sm:gap-4 justify-center flex-wrap pointer-events-auto">
+            <div className="hero-actions flex flex-row gap-2 sm:gap-4 justify-center flex-nowrap sm:flex-wrap pointer-events-auto">
               <motion.a
                 href="#projects"
                 onClick={(e) => scrollToSection(e, '#projects')}

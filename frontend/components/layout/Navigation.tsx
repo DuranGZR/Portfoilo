@@ -7,6 +7,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import LanguageSwitcher from '@/components/widgets/LanguageSwitcher';
+import { syncThemeChrome } from '@/lib/theme-chrome';
 
 const navLinks = [
   { key: 'about', href: '#about' },
@@ -34,7 +35,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
     const nextTheme = theme === 'light' ? 'dark' : 'light';
     const root = document.documentElement;
     const applyTheme = () => {
-      root.dataset.heroTheme = nextTheme;
+      syncThemeChrome(nextTheme);
       document.cookie = `hero-theme=${nextTheme}; Path=/; Max-Age=31536000; SameSite=Lax`;
       setTheme(nextTheme);
     };
@@ -53,6 +54,11 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
     };
     void transition.finished.then(cleanup, cleanup);
   };
+
+  useEffect(() => {
+    if (!isPortfolio) return;
+    syncThemeChrome(theme);
+  }, [isPortfolio, theme]);
 
   useEffect(() => {
     let ticking = false;

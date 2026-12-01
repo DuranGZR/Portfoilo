@@ -554,10 +554,16 @@ export default function FloatingAIChat() {
     ? 'var(--hero-chat-message-mask, linear-gradient(to bottom, transparent 0%, black 16%, black 100%))'
     : undefined;
 
+  // Show welcome greeting in the same styled speech card until conversation begins
+  const displayMessages =
+    messages.length === 0
+      ? [{ id: 'welcome', role: 'assistant' as const, content: copy.welcomeSpeech }]
+      : messages;
+
   // Show only recent exchanges in the frameless air stream so screen stays clean, while keeping scrollability
   const lastAssistantIdx = (() => {
-    for (let i = messages.length - 1; i >= 0; i--) {
-      if (messages[i].role === 'assistant') return i;
+    for (let i = displayMessages.length - 1; i >= 0; i--) {
+      if (displayMessages[i].role === 'assistant') return i;
     }
     return -1;
   })();
@@ -774,10 +780,9 @@ export default function FloatingAIChat() {
                 maskImage: messagesFade,
                 WebkitMaskImage: messagesFade,
               }}
-              className="pointer-events-auto w-full min-h-0 overflow-y-auto overscroll-contain mascot-no-scrollbar flex flex-col gap-2.5 pt-2 pb-1.5 px-1"
+              className="pointer-events-auto w-full min-h-0 overflow-y-auto overscroll-contain mascot-no-scrollbar flex flex-col gap-2.5 pt-2 pb-2.5 px-1"
             >
-              {messages.length === 0 && <div className="chat-assistant-copy px-3"><ChatMessageContent content={speech?.id === 'welcome' ? copy.welcomeSpeech.slice(0, speech.cursor) : copy.welcomeSpeech} isStreaming={isSpeaking && speech?.id === 'welcome'} /></div>}
-              {messages.map((message, idx) => {
+              {displayMessages.map((message, idx) => {
                 const isUser = message.role === 'user';
                 const isLatestAssistant = !isUser && idx === lastAssistantIdx;
 

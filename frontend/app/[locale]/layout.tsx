@@ -124,6 +124,10 @@ export default async function LocaleLayout({
     return (
         <html lang={locale} data-hero-theme={heroTheme} className={`scroll-smooth ${fontVariables}`} suppressHydrationWarning>
             <head>
+                <meta
+                    name="theme-color"
+                    content={heroTheme === 'light' ? '#CDCDCD' : '#0E0E0E'}
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
