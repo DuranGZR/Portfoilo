@@ -117,6 +117,6 @@ npm run build
 
 ## Author & License
 
-**Duran Gezer** · [GitHub](https://github.com/DuranGZR) · [LinkedIn](https://linkedin.com/in/durangezer)
+**Duran Gezer** · [GitHub](https://github.com/DuranGZR) · [LinkedIn](https://linkedin.com/in/durangzr)
 
 MIT License © 2024–2026 Duran Gezer
