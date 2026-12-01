@@ -27,11 +27,11 @@ const Environment3D = memo(function Environment3D() {
         const colors = new Float32Array(count * 3);
 
         const nebulaColors = [
-            new THREE.Color('#2a0a4e'),
-            new THREE.Color('#0a2a5e'),
-            new THREE.Color('#4a1a4e'),
-            new THREE.Color('#1a3a6e'),
-            new THREE.Color('#0a4a6e'),
+            new THREE.Color('#0E0E0E'),
+            new THREE.Color('#232323'),
+            new THREE.Color('#636363'),
+            new THREE.Color('#232323'),
+            new THREE.Color('#0E0E0E'),
         ];
 
         for (let i = 0; i < count; i++) {
@@ -89,11 +89,11 @@ const Environment3D = memo(function Environment3D() {
         const colors = new Float32Array(count * 3);
 
         const starColors = [
-            new THREE.Color('#ffffff'),
-            new THREE.Color('#fff5e0'),
-            new THREE.Color('#e0e8ff'),
-            new THREE.Color('#ffd4a8'),
-            new THREE.Color('#a8d4ff'),
+            new THREE.Color('#CDCDCD'),
+            new THREE.Color('#CDCDCD'),
+            new THREE.Color('#636363'),
+            new THREE.Color('#CDCDCD'),
+            new THREE.Color('#636363'),
         ];
 
         for (let i = 0; i < count; i++) {
@@ -116,7 +116,7 @@ const Environment3D = memo(function Environment3D() {
 
     return (
         <>
-            <color attach="background" args={['#020209']} />
+            <color attach="background" args={['#0E0E0E']} />
 
             {/* Single unified star field instead of 3 overlapping heavy shader passes */}
             <Stars
@@ -185,8 +185,8 @@ const Environment3D = memo(function Environment3D() {
             <RingedPlanet
                 position={[140, -20, -160]}
                 size={12}
-                color="#c9a962"
-                ringColor="#d4c4a0"
+                color="#636363"
+                ringColor="#CDCDCD"
             />
 
             <GasGiant position={[-120, 40, -180]} size={15} />
@@ -194,34 +194,34 @@ const Environment3D = memo(function Environment3D() {
             <RealisticPlanet
                 position={[-280, 30, -100]}
                 size={8}
-                color="#c1440e"
+                color="#232323"
                 hasAtmosphere
-                atmosphereColor="#ff6b4a"
+                atmosphereColor="#636363"
             />
 
             <RealisticPlanet
                 position={[320, 50, -80]}
                 size={10}
-                color="#1e4d6e"
+                color="#636363"
                 hasAtmosphere
-                atmosphereColor="#5ea8d4"
+                atmosphereColor="#CDCDCD"
             />
 
             <RealisticPlanet
                 position={[-50, 150, -300]}
                 size={11}
-                color="#5a4a7a"
+                color="#232323"
                 hasAtmosphere
-                atmosphereColor="#8a7aaa"
+                atmosphereColor="#636363"
             />
 
-            <RealisticPlanet position={[80, -100, -200]} size={5} color="#6a6a6a" />
+            <RealisticPlanet position={[80, -100, -200]} size={5} color="#636363" />
 
             <RingedPlanet
                 position={[-300, 20, 200]}
                 size={10}
-                color="#7a8a9a"
-                ringColor="#a0b0c0"
+                color="#636363"
+                ringColor="#CDCDCD"
             />
         </>
     );
@@ -234,15 +234,15 @@ function RealisticSun({ position, size }: { position: [number, number, number]; 
         <group position={position}>
             <mesh>
                 <sphereGeometry args={[size, 20, 20]} />
-                <meshBasicMaterial color="#fffff8" />
+                <meshBasicMaterial color="#CDCDCD" />
             </mesh>
             <mesh>
                 <sphereGeometry args={[size * 1.35, 16, 16]} />
-                <meshBasicMaterial color="#fff8e0" transparent opacity={0.45} depthWrite={false} />
+                <meshBasicMaterial color="#CDCDCD" transparent opacity={0.45} depthWrite={false} />
             </mesh>
             <mesh>
                 <sphereGeometry args={[size * 2.1, 16, 16]} />
-                <meshBasicMaterial color="#ffeecc" transparent opacity={0.16} depthWrite={false} />
+                <meshBasicMaterial color="#636363" transparent opacity={0.16} depthWrite={false} />
             </mesh>
         </group>
     );
@@ -253,7 +253,7 @@ function RealisticPlanet({
     size,
     color,
     hasAtmosphere = false,
-    atmosphereColor = '#ffffff',
+    atmosphereColor = '#CDCDCD',
 }: {
     position: [number, number, number];
     size: number;
@@ -328,11 +328,11 @@ function GasGiant({ position, size }: { position: [number, number, number]; size
         <group position={position}>
             <mesh>
                 <sphereGeometry args={[size, 24, 24]} />
-                <meshStandardMaterial color="#c4a574" metalness={0.05} roughness={0.82} />
+                <meshStandardMaterial color="#636363" metalness={0.05} roughness={0.82} />
             </mesh>
             <mesh>
                 <sphereGeometry args={[size * 1.05, 18, 18]} />
-                <meshBasicMaterial color="#e8d4a8" transparent opacity={0.08} depthWrite={false} />
+                <meshBasicMaterial color="#CDCDCD" transparent opacity={0.08} depthWrite={false} />
             </mesh>
         </group>
     );

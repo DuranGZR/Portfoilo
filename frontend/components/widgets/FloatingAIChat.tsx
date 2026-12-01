@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useLayoutEffect, useCallback, useSyncExternalStore } from 'react';
+import { useState, useRef, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import {
   motion,
@@ -20,8 +20,6 @@ import { getPageScale } from '@/lib/page-scale';
 import { useChat } from '@/components/ai/ChatProvider';
 import ChatFeedback from '@/components/ai/ChatFeedback';
 import ChatMessageContent from '@/components/ui/ChatMessageContent';
-import HeroWritingArm from '@/components/sections/Hero/HeroWritingArm';
-import { HERO_INTRO_READY, isAtHeroStart, playHeroIntro } from '@/components/sections/Hero/heroIntro';
 import VisorPodMascot, { type MascotMood } from '@/components/widgets/Mascot/VisorPodMascot';
 import {
   playSyllableBlip,
@@ -29,135 +27,71 @@ import {
   playSendBlip,
 } from '@/components/widgets/Mascot/botVoice';
 
-type SectionKey =
-  | 'hero'
-  | 'about'
-  | 'projects'
-  | 'skills'
-  | 'experience'
-  | 'thinking'
-  | 'ai-assistant';
-
-type CornerKey = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
-
-const SECTION_ORDER: SectionKey[] = [
-  'hero',
-  'about',
-  'projects',
-  'skills',
-  'experience',
-  'thinking',
-  'ai-assistant',
-];
-
-const SECTION_CORNER_MAP: Record<SectionKey, CornerKey> = {
-  hero: 'bottom-right',
-  about: 'bottom-left',
-  projects: 'top-right',
-  skills: 'top-left',
-  experience: 'bottom-right',
-  thinking: 'bottom-left',
-  'ai-assistant': 'top-right',
-};
-
-const SECTION_LINES: Record<'tr' | 'en', Record<SectionKey, string>> = {
-  tr: {
-    hero: "Hoş geldin! Ben Duran'ın asistanıyım 👋",
-    about: "Duran'ı yakından tanımak istersen buradayım 😊",
-    projects: 'Duran’ın projelerine buradan göz atabilirsin.',
-    skills: 'Mutfaktaki teknolojilere göz atmayı unutma 🛠️',
-    experience: 'Eğitim ve sertifikalara da bir bak derim 🎓',
-    thinking: 'Problemlere nasıl yaklaştığı tam burada 🧠',
-    'ai-assistant': 'Burası benim mekanım, hadi konuşalım! 😄',
-  },
-  en: {
-    hero: "Welcome! I'm Duran's assistant 👋",
-    about: "I'm right here if you want to know Duran better 😊",
-    projects: "Take a look at Duran’s projects here.",
-    skills: 'Take a peek at the tech stack here 🛠️',
-    experience: 'Check out the uni courses & certs too 🎓',
-    thinking: 'How he approaches problems is right here 🧠',
-    'ai-assistant': 'Welcome to my turf—let’s chat! 😄',
-  },
-};
-
 const UI_COPY = {
   tr: {
+    greeting: "Merhaba, ben Duran Gezer'in yapay zeka asistanıyım.",
     welcomeSpeech:
-      "Selam! Duran’ın projeleri, eğitimi, kullandığı teknolojiler veya CV’si hakkında sorabilirsin.",
-    statusIdle: 'Yazışmaya hazır',
+      "Hoş geldiniz. Duran Gezer'in projeleri, eğitimi, teknik yetkinlikleri veya özgeçmişi hakkında sorularınızı paylaşabilirsiniz.",
+    statusIdle: 'Yanıta hazır',
     statusReading: 'Yazıyorsunuz…',
-    statusThinking: 'Düşünüyor...',
-    statusSpeaking: 'Konuşuyor…',
-    statusHappy: 'Selam! 👋',
+    statusThinking: 'Yanıt hazırlanıyor...',
+    statusSpeaking: 'Yanıtlıyor…',
+    statusHappy: 'Hazır',
     statusError: 'Yanıt alınamadı',
-    inputPlaceholder: 'Duran hakkında bir soru…',
+    inputPlaceholder: 'Duran Gezer hakkında bir soru yazın…',
     send: 'Gönder',
     clearChat: 'Sohbeti sıfırla',
     muteToggle: 'Maskot sesini aç/kapat',
     closeChat: 'Sohbeti kapat',
     closeGreeting: 'Mesajı kapat',
-    openChat: 'AI Asistan ile konuş',
+    openChat: 'AI Asistan ile görüşün',
   },
   en: {
+    greeting: "Hello. I am Duran Gezer's AI assistant.",
     welcomeSpeech:
-      "Hi! Ask about Duran’s projects, education, technologies or CV.",
-    statusIdle: 'Ready to chat',
-    statusReading: 'You’re typing…',
-    statusThinking: 'Thinking...',
-    statusSpeaking: 'Speaking…',
-    statusHappy: 'Hello! 👋',
+      "Welcome. You may inquire about Duran Gezer's projects, education, technical capabilities, or resume.",
+    statusIdle: 'Ready to assist',
+    statusReading: 'Typing…',
+    statusThinking: 'Preparing response...',
+    statusSpeaking: 'Responding…',
+    statusHappy: 'Ready',
     statusError: 'No response',
-    inputPlaceholder: 'Ask about Duran…',
+    inputPlaceholder: 'Enter a question about Duran Gezer…',
     send: 'Send',
     clearChat: 'Reset chat',
     muteToggle: 'Toggle mascot sounds',
     closeChat: 'Close chat',
     closeGreeting: 'Dismiss message',
-    openChat: 'Talk to AI Assistant',
+    openChat: 'Consult AI Assistant',
   },
 } as const;
 
 const POD_WIDTH = 74;
-const POD_HEIGHT = 67;
+const POD_HEIGHT = 74;
 const subscribeToNothing = () => () => {};
 
-function computeCornerCoords(
-  corner: CornerKey,
+function computeBottomRightCoords(
   vw: number,
   vh: number
 ): { x: number; y: number } {
   const isMobile = window.innerWidth < 640;
   const marginX = isMobile ? 14 : 24;
-  const marginBottom =
-    corner === 'bottom-left'
-      ? isMobile
-        ? 48
-        : 54
-      : isMobile
-        ? 16
-        : 24;
-  const marginTop = isMobile ? 74 : 84;
+  const marginBottom = isMobile ? 16 : 24;
 
-  const x = corner.endsWith('right') ? vw - POD_WIDTH - marginX : marginX;
-  const y = corner.startsWith('bottom') ? vh - POD_HEIGHT - marginBottom : marginTop;
-  return { x, y };
+  return {
+    x: vw - POD_WIDTH - marginX,
+    y: vh - POD_HEIGHT - marginBottom,
+  };
 }
 
 export default function FloatingAIChat() {
   const rawLocale = useLocale();
   const locale = rawLocale === 'en' ? 'en' : 'tr';
   const copy = UI_COPY[locale];
-  const lines = SECTION_LINES[locale];
   const prefersReducedMotion = useReducedMotion();
 
   const [viewport, setViewport] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [hasEntered, setHasEntered] = useState(false);
-  const [isWritingIntro, setIsWritingIntro] = useState(false);
-  const [activeSection, setActiveSection] = useState<SectionKey>('hero');
-  const [activeCorner, setActiveCorner] = useState<CornerKey>('bottom-right');
-  const [isFlying, setIsFlying] = useState(false);
-  const [flightLean, setFlightLean] = useState(0);
   const [showBubble, setShowBubble] = useState(false);
   const [isPodOrBubbleHovered, setIsPodOrBubbleHovered] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -192,11 +126,7 @@ export default function FloatingAIChat() {
   const inputRef = useRef<HTMLInputElement>(null);
   const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transientMoodTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const flightLandTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const leanResetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bubbleAutoHideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const activeSectionRef = useRef<SectionKey>('hero');
-  const activeCornerRef = useRef<CornerKey>('bottom-right');
   const isMutedRef = useRef(false);
 
   // Persist voice mute preference
@@ -261,60 +191,34 @@ export default function FloatingAIChat() {
     };
   }, []);
 
-  // Broadcast active corner so BackToTop never overlaps
+  // Broadcast bottom-right position so BackToTop never overlaps
   useEffect(() => {
-    const occupiedCorner = isOpen
-      ? activeCorner.endsWith('right')
-        ? 'bottom-right'
-        : 'bottom-left'
-      : activeCorner;
-
     window.dispatchEvent(
       new CustomEvent('mascot-corner-change', {
-        detail: { corner: occupiedCorner },
+        detail: { corner: 'bottom-right' },
       })
     );
-  }, [activeCorner, isOpen]);
+  }, []);
 
-  // The home page entrance writes the hero's two lines before docking.
+  // Dock calmly in the bottom-right corner without any flying/writing opening choreography.
   useEffect(() => {
-    const enter = () => {
+    const enterTimer = setTimeout(() => {
       setHasEntered(true);
       flashMood('greeting', 1800);
-    };
-    const enterTimer = setTimeout(enter, 2150);
-    const startHeroIntro = () => {
-      if (!document.getElementById('hero') || !isAtHeroStart()) return;
-      clearTimeout(enterTimer);
-      setIsWritingIntro(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      enter();
-    };
-
-    window.addEventListener(HERO_INTRO_READY, startHeroIntro);
-    startHeroIntro();
+    }, 350);
     const firstBubbleTimer = setTimeout(() => {
       setShowBubble(true);
-    }, 2600);
+    }, 2050);
 
     return () => {
-      window.removeEventListener(HERO_INTRO_READY, startHeroIntro);
       clearTimeout(enterTimer);
       clearTimeout(firstBubbleTimer);
     };
   }, [flashMood]);
 
   const isPodVisible = hasEntered && viewport.w > 0 && !isOpen;
-  useLayoutEffect(() => {
-    if (!isWritingIntro || !isPodVisible || !closedPodRef.current) return;
-    return playHeroIntro(
-      closedPodRef.current,
-      () => flashMood('happy', 720),
-      () => setIsWritingIntro(false),
-      () => !isMutedRef.current
-    );
-  }, [flashMood, isWritingIntro, isPodVisible]);
 
-  // Auto-hide tiny section bubble softly
+  // Auto-hide greeting bubble softly
   useEffect(() => {
     if (!showBubble || isPodOrBubbleHovered || isOpen) {
       if (bubbleAutoHideTimeoutRef.current) {
@@ -323,111 +227,22 @@ export default function FloatingAIChat() {
       return;
     }
 
-    const hideDelay = activeSection === 'hero' ? 7500 : 4800;
     bubbleAutoHideTimeoutRef.current = setTimeout(() => {
       setShowBubble(false);
-    }, hideDelay);
+    }, 7500);
 
     return () => {
       if (bubbleAutoHideTimeoutRef.current) {
         clearTimeout(bubbleAutoHideTimeoutRef.current);
       }
     };
-  }, [showBubble, isPodOrBubbleHovered, isOpen, activeSection]);
-
-  // Smooth scroll-spy across all 7 sections
-  useEffect(() => {
-    if (!hasEntered || isWritingIntro) return;
-
-    let rafId: number | null = null;
-    let settleTimer: ReturnType<typeof setTimeout> | null = null;
-    let candidateSection: SectionKey = activeSectionRef.current;
-
-    const detectSection = (): SectionKey => {
-      if (window.scrollY < 220) return 'hero';
-
-      const probeY = window.innerHeight * 0.45;
-      for (const secId of SECTION_ORDER) {
-        if (secId === 'hero') continue;
-        const el = document.getElementById(secId);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom >= probeY) {
-          return secId;
-        }
-      }
-      return activeSectionRef.current;
-    };
-
-    const moveToSection = (nextSection: SectionKey) => {
-      if (nextSection === activeSectionRef.current) return;
-
-      const prevCorner = activeCornerRef.current;
-      const nextCorner = SECTION_CORNER_MAP[nextSection];
-
-      activeSectionRef.current = nextSection;
-      activeCornerRef.current = nextCorner;
-
-      const goingRight = nextCorner.endsWith('right') && prevCorner.endsWith('left');
-      const goingLeft = nextCorner.endsWith('left') && prevCorner.endsWith('right');
-      const lean = prefersReducedMotion ? 0 : goingRight ? 7 : goingLeft ? -7 : 0;
-
-      setShowBubble(false);
-      setIsFlying(true);
-      setFlightLean(lean);
-      setActiveSection(nextSection);
-      setActiveCorner(nextCorner);
-
-      if (leanResetTimeoutRef.current) clearTimeout(leanResetTimeoutRef.current);
-      if (flightLandTimeoutRef.current) clearTimeout(flightLandTimeoutRef.current);
-
-      leanResetTimeoutRef.current = setTimeout(() => {
-        setFlightLean(0);
-      }, 520);
-
-      flightLandTimeoutRef.current = setTimeout(
-        () => {
-          setIsFlying(false);
-          flashMood('greeting', 1200);
-          setShowBubble(true);
-        },
-        prefersReducedMotion ? 80 : 880
-      );
-    };
-
-    const handleScroll = () => {
-      if (isOpen) return;
-      if (rafId !== null) return;
-
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        const detected = detectSection();
-        if (detected !== candidateSection) {
-          candidateSection = detected;
-          if (settleTimer) clearTimeout(settleTimer);
-          settleTimer = setTimeout(() => {
-            moveToSection(detected);
-          }, 190);
-        }
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
-      if (settleTimer) clearTimeout(settleTimer);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [hasEntered, isOpen, isWritingIntro, prefersReducedMotion, flashMood]);
+  }, [showBubble, isPodOrBubbleHovered, isOpen]);
 
   // Cleanup all timers on unmount
   useEffect(() => {
     return () => {
       if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
       if (transientMoodTimeoutRef.current) clearTimeout(transientMoodTimeoutRef.current);
-      if (flightLandTimeoutRef.current) clearTimeout(flightLandTimeoutRef.current);
-      if (leanResetTimeoutRef.current) clearTimeout(leanResetTimeoutRef.current);
       if (bubbleAutoHideTimeoutRef.current) clearTimeout(bubbleAutoHideTimeoutRef.current);
     };
   }, []);
@@ -698,7 +513,6 @@ export default function FloatingAIChat() {
   };
 
   const handleOpenChat = () => {
-    setIsWritingIntro(false);
     setShowBubble(false);
     if (!isMutedRef.current) {
       playWakeChime();
@@ -726,13 +540,13 @@ export default function FloatingAIChat() {
   const activeMood: MascotMood = error ? 'error' : isLoading ? 'thinking' : isSpeaking ? 'speaking' : isUserTyping ? 'user-typing' : transientMood || 'idle';
   const statusText = error ? copy.statusError : isLoading ? copy.statusThinking : isSpeaking ? copy.statusSpeaking : isUserTyping ? copy.statusReading : copy.statusIdle;
 
-  const isRightSide = activeCorner.endsWith('right');
-  const podFacing: 'left' | 'right' = isRightSide ? 'left' : 'right';
-  const currentLine = lines[activeSection];
-  const isBubbleVisible = !isWritingIntro && !isFlying && (showBubble || isPodOrBubbleHovered);
+  const isRightSide = true;
+  const podFacing: 'left' | 'right' = 'left';
+  const currentLine = copy.greeting;
+  const isBubbleVisible = showBubble || isPodOrBubbleHovered;
   const targetCoords =
     viewport.w > 0
-      ? computeCornerCoords(activeCorner, viewport.w, viewport.h)
+      ? computeBottomRightCoords(viewport.w, viewport.h)
       : null;
 
   const isMobileViewport = viewport.w > 0 && window.innerWidth < 640;
@@ -758,46 +572,25 @@ export default function FloatingAIChat() {
       data-portfolio-chat
       className="fixed inset-0 z-[70] pointer-events-none overflow-hidden"
     >
-      {/* 1. CLOSED ROAMING STATE: Silky 3D Corner-Gliding Mascot + Tiny 1-Line Bubble */}
+      {/* 1. CLOSED DOCKED STATE: Fixed Bottom-Right Mascot + Tiny 1-Line Bubble */}
       {isPodVisible && targetCoords && (
         <motion.div
           ref={closedPodRef}
-          initial={isWritingIntro || prefersReducedMotion ? false : {
+          initial={prefersReducedMotion ? false : {
             x: targetCoords.x,
-            y: targetCoords.y + 80,
+            y: targetCoords.y,
             opacity: 0,
-            scale: 0.86,
-            rotate: 0,
+            scale: 0.94,
           }}
           animate={{
             x: targetCoords.x,
             y: targetCoords.y,
             opacity: 1,
             scale: 1,
-            rotate: flightLean,
           }}
           transition={{
-            x: {
-              type: 'spring',
-              stiffness: 38,
-              damping: 14.5,
-              mass: 1.08,
-              restDelta: 0.5,
-            },
-            y: {
-              type: 'spring',
-              stiffness: 38,
-              damping: 14.5,
-              mass: 1.08,
-              restDelta: 0.5,
-            },
-            rotate: {
-              type: 'spring',
-              stiffness: 85,
-              damping: 18,
-            },
-            opacity: { duration: 0.45, ease: 'easeOut' },
-            scale: { duration: 0.45, ease: 'easeOut' },
+            opacity: { duration: 0.4, ease: 'easeOut' },
+            scale: { duration: 0.4, ease: 'easeOut' },
           }}
           style={{
             width: POD_WIDTH,
@@ -811,7 +604,7 @@ export default function FloatingAIChat() {
           <AnimatePresence mode="wait">
             {isBubbleVisible && (
               <motion.div
-                key={`${activeSection}-${activeCorner}`}
+                key="bottom-right-greeting"
                 initial={{
                   opacity: 0,
                   x: isRightSide ? 10 : -10,
@@ -839,18 +632,18 @@ export default function FloatingAIChat() {
                 }}
                 style={{
                   boxShadow:
-                    'var(--hero-chat-shadow, 0 4px 12px rgba(0, 0, 0, 0.25))',
+                    'var(--hero-chat-shadow, 0 4px 12px rgba(14, 14, 14, 0.35))',
                 }}
                 className={`chat-greeting chat-accent-surface group/bubble absolute top-1/2 -translate-y-1/2 ${
                   isRightSide ? 'right-full mr-3' : 'left-full ml-3'
-                } w-max max-w-[185px] sm:max-w-[215px] bg-gradient-to-br from-[#242f38]/95 to-[#171e25]/96 hover:from-[#2b3843]/98 hover:to-[#1b232c]/98 backdrop-blur-xl border border-[#9ec3d0]/42 hover:border-[#bee2ef]/65 rounded-xl px-3 py-2 transition-colors cursor-pointer`}
+                } w-max max-w-[185px] sm:max-w-[215px] bg-[#232323]/95 hover:bg-[#232323] backdrop-blur-xl border border-[#636363]/55 hover:border-[#CDCDCD]/65 rounded-xl px-3 py-2 transition-colors cursor-pointer`}
               >
                 <span
                   aria-hidden="true"
-                  className={`chat-tail absolute top-1/2 -translate-y-1/2 w-2 h-2 rotate-45 bg-[#1d262e] ${
+                  className={`chat-tail absolute top-1/2 -translate-y-1/2 w-2 h-2 rotate-45 bg-[#232323] ${
                     isRightSide
-                      ? '-right-[5px] border-t border-r border-[#9ec3d0]/42'
-                      : '-left-[5px] border-b border-l border-[#9ec3d0]/42'
+                      ? '-right-[5px] border-t border-r border-[#636363]/55'
+                      : '-left-[5px] border-b border-l border-[#636363]/55'
                   }`}
                 />
 
@@ -858,12 +651,12 @@ export default function FloatingAIChat() {
                   type="button"
                   onClick={handleDismissBubble}
                   aria-label={copy.closeGreeting}
-                  className="opacity-0 group-hover/bubble:opacity-100 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#1a222a] border border-[#9ec3d0]/40 flex items-center justify-center text-[#b8dce8] hover:text-white transition-opacity"
+                  className="opacity-0 group-hover/bubble:opacity-100 absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#0E0E0E] border border-[#636363]/60 flex items-center justify-center text-[#CDCDCD]/80 hover:text-[#CDCDCD] transition-opacity"
                 >
                   <X className="w-2.5 h-2.5" />
                 </button>
 
-                <p className="text-[11.5px] sm:text-[12px] font-medium text-[#f3f8fb] leading-[1.35]">
+                <p className="text-[11.5px] sm:text-[12px] font-medium text-[#CDCDCD] leading-[1.35]">
                   {currentLine}
                 </p>
               </motion.div>
@@ -871,15 +664,12 @@ export default function FloatingAIChat() {
           </AnimatePresence>
 
           <div className="hero-mascot-stage relative">
-            {isWritingIntro && <HeroWritingArm />}
             <VisorPodMascot
               size="lg"
               mood={activeMood}
-              facing={isWritingIntro ? 'right' : podFacing}
-              isFlying={isFlying || isWritingIntro}
-              isIntroducing={isWritingIntro}
-              enableCursorTracking={!isWritingIntro}
-              showShadow={!isWritingIntro}
+              facing={podFacing}
+              enableCursorTracking={true}
+              showShadow={true}
               onClick={handleOpenChat}
               ariaLabel={copy.openChat}
             />
@@ -914,24 +704,24 @@ export default function FloatingAIChat() {
             >
             {/* A. Floating Mini Status & Controls Pill */}
             <div
-              className="chat-status chat-accent-surface pointer-events-auto inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#172028]/88 backdrop-blur-xl border border-[#9ec3d0]/32 shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
+              className="chat-status chat-accent-surface pointer-events-auto inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#232323]/92 backdrop-blur-xl border border-[#636363]/50 shadow-[0_8px_24px_rgba(14,14,14,0.65)]"
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   activeMood === 'error'
-                    ? 'bg-amber-400'
+                    ? 'bg-[#636363]'
                     : activeMood === 'speaking' ||
                         activeMood === 'thinking' ||
                         activeMood === 'user-typing'
-                      ? 'bg-[#d6f3fc] portfolio-light:bg-ink-accent'
-                      : 'bg-[#9ec3d0] portfolio-light:bg-ink-accent'
+                      ? 'bg-[#CDCDCD] portfolio-light:bg-ink-accent'
+                      : 'bg-[#636363] portfolio-light:bg-ink-accent'
                 }`}
               />
-              <span className="chat-status-copy text-[11px] font-medium text-[#bed9e4] pr-1 select-none">
+              <span className="chat-status-copy text-[11px] font-medium text-[#CDCDCD]/85 pr-1 select-none">
                 {statusText}
               </span>
 
-              <div className="h-3 w-px bg-[#9ec3d0]/20" />
+              <div className="h-3 w-px bg-[#636363]/40" />
 
               <button
                 type="button"
@@ -940,8 +730,8 @@ export default function FloatingAIChat() {
                 aria-label={copy.muteToggle}
                 className={`p-1 rounded-full transition-colors ${
                   isMuted
-                    ? 'text-[#8ea8b4]/55 hover:text-[#f3f8fb]'
-                    : 'text-[#d0eef8] hover:text-white bg-[#9ec3d0]/12'
+                    ? 'text-[#636363] hover:text-[#CDCDCD]'
+                    : 'text-[#CDCDCD] hover:text-[#CDCDCD] bg-[#636363]/25'
                 }`}
               >
                 {isMuted ? (
@@ -957,7 +747,7 @@ export default function FloatingAIChat() {
                 disabled={isResetting}
                 title={copy.clearChat}
                 aria-label={copy.clearChat}
-                className="p-1 rounded-full text-[#9ebbc7]/70 hover:text-[#f3f8fb] transition-colors"
+                className="p-1 rounded-full text-[#CDCDCD]/70 hover:text-[#CDCDCD] transition-colors"
               >
                 <RotateCcw className="w-3 h-3" />
               </button>
@@ -967,7 +757,7 @@ export default function FloatingAIChat() {
                 onClick={handleCloseChat}
                 title={copy.closeChat}
                 aria-label={copy.closeChat}
-                className="p-1 rounded-full text-[#9ebbc7]/70 hover:text-[#f3f8fb] transition-colors"
+                className="p-1 rounded-full text-[#CDCDCD]/70 hover:text-[#CDCDCD] transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1013,17 +803,17 @@ export default function FloatingAIChat() {
                       style={
                         isUser
                           ? {
-                              boxShadow: 'var(--hero-chat-shadow, 0 10px 26px rgba(0, 0, 0, 0.55))',
+                              boxShadow: 'var(--hero-chat-shadow, 0 10px 26px rgba(14, 14, 14, 0.55))',
                             }
                           : {
                               boxShadow:
-                                'var(--hero-chat-shadow, 0 14px 36px rgba(0, 0, 0, 0.76), 0 0 24px rgba(138, 184, 198, 0.14), inset 0 1px 0 rgba(224, 244, 252, 0.22))',
+                                'var(--hero-chat-shadow, 0 14px 36px rgba(14, 14, 14, 0.76), 0 0 24px rgba(99, 99, 99, 0.16), inset 0 1px 0 rgba(205, 205, 205, 0.16))',
                             }
                       }
                       className={`relative max-w-[88%] px-4 py-2.5 rounded-2xl text-[12.5px] sm:text-[13px] leading-[1.48] ${
                         isUser
-                          ? 'chat-user-bubble bg-gradient-to-br from-[#9abcc8]/95 to-[#6b848d]/95 text-[#090c10] font-medium backdrop-blur-xl'
-                          : 'chat-accent-surface bg-gradient-to-br from-[#232e38]/95 to-[#151c23]/97 text-[#f2f7fa] border border-[#9ec3d0]/40 backdrop-blur-2xl'
+                          ? 'chat-user-bubble bg-[#CDCDCD] text-[#0E0E0E] font-medium backdrop-blur-xl'
+                          : 'chat-accent-surface bg-[#232323]/96 text-[#CDCDCD] border border-[#636363]/55 backdrop-blur-2xl'
                       }`}
                     >
                       {/* Speech Pointer Tail Connecting Latest Bubble Directly To Mascot Below! */}
@@ -1032,7 +822,7 @@ export default function FloatingAIChat() {
                           aria-hidden="true"
                           className={`absolute -bottom-[5px] ${
                             isRightSide ? 'right-8' : 'left-8'
-                          } chat-tail w-2.5 h-2.5 rotate-45 bg-[#161d24] border-b border-r border-[#9ec3d0]/40`}
+                          } chat-tail w-2.5 h-2.5 rotate-45 bg-[#232323] border-b border-r border-[#636363]/55`}
                         />
                       )}
 
@@ -1059,26 +849,26 @@ export default function FloatingAIChat() {
                   <div
                     style={{
                       boxShadow:
-                        'var(--hero-chat-shadow, 0 12px 28px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(220, 242, 250, 0.2))',
+                        'var(--hero-chat-shadow, 0 12px 28px rgba(14, 14, 14, 0.7), inset 0 1px 0 rgba(205, 205, 205, 0.16))',
                     }}
-                    className="chat-accent-surface relative bg-gradient-to-br from-[#232e38]/95 to-[#151c23]/97 border border-[#9ec3d0]/42 backdrop-blur-2xl px-4 py-3 rounded-2xl flex items-center gap-1.5"
+                    className="chat-accent-surface relative bg-[#232323]/96 border border-[#636363]/55 backdrop-blur-2xl px-4 py-3 rounded-2xl flex items-center gap-1.5"
                   >
                     <span
                       aria-hidden="true"
                       className={`absolute -bottom-[5px] ${
                         isRightSide ? 'right-7' : 'left-7'
-                      } chat-tail w-2.5 h-2.5 rotate-45 bg-[#161d24] border-b border-r border-[#9ec3d0]/42`}
+                      } chat-tail w-2.5 h-2.5 rotate-45 bg-[#232323] border-b border-r border-[#636363]/55`}
                     />
                     <span
-                      className="w-1.5 h-1.5 bg-[#d4f2fc] rounded-full animate-bounce"
+                      className="w-1.5 h-1.5 bg-[#CDCDCD] rounded-full animate-bounce"
                       style={{ animationDelay: '0ms' }}
                     />
                     <span
-                      className="w-1.5 h-1.5 bg-[#d4f2fc] rounded-full animate-bounce"
+                      className="w-1.5 h-1.5 bg-[#CDCDCD] rounded-full animate-bounce"
                       style={{ animationDelay: '150ms' }}
                     />
                     <span
-                      className="w-1.5 h-1.5 bg-[#d4f2fc] rounded-full animate-bounce"
+                      className="w-1.5 h-1.5 bg-[#CDCDCD] rounded-full animate-bounce"
                       style={{ animationDelay: '300ms' }}
                     />
                   </div>
@@ -1105,9 +895,9 @@ export default function FloatingAIChat() {
                 }}
                 style={{
                   boxShadow:
-                    'var(--hero-chat-shadow, 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 22px rgba(129, 159, 167, 0.12), inset 0 1px 0 rgba(224, 244, 252, 0.2))',
+                    'var(--hero-chat-shadow, 0 14px 36px rgba(14, 14, 14, 0.78), 0 0 22px rgba(99, 99, 99, 0.14), inset 0 1px 0 rgba(205, 205, 205, 0.16))',
                 }}
-                className="chat-accent-surface flex-1 min-w-0 flex items-center gap-1.5 bg-gradient-to-br from-[#202a33]/94 to-[#141a21]/97 backdrop-blur-2xl border border-[#9ec3d0]/42 focus-within:border-[#c6ebf7]/75 rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-colors"
+                className="chat-accent-surface flex-1 min-w-0 flex items-center gap-1.5 bg-[#232323]/96 backdrop-blur-2xl border border-[#636363]/55 focus-within:border-[#CDCDCD]/75 rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-colors"
               >
                 <input
                   ref={inputRef}
@@ -1149,7 +939,7 @@ export default function FloatingAIChat() {
                   placeholder={copy.inputPlaceholder}
                   aria-label={copy.inputPlaceholder}
                   disabled={isLoading || isResetting}
-                  className="flex-1 min-w-0 bg-transparent border-none text-base sm:text-[13px] text-[#f5f9fc] placeholder-[#9ab3be]/55 disabled:opacity-50 py-1"
+                  className="flex-1 min-w-0 bg-transparent border-none text-base sm:text-[13px] text-[#CDCDCD] placeholder-[#CDCDCD]/50 disabled:opacity-50 py-1"
                 />
                 <button
                   type="submit"
@@ -1157,7 +947,7 @@ export default function FloatingAIChat() {
                   onPointerDown={(e) => e.preventDefault()}
                   disabled={!input.trim() || isLoading || isResetting}
                   aria-label={copy.send}
-                  className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#a8cad6] to-[#6a838c] text-[#090c10] flex items-center justify-center hover:opacity-95 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed transition-all shrink-0 shadow-xs"
+                  className="w-8 h-8 rounded-xl bg-[#CDCDCD] text-[#0E0E0E] flex items-center justify-center hover:opacity-90 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed transition-all shrink-0 shadow-xs"
                 >
                   {isLoading ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

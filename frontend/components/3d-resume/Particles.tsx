@@ -78,7 +78,7 @@ export default function Particles({ count = 500, spread = 80 }: ParticlesProps) 
             <pointsMaterial
                 ref={materialRef}
                 size={0.15}
-                color="#819fa7"
+                color="#636363"
                 transparent
                 opacity={0.5}
                 sizeAttenuation
@@ -124,7 +124,7 @@ export function FloatingOrbs() {
                 <mesh key={i} position={orb.position} scale={orb.scale}>
                     <sphereGeometry args={[3, 16, 16]} />
                     <meshBasicMaterial
-                        color="#819fa7"
+                        color="#636363"
                         transparent
                         opacity={0.03}
                     />

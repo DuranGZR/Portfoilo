@@ -16,11 +16,11 @@ const CONFIG = {
   particleMaxSize: 2.7,
   // Colors matching the site theme
   colors: {
-    particle: { r: 129, g: 159, b: 167 },       // #819fa7
-    particleAlt: { r: 243, g: 245, b: 249 },     // #f3f5f9
-    line: { r: 129, g: 159, b: 167 },            // #819fa7
-    mouseLine: { r: 160, g: 200, b: 210 },       // brighter for mouse connections
-    glow: { r: 129, g: 159, b: 167 },            // glow around cursor
+    particle: { r: 99, g: 99, b: 99 },         // #636363
+    particleAlt: { r: 205, g: 205, b: 205 },   // #CDCDCD
+    line: { r: 99, g: 99, b: 99 },             // #636363
+    mouseLine: { r: 205, g: 205, b: 205 },     // #CDCDCD for mouse connections
+    glow: { r: 99, g: 99, b: 99 },             // glow around cursor
   },
 };
 

@@ -2,7 +2,7 @@
 
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { Suspense, useRef, useEffect, useState, useCallback, useMemo } from 'react';
+import { Suspense, useRef, useEffect, useState, useCallback, useMemo, type ComponentRef } from 'react';
 import { useLocale } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { getPageScale } from '@/lib/page-scale';
@@ -88,8 +88,9 @@ export default function World3D({
 
     const [internalIntroComplete, setInternalIntroComplete] = useState(introComplete);
     const [hoveredIsland, setHoveredIsland] = useState<string | null>(null);
+    const isIntroDone = introComplete || internalIntroComplete;
 
-    const orbitControlsRef = useRef<any>(null);
+    const orbitControlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
     const tooltipRef = useRef<HTMLDivElement>(null);
     const pointerCoordsRef = useRef({ x: 0, y: 0 });
 
@@ -99,7 +100,7 @@ export default function World3D({
                 id: 'about',
                 title: copy.titles.about,
                 position: [0, 1, -8],
-                color: '#819fa7',
+                color: '#CDCDCD',
                 icon: 'about',
                 items: [],
             },
@@ -107,7 +108,7 @@ export default function World3D({
                 id: 'education',
                 title: copy.titles.education,
                 position: [-10, 0, 4],
-                color: '#7a9ea6',
+                color: '#CDCDCD',
                 icon: 'education',
                 items: [],
             },
@@ -115,7 +116,7 @@ export default function World3D({
                 id: 'experience',
                 title: copy.titles.experience,
                 position: [-6, -0.5, 12],
-                color: '#6a8e96',
+                color: '#CDCDCD',
                 icon: 'experience',
                 items: [],
             },
@@ -123,7 +124,7 @@ export default function World3D({
                 id: 'skills',
                 title: copy.titles.skills,
                 position: [10, 0, 4],
-                color: '#8ab0b8',
+                color: '#CDCDCD',
                 icon: 'skills',
                 items: [],
             },
@@ -131,17 +132,13 @@ export default function World3D({
                 id: 'projects',
                 title: copy.titles.projects,
                 position: [6, -0.5, 12],
-                color: '#5a7e86',
+                color: '#CDCDCD',
                 icon: 'projects',
                 items: [],
             },
         ],
         [copy]
     );
-
-    useEffect(() => {
-        setInternalIntroComplete(introComplete);
-    }, [introComplete]);
 
     const handleIntroComplete = useCallback(() => {
         setInternalIntroComplete(true);
@@ -160,13 +157,13 @@ export default function World3D({
 
     const handleIslandSelect = useCallback(
         (islandId: string) => {
-            if (internalIntroComplete) {
+            if (isIntroDone) {
                 setHoveredIsland(null);
                 document.body.style.cursor = 'default';
                 onIslandSelect(islandId);
             }
         },
-        [internalIntroComplete, onIslandSelect]
+        [isIntroDone, onIslandSelect]
     );
 
     const handleIslandHover = useCallback(
@@ -190,9 +187,9 @@ export default function World3D({
 
     useEffect(() => {
         if (orbitControlsRef.current) {
-            orbitControlsRef.current.enabled = internalIntroComplete && !selectedIsland;
+            orbitControlsRef.current.enabled = isIntroDone && !selectedIsland;
         }
-    }, [internalIntroComplete, selectedIsland]);
+    }, [isIntroDone, selectedIsland]);
 
     const activeHoverIsland = hoveredIsland
         ? islands.find((i) => i.id === hoveredIsland)
@@ -212,7 +209,7 @@ export default function World3D({
                     powerPreference: 'high-performance',
                 }}
                 dpr={[1, 1.35]}
-                style={{ background: '#050505' }}
+                style={{ background: '#0E0E0E' }}
                 onPointerMove={(e) => {
                     if (hoveredIsland) {
                         applyTooltipTransform(e.clientX, e.clientY);
@@ -222,14 +219,14 @@ export default function World3D({
                 <Suspense fallback={null}>
                     <SceneRenderLoop paused={!!selectedIsland || !pathname.endsWith('/3d-resume')} />
                     {/* Clean two-light setup for fast PBR shading */}
-                    <ambientLight intensity={0.34} color="#dfe8ed" />
-                    <directionalLight position={[10, 20, 10]} intensity={0.62} color="#f5f8fa" />
+                    <ambientLight intensity={0.34} color="#CDCDCD" />
+                    <directionalLight position={[10, 20, 10]} intensity={0.62} color="#CDCDCD" />
 
                     {/* Memoized Space Environment */}
                     <Environment3D />
 
                     {/* Intro Sequence */}
-                    {!internalIntroComplete && (
+                    {!isIntroDone && (
                         <IntroSequence onComplete={handleIntroComplete} skip={skipIntro} />
                     )}
 
@@ -250,18 +247,18 @@ export default function World3D({
                     ))}
 
                     {/* Camera Controller */}
-                    {internalIntroComplete && (
+                    {isIntroDone && (
                         <CameraController
                             selectedIsland={selectedIsland}
                             islands={islands}
-                            introComplete={internalIntroComplete}
+                            introComplete={isIntroDone}
                         />
                     )}
 
                     {/* Controls */}
                     <OrbitControls
                         ref={orbitControlsRef}
-                        enabled={internalIntroComplete && !selectedIsland}
+                        enabled={isIntroDone && !selectedIsland}
                         enablePan={false}
                         enableZoom={true}
                         minDistance={18}
@@ -276,20 +273,17 @@ export default function World3D({
             </Canvas>
 
             {/* Zero-React-Rerender GPU Cursor Tooltip */}
-            {activeHoverIsland && !selectedIsland && internalIntroComplete && (
+            {activeHoverIsland && !selectedIsland && isIntroDone && (
                 <div
                     ref={tooltipRef}
                     className="fixed top-0 left-0 pointer-events-none z-40 will-change-transform"
-                    style={{
-                        transform: `translate3d(${pointerCoordsRef.current.x + 16}px, ${pointerCoordsRef.current.y + 16}px, 0)`,
-                    }}
                 >
                     <div
                         className="px-4 py-3 rounded-xl border max-w-[215px]"
                         style={{
-                            background: 'rgba(10, 12, 16, 0.94)',
-                            borderColor: `${activeHoverIsland.color}45`,
-                            boxShadow: '0 10px 28px rgba(0, 0, 0, 0.65)',
+                            background: 'rgba(14, 14, 14, 0.94)',
+                            borderColor: `${activeHoverIsland.color}55`,
+                            boxShadow: '0 10px 28px rgba(14, 14, 14, 0.75)',
                         }}
                     >
                         <div
@@ -298,11 +292,11 @@ export default function World3D({
                         >
                             {activeHoverIsland.title}
                         </div>
-                        <div className="text-xs text-white/55 leading-snug">
+                        <div className="text-xs text-[#CDCDCD]/70 leading-snug">
                             {copy.tooltips[activeHoverIsland.id as keyof typeof copy.tooltips]}
                         </div>
-                        <div className="text-[10px] text-white/35 mt-2 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                        <div className="text-[10px] text-[#636363] mt-2 flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#CDCDCD]/60" />
                             {copy.cta}
                         </div>
                     </div>

@@ -212,20 +212,20 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-8 bg-[#0d0d0d] portfolio-light:bg-paper content-visibility-auto overflow-hidden"
+      className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-8 bg-[#0E0E0E] portfolio-light:bg-paper content-visibility-auto overflow-hidden"
     >
       <div className="relative z-10 max-w-[1140px] w-full mx-auto md:my-auto flex flex-col justify-center">
         {/* Header Layout */}
         <SectionReveal delay={0}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 md:mb-10">
             <div>
-              <div className="font-mono text-xs font-medium tracking-normal text-[#819fa7] portfolio-light:text-ink-accent normal-case mb-2">
+              <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-2">
                 {t('badge')}
               </div>
-              <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#f3f5f9] portfolio-light:text-ink tracking-tight leading-[1.08]">
+              <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.08]">
                 {t('title')}
               </h2>
-              <p className="text-sm sm:text-base text-white/50 portfolio-light:text-ink-muted max-w-xl mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#CDCDCD]/65 portfolio-light:text-ink-muted max-w-xl mt-3 leading-relaxed">
                 {t('subtitle')}
               </p>
             </div>
@@ -234,7 +234,7 @@ export default function Projects() {
               href="https://github.com/DuranGZR?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded-xl bg-white portfolio-light:paper-action text-black portfolio-light:text-paper-raised font-medium text-xs tracking-normal normal-case hover:bg-white/90 portfolio-light:hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 shadow-lg portfolio-light:shadow-paper hover:shadow-white/10 portfolio-light:hover:shadow-paper shrink-0"
+              className="inline-flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded-xl bg-[#CDCDCD] portfolio-light:bg-[#0E0E0E] text-[#0E0E0E] portfolio-light:text-[#CDCDCD] font-medium text-xs tracking-normal normal-case hover:opacity-90 hover:-translate-y-0.5 transition-all duration-300 shadow-lg portfolio-light:shadow-paper shrink-0"
             >
               {t('viewMore')}
               <ExternalLink className="w-3.5 h-3.5" />
@@ -334,18 +334,18 @@ export default function Projects() {
                     }}
                     className={`project-cover-frame group/card absolute w-[min(84vw,360px)] sm:w-[500px] md:w-[620px] lg:w-[680px] aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer ${
                       isCenter
-                        ? 'border border-white/25 portfolio-light:shadow-paper'
-                        : 'border border-white/10'
+                        ? 'border border-[#636363]/55 portfolio-light:shadow-paper'
+                        : 'border border-[#636363]/25'
                     }`}
                   >
                     <img
                       src={imgSrc}
                       alt={projData.title || proj.key}
-                      className="w-full h-full object-cover select-none pointer-events-none bg-[#121417] portfolio-light:bg-paper-raised transition-transform duration-500 group-hover/card:scale-[1.02]"
+                      className="w-full h-full object-cover select-none pointer-events-none bg-[#232323] portfolio-light:bg-paper-raised transition-transform duration-500 group-hover/card:scale-[1.02]"
                       draggable={false}
                     />
                     {!isCenter && (
-                      <div className="absolute inset-0 bg-black/38 group-hover/card:bg-black/15 portfolio-light:hidden transition-colors duration-300" />
+                      <div className="absolute inset-0 bg-[#0E0E0E]/45 group-hover/card:bg-[#0E0E0E]/20 portfolio-light:hidden transition-colors duration-300" />
                     )}
                   </motion.div>
                 );
@@ -359,7 +359,7 @@ export default function Projects() {
                   goPrev();
                 }}
                 aria-label={locale === 'tr' ? 'Önceki proje' : 'Previous project'}
-                className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#151a20]/85 portfolio-light:bg-paper-raised hover:bg-[#202831] portfolio-light:hover:bg-paper-tint backdrop-blur-xl border border-white/15 portfolio-light:border-paper-line hover:border-[#819fa7]/60 portfolio-light:hover:border-paper-line-strong text-white/80 portfolio-light:text-ink-muted hover:text-white portfolio-light:hover:text-ink flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.65)] portfolio-light:shadow-paper active:scale-90 transition-all cursor-pointer"
+                className="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#232323]/90 portfolio-light:bg-paper-raised hover:bg-[#232323] portfolio-light:hover:bg-paper-tint backdrop-blur-xl border border-[#636363]/45 portfolio-light:border-paper-line hover:border-[#CDCDCD]/65 portfolio-light:hover:border-paper-line-strong text-[#CDCDCD]/80 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink flex items-center justify-center shadow-[0_8px_24px_rgba(14,14,14,0.65)] portfolio-light:shadow-paper active:scale-90 transition-all cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -372,7 +372,7 @@ export default function Projects() {
                   goNext();
                 }}
                 aria-label={locale === 'tr' ? 'Sonraki proje' : 'Next project'}
-                className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#151a20]/85 portfolio-light:bg-paper-raised hover:bg-[#202831] portfolio-light:hover:bg-paper-tint backdrop-blur-xl border border-white/15 portfolio-light:border-paper-line hover:border-[#819fa7]/60 portfolio-light:hover:border-paper-line-strong text-white/80 portfolio-light:text-ink-muted hover:text-white portfolio-light:hover:text-ink flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.65)] portfolio-light:shadow-paper active:scale-90 transition-all cursor-pointer"
+                className="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#232323]/90 portfolio-light:bg-paper-raised hover:bg-[#232323] portfolio-light:hover:bg-paper-tint backdrop-blur-xl border border-[#636363]/45 portfolio-light:border-paper-line hover:border-[#CDCDCD]/65 portfolio-light:hover:border-paper-line-strong text-[#CDCDCD]/80 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink flex items-center justify-center shadow-[0_8px_24px_rgba(14,14,14,0.65)] portfolio-light:shadow-paper active:scale-90 transition-all cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -391,8 +391,8 @@ export default function Projects() {
                     aria-current={isActive ? 'true' : undefined}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? 'w-7 bg-[#819fa7] portfolio-light:bg-ink-accent'
-                        : 'w-1.5 bg-white/20 portfolio-light:bg-paper-line-strong hover:bg-white/45 portfolio-light:hover:bg-ink-accent'
+                        ? 'w-7 bg-[#CDCDCD] portfolio-light:bg-ink-accent'
+                        : 'w-1.5 bg-[#636363]/55 portfolio-light:bg-paper-line-strong hover:bg-[#CDCDCD]/65 portfolio-light:hover:bg-ink-accent'
                     }`}
                   />
                 );
@@ -412,23 +412,23 @@ export default function Projects() {
                 className="space-y-3"
               >
                 {activeData.category && (
-                  <div className="inline-block font-mono text-xs font-medium tracking-normal normal-case text-[#819fa7]/90 portfolio-light:text-ink-accent">
+                  <div className="inline-block font-mono text-xs font-medium tracking-normal normal-case text-[#636363] portfolio-light:text-ink-accent">
                     {activeData.category}
                   </div>
                 )}
 
-                <h3 className="text-2xl sm:text-3xl md:text-[34px] font-display font-semibold text-[#f3f5f9] portfolio-light:text-ink tracking-tight">
+                <h3 className="text-2xl sm:text-3xl md:text-[34px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight">
                   {activeData.title || 'Project'}
                 </h3>
 
-                <p className="text-sm sm:text-[15px] leading-relaxed text-white/60 portfolio-light:text-ink-muted max-w-[660px] mx-auto">
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#CDCDCD]/65 portfolio-light:text-ink-muted max-w-[660px] mx-auto">
                   {activeData.gallerySummary || activeData.tagline || ''}
                 </p>
 
                 <div className="pt-2">
                   <Link
                     href={`/${locale}/projects/${activeProjectMeta.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-white portfolio-light:text-ink hover:text-[#819fa7] portfolio-light:hover:text-ink-accent border-b border-white portfolio-light:border-paper-line-strong hover:border-[#819fa7] portfolio-light:hover:border-paper-line-strong pb-1 transition-all duration-200 group"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#CDCDCD] portfolio-light:text-ink hover:text-[#636363] portfolio-light:hover:text-ink-accent border-b border-[#CDCDCD] portfolio-light:border-paper-line-strong hover:border-[#636363] portfolio-light:hover:border-paper-line-strong pb-1 transition-all duration-200 group"
                   >
                     <span>{t('viewProject')}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

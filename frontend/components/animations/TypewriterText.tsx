@@ -63,7 +63,7 @@ export default function TypewriterText({
             {displayText}
             {cursor && (
                 <motion.span
-                    className="inline-block w-[3px] h-[1em] bg-[#819fa7] ml-1 align-middle"
+                    className="inline-block w-[3px] h-[1em] bg-[#CDCDCD] ml-1 align-middle"
                     animate={{ opacity: showCursor ? 1 : 0 }}
                     transition={{ duration: 0.1 }}
                 />

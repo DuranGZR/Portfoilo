@@ -13,7 +13,7 @@ interface HolographicEffectProps {
  */
 export default function HolographicEffect({
     children,
-    color = '#819fa7',
+    color = '#CDCDCD',
 }: HolographicEffectProps) {
     return (
         <div className="relative rounded-2xl">

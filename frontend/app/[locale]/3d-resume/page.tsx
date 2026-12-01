@@ -25,17 +25,17 @@ const serverDesktop = () => false;
 function LoadingScreen() {
     const locale = useLocale();
     return (
-        <div className="fixed inset-0 bg-[#050505] flex flex-col items-center justify-center gap-6">
+        <div className="fixed inset-0 bg-[#0E0E0E] flex flex-col items-center justify-center gap-6">
             <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
             >
-                <Loader2 className="w-12 h-12 text-[#819fa7]" />
+                <Loader2 className="w-12 h-12 text-[#CDCDCD]" />
             </motion.div>
             <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-[#f3f5f9]/70 text-lg"
+                className="text-[#CDCDCD]/75 text-lg"
             >
                 {locale === 'en' ? 'Loading 3D world...' : 'Dünya yükleniyor...'}
             </motion.p>
@@ -48,15 +48,15 @@ function MobileWarning() {
     const locale = useLocale();
 
     return (
-        <div className="fixed inset-0 bg-[#050505] flex flex-col items-center justify-center gap-6 p-8 text-center md:hidden z-50">
-            <Monitor className="w-16 h-16 text-[#819fa7]" />
-            <h2 className="text-xl font-bold text-[#f3f5f9]">{t('mobileWarning')}</h2>
-            <p className="text-[#f3f5f9]/60 max-w-sm">
+        <div className="fixed inset-0 bg-[#0E0E0E] flex flex-col items-center justify-center gap-6 p-8 text-center md:hidden z-50">
+            <Monitor className="w-16 h-16 text-[#CDCDCD]" />
+            <h2 className="text-xl font-bold text-[#CDCDCD]">{t('mobileWarning')}</h2>
+            <p className="text-[#636363] max-w-sm">
                 {t('mobileDescription')}
             </p>
             <Link
                 href={`/${locale}`}
-                className="mt-4 px-6 py-3 bg-[#819fa7] text-[#050505] rounded-lg font-medium hover:bg-[#819fa7]/90 transition-colors"
+                className="mt-4 px-6 py-3 bg-[#CDCDCD] text-[#0E0E0E] rounded-lg font-medium hover:bg-[#636363] hover:text-[#CDCDCD] transition-colors"
             >
                 {t('backToSite')}
             </Link>
@@ -116,7 +116,7 @@ export default function Resume3DPage() {
     }, [introComplete, handleSkipIntro]);
 
     return (
-        <div className="fixed inset-0 bg-[#050505] overflow-hidden">
+        <div className="fixed inset-0 bg-[#0E0E0E] overflow-hidden">
             {/* Mobile Warning */}
             <MobileWarning />
 
@@ -129,7 +129,7 @@ export default function Resume3DPage() {
                         exit={{ opacity: 0, y: 16 }}
                         transition={{ duration: 0.2 }}
                         onClick={handleSkipIntro}
-                        className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-2 px-4 py-2 bg-[#121519]/92 border border-[#819fa7]/25 rounded-lg text-[#f3f5f9]/70 hover:text-[#f3f5f9] hover:border-[#819fa7]/45 transition-colors"
+                        className="fixed bottom-8 right-8 z-40 hidden md:flex items-center gap-2 px-4 py-2 bg-[#232323]/95 border border-[#636363]/45 rounded-lg text-[#CDCDCD]/80 hover:text-[#CDCDCD] hover:border-[#CDCDCD]/60 transition-colors"
                     >
                         <span className="text-sm">{locale === 'en' ? 'Skip' : 'Atla'}</span>
                         <SkipForward className="w-4 h-4" />
@@ -146,14 +146,14 @@ export default function Resume3DPage() {
                             exit={{ scaleY: 0 }}
                             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                             style={{ transformOrigin: 'top' }}
-                            className="fixed top-0 left-0 right-0 h-[12%] bg-black z-30 pointer-events-none"
+                            className="fixed top-0 left-0 right-0 h-[12%] bg-[#0E0E0E] z-30 pointer-events-none"
                         />
                         <motion.div
                             initial={{ scaleY: 1 }}
                             exit={{ scaleY: 0 }}
                             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                             style={{ transformOrigin: 'bottom' }}
-                            className="fixed bottom-0 left-0 right-0 h-[12%] bg-black z-30 pointer-events-none"
+                            className="fixed bottom-0 left-0 right-0 h-[12%] bg-[#0E0E0E] z-30 pointer-events-none"
                         />
                     </>
                 )}
@@ -170,7 +170,7 @@ export default function Resume3DPage() {
                     >
                         <Link
                             href={`/${locale}`}
-                            className="flex items-center gap-2 px-4 py-2 bg-[#121519]/92 border border-[#819fa7]/22 rounded-lg text-[#f3f5f9]/85 hover:text-[#f3f5f9] hover:border-[#819fa7]/45 transition-colors group"
+                            className="flex items-center gap-2 px-4 py-2 bg-[#232323]/95 border border-[#636363]/45 rounded-lg text-[#CDCDCD]/85 hover:text-[#CDCDCD] hover:border-[#CDCDCD]/60 transition-colors group"
                         >
                             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                             <span className="text-sm font-medium">{t('backToSite')}</span>
@@ -189,8 +189,8 @@ export default function Resume3DPage() {
                         transition={{ duration: 0.2 }}
                         className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 hidden md:block pointer-events-none"
                     >
-                        <div className="px-6 py-3 bg-[#121519]/92 border border-[#819fa7]/22 rounded-full">
-                            <p className="text-sm text-[#f3f5f9]/65">
+                        <div className="px-6 py-3 bg-[#232323]/95 border border-[#636363]/45 rounded-full">
+                            <p className="text-sm text-[#CDCDCD]/75">
                                 {t('instructions')}
                             </p>
                         </div>

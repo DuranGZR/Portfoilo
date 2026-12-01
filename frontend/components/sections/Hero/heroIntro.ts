@@ -48,20 +48,16 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
   const impact = hero?.querySelector<HTMLElement>('.hero-impact');
   const ring = impact?.querySelector('.hero-impact-ring');
   const name = hero?.querySelector('.hero-name');
-  const opening = hero?.querySelector('.hero-visor-opening');
-  const openingEyes = opening?.querySelector('.hero-visor-eye-pair');
-  const blink = openingEyes?.querySelector('[data-opening-eyes]');
   const stage = pod.querySelector<HTMLElement>('.hero-mascot-stage');
   const arm = stage?.querySelector('.hero-writing-arm');
   const shaft = arm?.querySelector('.hero-arm-shaft');
   const hand = arm?.querySelector('.hero-arm-hand');
   const eyes = stage?.querySelector('[data-mascot-eyes]');
-  if (!hero || !divider || !impact || !ring || !name || !opening || !openingEyes || !blink || !stage || !arm || !shaft || !hand || !eyes || !isAtHeroStart() || typeof pod.animate !== 'function') {
+  if (!hero || !divider || !impact || !ring || !name || !stage || !arm || !shaft || !hand || !eyes || !isAtHeroStart() || typeof pod.animate !== 'function') {
     onFinish();
     return;
   }
 
-  const showOpening = Number(getComputedStyle(opening).opacity) > 0.5;
   hero.dataset.heroIntro = '';
   const role = getTypingLine(hero, '.hero-role');
   const description = getTypingLine(hero, '.hero-description', true);
@@ -88,43 +84,22 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
   const armReach = 70 - dock.width / 2;
   const secondReach = 70 * secondScale - dock.width / 2;
   const turnX = Math.min(role.rect.right + dock.width / 2 + 8, viewportWidth - dock.width / 2 - 4);
-  const blinkAnimation = blink.getAnimations()[0];
-  const blinkDuration = Number(blinkAnimation?.effect?.getTiming().duration ?? 0);
-  const reveal = Math.max(0, blinkDuration - Number(blinkAnimation?.currentTime ?? 0));
-  const handoff = reveal + 330;
-  const firstBend = reveal + 590;
-  const secondBend = reveal + 905;
-  const openingOffset = showOpening ? reveal + 850 : 0;
-  const landing = 390 + openingOffset;
-  const bounce = 510 + openingOffset;
-  const settle = 645 + openingOffset;
-  const roleStart = 730 + openingOffset;
-  const roleEnd = 1630 + openingOffset;
-  const descriptionStart = 1900 + openingOffset;
-  const written = 2530 + openingOffset;
-  const takeoff = 2690 + openingOffset;
-  const duration = 3170 + openingOffset;
+  const landing = 390;
+  const bounce = 510;
+  const settle = 645;
+  const roleStart = 730;
+  const roleEnd = 1630;
+  const descriptionStart = 1900;
+  const written = 2530;
+  const takeoff = 2690;
+  const duration = 3170;
   const glide = 'cubic-bezier(.3, 0, .23, 1)';
 
   function point(time: number, x: number, top: number, easing = 'linear'): Keyframe {
     return { translate: `${x - dockCenter}px ${top - dock.top}px`, offset: time / duration, easing };
   }
 
-  const closeupRect = getLayoutRect(openingEyes);
-  const eyeRect = getLayoutRect(eyes);
-  const eyeX = eyeRect.left + eyeRect.width / 2 - dock.left;
-  const eyeY = centerY(eyeRect) - dock.top;
-  const eyeOrigin = `${eyeX}px ${eyeY}px`;
-  const closeupX = closeupRect.left + closeupRect.width / 2 - eyeX + dock.width / 2;
-  const closeupY = centerY(closeupRect) - eyeY;
-  const closeupScale = 3.4;
-  const bend = Math.min(160, viewportWidth * .19);
-  const approach = showOpening ? [
-    point(0, closeupX, closeupY),
-    point(handoff, closeupX, closeupY, 'cubic-bezier(.32, 0, .66, .7)'),
-    point(firstBend, landingX + bend, landingY - 85, 'cubic-bezier(.35, .15, .65, .85)'),
-    point(secondBend, landingX - bend * .57, landingY - 43, 'ease-out'),
-  ] : [
+  const approach = [
     point(0, viewportWidth * 0.75, -dock.height - 24, 'ease-in'),
     point(195, landingX + viewportWidth * 0.09, landingY - 125, 'ease-in'),
   ];
@@ -188,7 +163,7 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
   const open = 'rotate(0deg) scale(1, 1)';
   const openUp = 'rotate(0deg) scale(1, -1)';
   const actions = [...hero.querySelectorAll('.hero-actions > a, .hero-socials, .hero-scroll')];
-  const actionDelays = [1300 + openingOffset, 1440 + openingOffset, written - 170, written];
+  const actionDelays = [1300, 1440, written - 170, written];
   const compactPose = { transform: `scale(${secondScale})`, transformOrigin: '0 0' };
   const sparks = [...impact.querySelectorAll('.hero-impact-spark')].map((spark, index) => {
     const angle = index * 137.5;
@@ -209,7 +184,7 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
     name.animate([
       { opacity: 0, transform: 'translateY(25px)', clipPath: 'inset(85% -10% -40%)' },
       { opacity: 1, transform: 'translateY(0)', clipPath: 'inset(-45% -10% -45%)' },
-    ], { delay: showOpening ? reveal + 145 : 60, duration: 710, easing: glide, fill: 'backwards' }),
+    ], { delay: 60, duration: 710, easing: glide, fill: 'backwards' }),
     ...sparks,
     ring.animate([
       { opacity: 0, transform: 'scale(.12)' },
@@ -217,11 +192,7 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
       { opacity: 0, transform: 'scale(1.85)' },
     ], { delay: landing, duration: 540, easing: 'ease-out' }),
     stage.animate([
-      ...(showOpening ? [
-        { transform: `scale(${closeupScale})`, transformOrigin: eyeOrigin, offset: 0 },
-        { transform: `scale(${closeupScale})`, transformOrigin: eyeOrigin, offset: handoff / duration },
-        { transform: 'rotate(9deg) scale(1.85)', transformOrigin: eyeOrigin, offset: firstBend / duration },
-      ] : [{ transform: 'rotate(19deg) scale(.92, 1.08)', offset: 0 }]),
+      { transform: 'rotate(19deg) scale(.92, 1.08)', offset: 0 },
       { transform: 'rotate(-11deg) scale(.94, 1.09)', offset: (landing - 100) / duration },
       { transform: 'rotate(0deg) scale(1.17, .8)', offset: landing / duration },
       { transform: 'rotate(-9deg) scale(.95, 1.05)', offset: bounce / duration },
@@ -269,21 +240,6 @@ export function playHeroIntro(pod: HTMLDivElement, onWritten: () => void, onFini
       { delay: actionDelays[index], duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
     )),
   ];
-
-  if (showOpening) {
-    const handoffScale = Math.min(.87, eyeRect.width * closeupScale / (closeupRect.width * .84));
-    animations.push(
-      opening.animate([{ opacity: 1 }, { opacity: 0 }], {
-        delay: reveal + 170, duration: 160, easing: 'ease-in-out', fill: 'both',
-      }),
-      openingEyes.animate([{ transform: 'scale(1)' }, { transform: `scale(${handoffScale})` }], {
-        delay: reveal, duration: 210, easing: glide, fill: 'forwards',
-      }),
-      stage.animate([{ opacity: 0 }, { opacity: 1 }], {
-        delay: reveal + 185, duration: 145, easing: 'ease-out', fill: 'backwards',
-      }),
-    );
-  }
 
   const events = new AbortController();
   const soundTimers = [

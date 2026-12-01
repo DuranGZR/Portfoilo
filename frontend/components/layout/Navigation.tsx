@@ -99,7 +99,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
         data-scrolled={isScrolled || undefined}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'py-3 bg-[#0d0d0d]/80 backdrop-blur-xl'
+            ? 'py-3 bg-[#0E0E0E]/80 backdrop-blur-xl'
             : 'py-5 bg-transparent'
         } ${isPortfolio ? 'portfolio-nav' : ''}`}
       >
@@ -116,7 +116,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="nav-logo text-xl font-display font-bold text-[#f3f5f9] group-hover:text-[#819fa7] transition-colors">
+            <span className="nav-logo text-xl font-display font-bold text-[#CDCDCD] group-hover:text-[#636363] transition-colors">
               DG
             </span>
           </motion.a>
@@ -130,8 +130,8 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
                   href={isProject ? `/${locale}${link.href}` : link.href}
                   onClick={isProject ? undefined : (e) => handleClick(e, link.href)}
                   className={`nav-link relative px-1 lg:px-2 xl:px-4 whitespace-nowrap py-2 text-xs lg:text-sm font-medium transition-colors rounded-lg ${isActive
-                    ? 'text-[#819fa7]'
-                    : 'text-[#f3f5f9]/70 hover:text-[#f3f5f9]'
+                    ? 'text-[#CDCDCD]'
+                    : 'text-[#CDCDCD]/65 hover:text-[#CDCDCD]'
                     }`}
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
                   {isActive && (
                     <motion.div
                       layoutId="activeNav"
-                      className="absolute inset-0 bg-[#819fa7]/10 portfolio-light:bg-paper-selected rounded-lg -z-10"
+                      className="absolute inset-0 bg-[#636363]/20 portfolio-light:bg-paper-selected rounded-lg -z-10"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -155,7 +155,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
             {/* 3D Resume Link */}
             <motion.a
               href="/3d-resume"
-              className="nav-cv relative px-1.5 lg:px-2 xl:px-4 py-2 text-sm font-medium whitespace-nowrap text-[#819fa7] hover:text-[#819fa7] transition-colors rounded-lg hidden md:flex items-center gap-1 lg:gap-2 bg-[#819fa7]/5 border border-[#819fa7]/20 hover:border-[#819fa7]/40"
+              className="nav-cv relative px-1.5 lg:px-2 xl:px-4 py-2 text-sm font-medium whitespace-nowrap text-[#CDCDCD] hover:text-[#CDCDCD] transition-colors rounded-lg hidden md:flex items-center gap-1 lg:gap-2 bg-[#232323]/60 border border-[#636363]/40 hover:border-[#CDCDCD]/60"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.35 }}
@@ -177,7 +177,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
                   onClick={toggleTheme}
                   aria-label={locale === 'tr' ? 'Açık tema' : 'Light theme'}
                   aria-pressed={theme === 'light'}
-                  className="nav-control flex size-11 items-center justify-center rounded-lg text-[#f3f5f9] hover:bg-[#819fa7]/10 transition-colors"
+                  className="nav-control flex size-11 items-center justify-center rounded-lg text-[#CDCDCD] hover:bg-[#636363]/20 transition-colors"
                 >
                   {theme === 'light' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
                 </button>
@@ -185,7 +185,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
               <motion.button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="nav-control md:hidden flex size-11 items-center justify-center rounded-lg text-[#f3f5f9] hover:text-[#819fa7] transition-colors"
+                className="nav-control md:hidden flex size-11 items-center justify-center rounded-lg text-[#CDCDCD] hover:text-[#636363] transition-colors"
                 whileTap={{ scale: 0.95 }}
                 aria-label={locale === 'tr'
                   ? (isMobileMenuOpen ? 'Menüyü kapat' : 'Menüyü aç')
@@ -215,7 +215,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
           x: isMobileMenuOpen ? 0 : '100%'
         }}
         transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-        className="fixed top-0 right-0 bottom-0 w-72 bg-[#0d0d0d]/98 portfolio-light:bg-paper-raised backdrop-blur-2xl border-l border-[#819fa7]/10 portfolio-light:border-paper-line z-40 md:hidden"
+        className="fixed top-0 right-0 bottom-0 w-72 bg-[#0E0E0E]/98 portfolio-light:bg-paper-raised backdrop-blur-2xl border-l border-[#636363]/30 portfolio-light:border-paper-line z-40 md:hidden"
       >
         <div className="pt-24 px-6 flex flex-col gap-2">
           {navLinks.map((link, index) => (
@@ -223,7 +223,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
               key={link.key}
               href={isProject ? `/${locale}${link.href}` : link.href}
               onClick={isProject ? undefined : (e) => handleClick(e, link.href)}
-              className="text-lg font-medium text-[#f3f5f9]/80 portfolio-light:text-ink hover:text-[#819fa7] portfolio-light:hover:text-ink-accent transition-colors py-3 px-4 rounded-lg hover:bg-[#819fa7]/5 portfolio-light:hover:bg-paper-tint"
+              className="text-lg font-medium text-[#CDCDCD]/80 portfolio-light:text-ink hover:text-[#CDCDCD] portfolio-light:hover:text-ink-accent transition-colors py-3 px-4 rounded-lg hover:bg-[#232323] portfolio-light:hover:bg-paper-tint"
               initial={{ opacity: 0, x: 20 }}
               animate={{
                 opacity: isMobileMenuOpen ? 1 : 0,
@@ -244,7 +244,7 @@ export default function Navigation({ heroTheme }: { heroTheme: 'light' | 'dark' 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setIsMobileMenuOpen(false)}
-          className="fixed inset-0 bg-black/60 portfolio-light:bg-paper-veil/38 backdrop-blur-sm z-30 md:hidden"
+          className="fixed inset-0 bg-[#0E0E0E]/70 portfolio-light:bg-paper-veil/38 backdrop-blur-sm z-30 md:hidden"
         />
       )}
     </>

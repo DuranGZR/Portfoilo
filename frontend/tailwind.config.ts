@@ -9,23 +9,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#0b0f14',
-        secondary: '#1a1f2e',
-        tertiary: '#252a38',
+        primary: '#0E0E0E',
+        secondary: '#232323',
+        tertiary: '#636363',
         accent: {
-          cyan: '#00d9ff',
-          blue: '#0ea5e9',
-          purple: '#8b5cf6',
+          cyan: '#CDCDCD',
+          blue: '#636363',
+          purple: '#232323',
         },
         text: {
-          primary: '#e2e8f0',
-          secondary: '#cbd5e1',
-          muted: '#64748b',
+          primary: '#CDCDCD',
+          secondary: '#CDCDCD',
+          muted: '#636363',
         },
         glass: {
-          bg: 'rgba(255, 255, 255, 0.05)',
-          border: 'rgba(255, 255, 255, 0.1)',
-          hover: 'rgba(255, 255, 255, 0.08)',
+          bg: 'rgba(35, 35, 35, 0.5)',
+          border: 'rgba(99, 99, 99, 0.3)',
+          hover: 'rgba(99, 99, 99, 0.18)',
         },
       },
       fontFamily: {
@@ -43,8 +43,8 @@ export default {
       },
       keyframes: {
         glow: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(0, 217, 255, 0.3)' },
-          '50%': { boxShadow: '0 0 40px rgba(0, 217, 255, 0.6)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(205, 205, 205, 0.2)' },
+          '50%': { boxShadow: '0 0 40px rgba(205, 205, 205, 0.35)' },
         },
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(40px)' },

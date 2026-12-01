@@ -22,26 +22,26 @@ const TerminalEmulator = ({ onClose }: TerminalEmulatorProps) => {
       fontSize: 14,
       fontFamily: 'Menlo, Monaco, "Courier New", monospace',
       theme: {
-        background: '#0a0e27',
-        foreground: '#819fa7',
-        cursor: '#819fa7',
-        selectionBackground: '#819fa780',
-        black: '#000000',
-        red: '#ef4444',
-        green: '#10b981',
-        yellow: '#f59e0b',
-        blue: '#3b82f6',
-        magenta: '#8b5cf6',
-        cyan: '#06b6d4',
-        white: '#f3f4f6',
-        brightBlack: '#6b7280',
-        brightRed: '#f87171',
-        brightGreen: '#34d399',
-        brightYellow: '#fbbf24',
-        brightBlue: '#60a5fa',
-        brightMagenta: '#a78bfa',
-        brightCyan: '#22d3ee',
-        brightWhite: '#ffffff'
+        background: '#0E0E0E',
+        foreground: '#CDCDCD',
+        cursor: '#CDCDCD',
+        selectionBackground: '#63636380',
+        black: '#0E0E0E',
+        red: '#CDCDCD',
+        green: '#CDCDCD',
+        yellow: '#CDCDCD',
+        blue: '#636363',
+        magenta: '#636363',
+        cyan: '#CDCDCD',
+        white: '#CDCDCD',
+        brightBlack: '#636363',
+        brightRed: '#CDCDCD',
+        brightGreen: '#CDCDCD',
+        brightYellow: '#CDCDCD',
+        brightBlue: '#CDCDCD',
+        brightMagenta: '#CDCDCD',
+        brightCyan: '#CDCDCD',
+        brightWhite: '#CDCDCD'
       },
       cols: 100,
       rows: 28
@@ -199,26 +199,26 @@ const TerminalEmulator = ({ onClose }: TerminalEmulatorProps) => {
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300">
-      <div className="w-full max-w-5xl h-[700px] bg-[#0a0e27] rounded-xl overflow-hidden shadow-2xl border border-primary/30 flex flex-col animate-in slide-in-from-bottom-4 duration-500">
+    <div className="fixed inset-0 z-[9999] bg-[#0E0E0E]/90 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300">
+      <div className="w-full max-w-5xl h-[700px] bg-[#0E0E0E] rounded-xl overflow-hidden shadow-2xl border border-[#636363]/45 flex flex-col animate-in slide-in-from-bottom-4 duration-500">
         {/* Terminal header */}
-        <div className="bg-black/50 px-4 py-3 flex items-center justify-between border-b border-primary/20">
+        <div className="bg-[#232323] px-4 py-3 flex items-center justify-between border-b border-[#636363]/35">
           <div className="flex items-center gap-3">
             <button
               onClick={onClose}
-              className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-600 transition-colors"
+              className="w-3 h-3 rounded-full bg-[#CDCDCD] hover:bg-[#636363] transition-colors"
               aria-label="Close terminal"
             />
-            <div className="w-3 h-3 rounded-full bg-yellow-500" />
-            <div className="w-3 h-3 rounded-full bg-green-500" />
+            <div className="w-3 h-3 rounded-full bg-[#636363]" />
+            <div className="w-3 h-3 rounded-full bg-[#636363]/55" />
           </div>
-          <div className="text-sm text-white/60 font-mono">terminal — duran@ai:~</div>
+          <div className="text-sm text-[#CDCDCD]/75 font-mono">terminal — duran@ai:~</div>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-white/10 rounded transition-colors"
+            className="p-1 hover:bg-[#636363]/20 rounded transition-colors"
             aria-label="Close"
           >
-            <X size={18} className="text-white/60" />
+            <X size={18} className="text-[#CDCDCD]/75" />
           </button>
         </div>
 
@@ -226,9 +226,9 @@ const TerminalEmulator = ({ onClose }: TerminalEmulatorProps) => {
         <div ref={terminalRef} className="flex-1 p-4 overflow-hidden" />
 
         {/* Terminal footer hint */}
-        <div className="bg-black/30 px-4 py-2 border-t border-primary/10">
-          <p className="text-xs text-white/40 font-mono text-center">
-            💡 Try: <span className="text-primary">help</span>, <span className="text-primary">ls</span>, <span className="text-primary">secrets</span> | Press <span className="text-primary">ESC</span> to close
+        <div className="bg-[#232323]/70 px-4 py-2 border-t border-[#636363]/30">
+          <p className="text-xs text-[#636363] font-mono text-center">
+            💡 Try: <span className="text-[#CDCDCD]">help</span>, <span className="text-[#CDCDCD]">ls</span>, <span className="text-[#CDCDCD]">secrets</span> | Press <span className="text-[#CDCDCD]">ESC</span> to close
           </p>
         </div>
       </div>

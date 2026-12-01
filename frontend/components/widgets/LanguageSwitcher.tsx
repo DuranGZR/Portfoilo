@@ -16,7 +16,7 @@ export default function LanguageSwitcher() {
             replace
             prefetch={false}
             aria-label={locale === 'tr' ? 'İngilizceye geç' : 'Switch to Turkish'}
-            className="nav-control inline-flex min-h-11 items-center gap-1 rounded-lg px-2 font-mono text-xs text-[#f3f5f9] hover:bg-[#819fa7]/10 transition-colors"
+            className="nav-control inline-flex min-h-11 items-center gap-1 rounded-lg px-2 font-mono text-xs text-[#CDCDCD] hover:bg-[#636363]/20 transition-colors"
         >
             <span className={locale === 'tr' ? 'font-semibold' : 'opacity-80'}>TR</span>
             <span aria-hidden="true" className="opacity-60">/</span>

@@ -201,39 +201,39 @@ export default function AdminPage() {
 
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4">
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-[#0d0d0d] to-[#0a0a0a] pointer-events-none" />
+            <div className="min-h-screen bg-[#0E0E0E] flex items-center justify-center p-4">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0E0E0E] via-[#232323]/25 to-[#0E0E0E] pointer-events-none" />
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="relative w-full max-w-md bg-[#111113] border border-white/10 rounded-2xl p-8 shadow-2xl"
+                    className="relative w-full max-w-md bg-[#232323] border border-[#636363]/40 rounded-2xl p-8 shadow-2xl"
                 >
                     <div className="flex flex-col items-center text-center mb-8">
-                        <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#819fa7] mb-4">
+                        <div className="w-14 h-14 rounded-2xl bg-[#0E0E0E]/60 border border-[#636363]/40 flex items-center justify-center text-[#CDCDCD] mb-4">
                             <Lock className="w-6 h-6" />
                         </div>
-                        <h1 className="text-2xl font-bold font-display text-white tracking-tight">Admin CMS</h1>
-                        <p className="text-xs text-white/50 mt-1.5 font-mono">
+                        <h1 className="text-2xl font-bold font-display text-[#CDCDCD] tracking-tight">Admin CMS</h1>
+                        <p className="text-xs text-[#636363] mt-1.5 font-mono">
                             Portföy İçerik & Tasarım Yönetim Konsolu
                         </p>
                     </div>
 
                     <form onSubmit={handleLogin} className="space-y-4">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-mono text-white/60 uppercase tracking-wider">Admin Şifresi</label>
+                            <label className="text-xs font-mono text-[#CDCDCD]/70 uppercase tracking-wider">Admin Şifresi</label>
                             <div className="relative">
                                 <input
                                     type={showPassword ? "text" : "password"}
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="••••••••••••"
-                                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#819fa7]/60 pr-10 font-mono transition-colors"
+                                    className="w-full bg-[#0E0E0E]/60 border border-[#636363]/40 rounded-xl px-4 py-3 text-sm text-[#CDCDCD] placeholder-[#636363] focus:outline-none focus:border-[#CDCDCD] pr-10 font-mono transition-colors"
                                     required
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#636363] hover:text-[#CDCDCD] transition-colors"
                                 >
                                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>
@@ -244,7 +244,7 @@ export default function AdminPage() {
                             <motion.div
                                 initial={{ opacity: 0, y: -5 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="flex items-center gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-xs"
+                                className="flex items-center gap-2 p-3 rounded-xl bg-[#0E0E0E] border border-[#CDCDCD]/45 text-[#CDCDCD] text-xs"
                             >
                                 <AlertCircle className="w-4 h-4 shrink-0" />
                                 <span>{loginError}</span>
@@ -254,9 +254,9 @@ export default function AdminPage() {
                         <button
                             type="submit"
                             disabled={loginLoading}
-                            className="w-full py-3 bg-white text-black font-semibold rounded-xl text-sm hover:bg-white/90 active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg"
+                            className="w-full py-3 bg-[#CDCDCD] text-[#0E0E0E] font-semibold rounded-xl text-sm hover:bg-[#636363] hover:text-[#CDCDCD] active:scale-[0.98] transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg"
                         >
-                            {loginLoading ? <Loader2 className="w-4 h-4 animate-spin text-black" /> : "Konsola Giriş Yap"}
+                            {loginLoading ? <Loader2 className="w-4 h-4 animate-spin text-[#0E0E0E]" /> : "Konsola Giriş Yap"}
                         </button>
                     </form>
                 </motion.div>
@@ -293,21 +293,21 @@ export default function AdminPage() {
 
         return (
             <div className="space-y-1">
-                <label className="text-[11px] font-mono text-white/50 uppercase tracking-wider">{label}</label>
+                <label className="text-[11px] font-mono text-[#636363] uppercase tracking-wider">{label}</label>
                 <div className="flex gap-2">
                     {multiline ? (
                         <textarea
                             value={val}
                             onChange={(e) => { setVal(e.target.value); setEdited(true); }}
                             rows={3}
-                            className="flex-1 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2 text-sm text-[#f3f5f9] focus:outline-none focus:border-[#819fa7]/60 resize-none font-sans leading-relaxed"
+                            className="flex-1 bg-[#0E0E0E]/60 border border-[#636363]/40 rounded-xl px-3 py-2 text-sm text-[#CDCDCD] focus:outline-none focus:border-[#CDCDCD] resize-none font-sans leading-relaxed"
                         />
                     ) : (
                         <input
                             type="text"
                             value={val}
                             onChange={(e) => { setVal(e.target.value); setEdited(true); }}
-                            className="flex-1 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2 text-sm text-[#f3f5f9] focus:outline-none focus:border-[#819fa7]/60 font-sans"
+                            className="flex-1 bg-[#0E0E0E]/60 border border-[#636363]/40 rounded-xl px-3 py-2 text-sm text-[#CDCDCD] focus:outline-none focus:border-[#CDCDCD] font-sans"
                         />
                     )}
                     <button
@@ -316,11 +316,11 @@ export default function AdminPage() {
                         title="Kaydet"
                         className={`px-3.5 rounded-xl transition-all flex items-center justify-center shrink-0 ${
                             edited 
-                                ? "bg-white text-black hover:bg-white/90 shadow-md font-medium" 
-                                : "bg-white/5 text-white/20 cursor-not-allowed"
+                                ? "bg-[#CDCDCD] text-[#0E0E0E] hover:bg-[#636363] hover:text-[#CDCDCD] shadow-md font-medium" 
+                                : "bg-[#0E0E0E]/50 text-[#636363]/50 cursor-not-allowed"
                         }`}
                     >
-                        {saving && edited ? <Loader2 className="w-4 h-4 animate-spin text-black" /> : <Save className="w-4 h-4" />}
+                        {saving && edited ? <Loader2 className="w-4 h-4 animate-spin text-[#0E0E0E]" /> : <Save className="w-4 h-4" />}
                     </button>
                 </div>
             </div>
@@ -355,13 +355,13 @@ export default function AdminPage() {
         };
 
         return (
-            <div className="space-y-2.5 bg-white/[0.02] p-4 rounded-2xl border border-white/10">
+            <div className="space-y-2.5 bg-[#0E0E0E]/45 p-4 rounded-2xl border border-[#636363]/35">
                 <div className="flex items-center justify-between">
-                    <label className="text-xs font-mono text-white/60 uppercase tracking-wider font-semibold">{label}</label>
+                    <label className="text-xs font-mono text-[#CDCDCD]/75 uppercase tracking-wider font-semibold">{label}</label>
                     <button
                         type="button"
                         onClick={handleAdd}
-                        className="text-xs text-[#819fa7] hover:text-white font-medium transition-colors flex items-center gap-1 font-mono"
+                        className="text-xs text-[#636363] hover:text-[#CDCDCD] font-medium transition-colors flex items-center gap-1 font-mono"
                     >
                         <Plus className="w-3.5 h-3.5" /> Yeni Madde Ekle
                     </button>
@@ -369,17 +369,17 @@ export default function AdminPage() {
                 <div className="space-y-2">
                     {list.map((item, idx) => (
                         <div key={idx} className="flex gap-2 items-center">
-                            <span className="text-xs font-mono text-white/30 w-5 text-right shrink-0">{idx + 1}.</span>
+                            <span className="text-xs font-mono text-[#636363] w-5 text-right shrink-0">{idx + 1}.</span>
                             <input
                                 type="text"
                                 value={item}
                                 onChange={(e) => handleChange(idx, e.target.value)}
-                                className="flex-1 bg-white/[0.03] border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-[#819fa7]/60 font-sans"
+                                className="flex-1 bg-[#232323]/70 border border-[#636363]/35 rounded-lg px-3 py-1.5 text-sm text-[#CDCDCD] focus:outline-none focus:border-[#CDCDCD] font-sans"
                             />
                             <button
                                 type="button"
                                 onClick={() => handleRemove(idx)}
-                                className="text-white/30 hover:text-red-400 p-1.5 transition-colors shrink-0"
+                                className="text-[#636363] hover:text-[#CDCDCD] p-1.5 transition-colors shrink-0"
                                 title="Sil"
                             >
                                 <Trash2 className="w-4 h-4" />
@@ -387,7 +387,7 @@ export default function AdminPage() {
                         </div>
                     ))}
                     {list.length === 0 && (
-                        <p className="text-xs text-white/30 italic py-2">Henüz madde eklenmemiş.</p>
+                        <p className="text-xs text-[#636363] italic py-2">Henüz madde eklenmemiş.</p>
                     )}
                 </div>
                 <div className="pt-2 flex justify-end">
@@ -396,8 +396,8 @@ export default function AdminPage() {
                         disabled={!edited || saving}
                         className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                             edited 
-                                ? "bg-white text-black hover:bg-white/90 shadow-md" 
-                                : "bg-white/5 text-white/20 cursor-not-allowed"
+                                ? "bg-[#CDCDCD] text-[#0E0E0E] hover:bg-[#636363] hover:text-[#CDCDCD] shadow-md" 
+                                : "bg-[#232323] text-[#636363]/60 cursor-not-allowed"
                         }`}
                     >
                         {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
@@ -451,11 +451,11 @@ export default function AdminPage() {
 
         return (
             <div className="space-y-2">
-                <label className="text-[11px] font-mono text-white/50 uppercase tracking-wider">{label}</label>
+                <label className="text-[11px] font-mono text-[#636363] uppercase tracking-wider">{label}</label>
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                     {/* Preview thumbnail */}
                     {val && (
-                        <div className="w-20 h-12 rounded-lg overflow-hidden border border-white/10 bg-[#141414] shrink-0 relative">
+                        <div className="w-20 h-12 rounded-lg overflow-hidden border border-[#636363]/40 bg-[#0E0E0E] shrink-0 relative">
                             <img src={val} alt="Preview" className="w-full h-full object-cover" />
                         </div>
                     )}
@@ -466,7 +466,7 @@ export default function AdminPage() {
                             onChange={(e) => setVal(e.target.value)}
                             onBlur={() => { if (val !== value) saveField(path, val); }}
                             placeholder="/projects/... veya https://..."
-                            className="flex-1 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#819fa7]/60 font-sans"
+                            className="flex-1 bg-[#0E0E0E]/60 border border-[#636363]/40 rounded-xl px-3 py-2 text-sm text-[#CDCDCD] focus:outline-none focus:border-[#CDCDCD] font-sans"
                         />
                         <input
                             type="file"
@@ -479,7 +479,7 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
                             disabled={uploading}
-                            className="px-3.5 py-2 bg-white/10 hover:bg-white/15 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
+                            className="px-3.5 py-2 bg-[#232323] hover:bg-[#636363] text-[#CDCDCD] rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
                             title="Bilgisayardan fotoğraf yükle"
                         >
                             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
@@ -487,7 +487,7 @@ export default function AdminPage() {
                         </button>
                     </div>
                 </div>
-                {uploadErr && <p className="text-xs text-red-400">{uploadErr}</p>}
+                {uploadErr && <p className="text-xs text-[#CDCDCD]">{uploadErr}</p>}
             </div>
         );
     };
@@ -496,24 +496,24 @@ export default function AdminPage() {
     const ProjectItemEditor = ({ itemKey, item, basePath }: { itemKey: string; item: any; basePath: string }) => {
         const isExpanded = expandedItems.has(itemKey);
         return (
-            <div className="bg-white/[0.02] rounded-2xl border border-white/10 overflow-hidden">
+            <div className="bg-[#0E0E0E]/45 rounded-2xl border border-[#636363]/35 overflow-hidden">
                 <button
                     onClick={() => toggleExpand(itemKey)}
-                    className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
+                    className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-[#232323]/70 transition-colors"
                 >
                     <div className="flex items-center gap-3">
                         {item.image && (
-                            <img src={item.image} alt="" className="w-10 h-6 object-cover rounded border border-white/10 shrink-0 bg-[#161616]" />
+                            <img src={item.image} alt="" className="w-10 h-6 object-cover rounded border border-[#636363]/35 shrink-0 bg-[#0E0E0E]" />
                         )}
                         <div>
-                            <span className="font-semibold text-white text-sm block">{item.title || itemKey}</span>
-                            <span className="text-xs text-white/40 block">{item.category || itemKey} • {item.period || '2024'}</span>
+                            <span className="font-semibold text-[#CDCDCD] text-sm block">{item.title || itemKey}</span>
+                            <span className="text-xs text-[#636363] block">{item.category || itemKey} • {item.period || '2024'}</span>
                         </div>
                     </div>
-                    {isExpanded ? <ChevronDown className="w-4 h-4 text-white/50" /> : <ChevronRight className="w-4 h-4 text-white/50" />}
+                    {isExpanded ? <ChevronDown className="w-4 h-4 text-[#636363]" /> : <ChevronRight className="w-4 h-4 text-[#636363]" />}
                 </button>
                 {isExpanded && (
-                    <div className="px-5 pb-5 space-y-4 border-t border-white/5 pt-4">
+                    <div className="px-5 pb-5 space-y-4 border-t border-[#636363]/25 pt-4">
                         <Field label="Proje Başlığı" value={item.title || ""} path={`${basePath}.${itemKey}.title`} />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <Field label="Kategori (örn: AI / RAG / Full-Stack)" value={item.category || ""} path={`${basePath}.${itemKey}.category`} />
@@ -596,13 +596,13 @@ export default function AdminPage() {
         };
 
         return (
-            <div className="space-y-4 pt-3 border-t border-white/5">
+            <div className="space-y-4 pt-3 border-t border-[#636363]/25">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h3 className="text-sm font-semibold text-[#819fa7]">
+                        <h3 className="text-sm font-semibold text-[#CDCDCD]">
                             🎯 4 Dikey Kolon Teknoloji İkonları (Richard Miculob Stili)
                         </h3>
-                        <p className="text-xs text-white/40 mt-0.5">
+                        <p className="text-xs text-[#636363] mt-0.5">
                             Sol sütundaki 4 dikey teknoloji ikon grubunu buradan düzenleyebilir, yeni teknoloji ekleyip silebilirsin.
                         </p>
                     </div>
@@ -610,7 +610,7 @@ export default function AdminPage() {
                         <button
                             type="button"
                             onClick={handleSaveAll}
-                            className="px-4 py-2 bg-white text-black hover:bg-white/90 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all"
+                            className="px-4 py-2 bg-[#CDCDCD] text-[#0E0E0E] hover:bg-[#636363] hover:text-[#CDCDCD] rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all"
                         >
                             <Save className="w-3.5 h-3.5" /> Kolonları Kaydet
                         </button>
@@ -619,35 +619,35 @@ export default function AdminPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {cols.map((column, colIdx) => (
-                        <div key={colIdx} className="bg-white/[0.02] p-3.5 rounded-2xl border border-white/10 space-y-3">
-                            <div className="flex items-center justify-between pb-2 border-b border-white/5">
-                                <span className="font-mono text-xs font-semibold text-[#819fa7]">Kolon 0{colIdx + 1}</span>
+                        <div key={colIdx} className="bg-[#0E0E0E]/45 p-3.5 rounded-2xl border border-[#636363]/35 space-y-3">
+                            <div className="flex items-center justify-between pb-2 border-b border-[#636363]/25">
+                                <span className="font-mono text-xs font-semibold text-[#CDCDCD]">Kolon 0{colIdx + 1}</span>
                                 <button
                                     type="button"
                                     onClick={() => handleAddItem(colIdx)}
-                                    className="text-[11px] font-mono text-[#819fa7] hover:text-white flex items-center gap-1"
+                                    className="text-[11px] font-mono text-[#636363] hover:text-[#CDCDCD] flex items-center gap-1"
                                 >
                                     <Plus className="w-3 h-3" /> Ekle
                                 </button>
                             </div>
                             <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
                                 {column.map((tech, itemIdx) => (
-                                    <div key={itemIdx} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5">
+                                    <div key={itemIdx} className="p-2.5 rounded-xl bg-[#232323]/75 border border-[#636363]/25 space-y-1.5">
                                         <div className="flex items-center justify-between gap-2">
                                             <div className="flex items-center gap-2 flex-1">
-                                                <img src={tech.icon} alt="" className="w-5 h-5 object-contain shrink-0" onError={(e: any) => { e.target.style.display = 'none'; }} />
+                                                <img src={tech.icon} alt="" className="w-5 h-5 object-contain shrink-0 grayscale" onError={(e: any) => { e.target.style.display = 'none'; }} />
                                                 <input
                                                     type="text"
                                                     value={tech.name}
                                                     onChange={(e) => handleNameChange(colIdx, itemIdx, e.target.value)}
                                                     placeholder="Teknoloji Adı"
-                                                    className="w-full bg-transparent text-xs text-white font-medium focus:outline-none"
+                                                    className="w-full bg-transparent text-xs text-[#CDCDCD] font-medium focus:outline-none"
                                                 />
                                             </div>
                                             <button
                                                 type="button"
                                                 onClick={() => handleRemoveItem(colIdx, itemIdx)}
-                                                className="text-white/30 hover:text-red-400 p-1 transition-colors shrink-0"
+                                                className="text-[#636363] hover:text-[#CDCDCD] p-1 transition-colors shrink-0"
                                                 title="Sil"
                                             >
                                                 <Trash2 className="w-3.5 h-3.5" />
@@ -658,7 +658,7 @@ export default function AdminPage() {
                                             value={tech.icon}
                                             onChange={(e) => handleIconChange(colIdx, itemIdx, e.target.value)}
                                             placeholder="/images/skills/...svg"
-                                            className="w-full bg-white/5 border border-white/5 rounded px-2 py-1 text-[10.5px] font-mono text-white/50 focus:outline-none focus:text-white"
+                                            className="w-full bg-[#0E0E0E]/60 border border-[#636363]/25 rounded px-2 py-1 text-[10.5px] font-mono text-[#636363] focus:outline-none focus:text-[#CDCDCD]"
                                         />
                                     </div>
                                 ))}
@@ -675,20 +675,20 @@ export default function AdminPage() {
             return (
                 <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                        <p className="text-xs text-white/50">
+                        <p className="text-xs text-[#636363]">
                             Ham JSON verisini doğrudan düzenleyebilir veya tam yedek alabilirsiniz.
                         </p>
                         <div className="flex gap-2">
                             <button
                                 onClick={handleDownloadJson}
-                                className="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors"
+                                className="px-3 py-1.5 bg-[#0E0E0E] hover:bg-[#636363]/25 text-[#CDCDCD] border border-[#636363]/35 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors"
                             >
                                 <Download className="w-3.5 h-3.5" /> İndir ({lang}.json)
                             </button>
                         </div>
                     </div>
                     {rawJsonError && (
-                        <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-300 text-xs rounded-xl">
+                        <div className="p-3 bg-[#0E0E0E] border border-[#CDCDCD]/45 text-[#CDCDCD] text-xs rounded-xl">
                             {rawJsonError}
                         </div>
                     )}
@@ -696,15 +696,15 @@ export default function AdminPage() {
                         value={rawJsonText}
                         onChange={(e) => setRawJsonText(e.target.value)}
                         rows={24}
-                        className="w-full bg-[#0d0d0e] border border-white/10 rounded-2xl p-4 font-mono text-xs text-emerald-300 focus:outline-none focus:border-[#819fa7]/50 resize-y leading-relaxed"
+                        className="w-full bg-[#0E0E0E] border border-[#636363]/40 rounded-2xl p-4 font-mono text-xs text-[#CDCDCD] focus:outline-none focus:border-[#CDCDCD] resize-y leading-relaxed"
                         spellCheck={false}
                     />
                     <button
                         onClick={saveRawJson}
                         disabled={saving}
-                        className="px-6 py-2.5 bg-white text-black hover:bg-white/90 disabled:opacity-50 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-md"
+                        className="px-6 py-2.5 bg-[#CDCDCD] text-[#0E0E0E] hover:bg-[#636363] hover:text-[#CDCDCD] disabled:opacity-50 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-md"
                     >
-                        {saving ? <Loader2 className="w-4 h-4 animate-spin text-black" /> : <Save className="w-4 h-4 text-black" />}
+                        {saving ? <Loader2 className="w-4 h-4 animate-spin text-[#0E0E0E]" /> : <Save className="w-4 h-4" />}
                         Tüm JSON'u Kaydet
                     </button>
                 </div>
@@ -716,7 +716,7 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 🏠 Hero Başlık ve Metinleri
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -731,8 +731,8 @@ export default function AdminPage() {
                             </div>
                         </div>
 
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 🔘 Çağrı Butonları (Call To Action)
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -749,7 +749,7 @@ export default function AdminPage() {
                     <div className="space-y-6">
                         {/* 1. Üst Başlık & Profil */}
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 📌 Üst Başlık & Profil
                             </h3>
                             <Field label="Rozet (Üst Etiket - örn: HAKKIMDA / ABOUT ME)" value={sectionData.badge || ""} path="about.badge" />
@@ -758,8 +758,8 @@ export default function AdminPage() {
                         </div>
 
                         {/* 2. Sayaçlar / İstatistikler */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 📊 İstatistikler / Sayaçlar (Mavi Tik Yanındaki Rakamlar)
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -773,8 +773,8 @@ export default function AdminPage() {
                         </div>
 
                         {/* 3. Biyografi & CV */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 📝 Biyografi & Özgeçmiş (CV) Linki
                             </h3>
                             <Field label="Hakkımda Biyografi (Bio Paragrafı)" value={sectionData.bio || ""} path="about.bio" multiline />
@@ -785,8 +785,8 @@ export default function AdminPage() {
                         </div>
 
                         {/* 4. Şu Anda (Currently) */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 ⚡ Şu Anda (Currently) 3'lü Şerit
                             </h3>
                             <Field label="Bölüm Başlığı (örn: ŞU ANDA / CURRENTLY)" value={sectionData.currently?.title || ""} path="about.currently.title" />
@@ -801,8 +801,8 @@ export default function AdminPage() {
                         </div>
 
                         {/* 5. 3D Dönen Özellik Kartları (Traits) */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center gap-2">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center gap-2">
                                 🎴 Proje Kararı Kartları
                             </h3>
                             <Field label="Kart Üst Etiketi (örn: ÖZELLİK / TRAIT)" value={sectionData.traits?.label || ""} path="about.traits.label" />
@@ -820,7 +820,7 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📌 Genel Galeri Başlıkları</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📌 Genel Galeri Başlıkları</h3>
                             <Field label="Rozet (Üst Etiket - örn: ÖNE ÇIKAN ÇALIŞMALAR)" value={sectionData.badge || ""} path="projects.badge" />
                             <Field label="Galeri Başlığı (örn: Proje Galerisi / Work Gallery)" value={sectionData.title || ""} path="projects.title" />
                             <Field label="Alt Başlık / Açıklama" value={sectionData.subtitle || ""} path="projects.subtitle" multiline />
@@ -830,9 +830,9 @@ export default function AdminPage() {
                             </div>
                         </div>
 
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📦 Öne Çıkan Projeler (Kartlar ve Detay Sayfaları)</h3>
-                            <p className="text-xs text-white/40">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📦 Öne Çıkan Projeler (Kartlar ve Detay Sayfaları)</h3>
+                            <p className="text-xs text-[#636363]">
                                 Her bir projenin başlığını, açıklamasını, etiketlerini ve görselini buradan düzenleyebilir; doğrudan bilgisayarından yeni fotoğraf yükleyebilirsin.
                             </p>
                             {sectionData.items && Object.entries(sectionData.items).map(([key, item]: [string, any]) => (
@@ -851,17 +851,17 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📌 Genel Başlıklar (Richard Miculob Bento Grid)</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📌 Genel Başlıklar (Richard Miculob Bento Grid)</h3>
                             <Field label="Rozet (Üst Etiket - örn: YETENEKLER & UZMANLIKLAR)" value={sectionData.badge || ""} path="skills.badge" />
                             <Field label="Ana Başlık (örn: Neler Yapabilirim? / What I Can Do)" value={sectionData.title || ""} path="skills.title" />
                             <Field label="Alt Başlık / Açıklama" value={sectionData.subtitle || ""} path="skills.subtitle" multiline />
                         </div>
 
                         {/* Bento Card 1 */}
-                        <div className="space-y-4 pt-3 border-t border-white/5 bg-white/[0.02] p-4 rounded-2xl border border-white/10">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center justify-between">
+                        <div className="space-y-4 pt-3 bg-[#0E0E0E]/45 p-4 rounded-2xl border border-[#636363]/35">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center justify-between">
                                 <span>🧠 Bento Kart 01: AI, Bilgisayarlı Görü & Derin Öğrenme</span>
-                                <span className="font-mono text-xs text-white/40">01</span>
+                                <span className="font-mono text-xs text-[#636363]">01</span>
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <Field label="Kart Numarası" value={sectionData.bento?.card1?.number || "01"} path="skills.bento.card1.number" />
@@ -888,10 +888,10 @@ export default function AdminPage() {
                         </div>
 
                         {/* Bento Card 2 */}
-                        <div className="space-y-4 pt-3 border-t border-white/5 bg-white/[0.02] p-4 rounded-2xl border border-white/10">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center justify-between">
+                        <div className="space-y-4 pt-3 bg-[#0E0E0E]/45 p-4 rounded-2xl border border-[#636363]/35">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center justify-between">
                                 <span>⚡ Bento Kart 02: Backend, Sistemler & Programlama</span>
-                                <span className="font-mono text-xs text-white/40">02</span>
+                                <span className="font-mono text-xs text-[#636363]">02</span>
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <Field label="Kart Numarası" value={sectionData.bento?.card2?.number || "02"} path="skills.bento.card2.number" />
@@ -930,7 +930,7 @@ export default function AdminPage() {
                     <div className="space-y-6">
                         {/* Başlıklar & Sekmeler */}
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📌 Genel Bölüm Başlıkları & Sekmeler</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📌 Genel Bölüm Başlıkları & Sekmeler</h3>
                             <Field label="Rozet (Badge)" value={sectionData.badge || ""} path="experience.badge" />
                             <Field label="Başlık" value={sectionData.title || ""} path="experience.title" />
                             
@@ -942,15 +942,15 @@ export default function AdminPage() {
                         </div>
 
                         {/* Öne Çıkan Mühendislik Dersleri */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7] flex items-center justify-between">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD] flex items-center justify-between">
                                 <span>🎓 Öne Çıkan 10 Mühendislik Dersi (Eğitim Sekmesi Pill'leri)</span>
                             </h3>
                             <Field label="Dersler Başlığı" value={sectionData.coursesTitle || ""} path="experience.coursesTitle" />
                             
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
                                 {sectionData.courses && Object.entries(sectionData.courses).map(([courseKey, courseItem]: [string, any]) => (
-                                    <div key={courseKey} className="p-3 bg-white/[0.02] border border-white/10 rounded-xl space-y-2">
+                                    <div key={courseKey} className="p-3 bg-[#0E0E0E]/45 border border-[#636363]/35 rounded-xl space-y-2">
                                         <Field 
                                             label={`Ders: ${courseKey}`} 
                                             value={courseItem.title || ""} 
@@ -967,15 +967,15 @@ export default function AdminPage() {
                         </div>
 
                         {/* Geçmiş Öğeleri (Derece, Sertifikalar, Topluluk) */}
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">
                                 📜 Geçmiş Öğeleri (Dereceler, Sertifikalar, Topluluk Görevleri)
                             </h3>
                             <div className="space-y-3">
                                 {sectionData.items && Object.entries(sectionData.items).map(([key, item]: [string, any]) => (
-                                    <div key={key} className="bg-white/[0.02] rounded-xl border border-white/10 p-4 space-y-3">
+                                    <div key={key} className="bg-[#0E0E0E]/45 rounded-xl border border-[#636363]/35 p-4 space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <span className="font-mono text-xs text-[#819fa7] font-semibold">{key}</span>
+                                            <span className="font-mono text-xs text-[#CDCDCD] font-semibold">{key}</span>
                                         </div>
                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                             <Field label="Başlık" value={item.title || ""} path={`experience.items.${key}.title`} />
@@ -994,21 +994,21 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📌 Düşünce İlkeleri Başlıkları</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📌 Düşünce İlkeleri Başlıkları</h3>
                             <Field label="Rozet (Badge)" value={sectionData.badge || ""} path="thinking.badge" />
                             <Field label="Ana Başlık" value={sectionData.title || ""} path="thinking.title" />
                             <Field label="Alt Başlık" value={sectionData.subtitle || ""} path="thinking.subtitle" multiline />
                         </div>
 
-                        <div className="space-y-4 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">
+                        <div className="space-y-4 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">
                                 💡 6 Temel Mühendislik İlkesi (01 — 06)
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {sectionData.principles && Object.entries(sectionData.principles).map(([key, item]: [string, any], idx) => (
-                                    <div key={key} className="p-4 bg-white/[0.02] border border-white/10 rounded-2xl space-y-3">
+                                    <div key={key} className="p-4 bg-[#0E0E0E]/45 border border-[#636363]/35 rounded-2xl space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <span className="font-mono text-xs font-semibold text-[#819fa7]">0{idx + 1} // {key}</span>
+                                            <span className="font-mono text-xs font-semibold text-[#CDCDCD]">0{idx + 1} // {key}</span>
                                         </div>
                                         <Field label="İlke Başlığı" value={item.title || ""} path={`thinking.principles.${key}.title`} />
                                         <Field label="İlke Açıklaması" value={item.description || ""} path={`thinking.principles.${key}.description`} multiline />
@@ -1023,35 +1023,35 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">📌 AI Asistan Bölüm Başlıkları</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">📌 AI Asistan Bölüm Başlıkları</h3>
                             <Field label="Rozet (Badge)" value={sectionData.badge || ""} path="aiAssistant.badge" />
                             <Field label="Ana Başlık" value={sectionData.title || ""} path="aiAssistant.title" />
                             <Field label="Alt Başlık" value={sectionData.subtitle || ""} path="aiAssistant.subtitle" multiline />
                         </div>
 
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">💬 Konsol Başlıkları</h3>
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">💬 Konsol Başlıkları</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <Field label="Konsol Başlığı" value={sectionData.chatHeader?.title || ""} path="aiAssistant.chatHeader.title" />
                                 <Field label="Destekleyen Altyapı Metni" value={sectionData.chatHeader?.poweredBy || ""} path="aiAssistant.chatHeader.poweredBy" />
                             </div>
                         </div>
 
-                        <div className="space-y-3 pt-3 border-t border-white/5">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">⚡ 3 Temel Özellik (01, 02, 03 Şeridi)</h3>
+                        <div className="space-y-3 pt-3 border-t border-[#636363]/25">
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">⚡ 3 Temel Özellik (01, 02, 03 Şeridi)</h3>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <div className="p-3.5 bg-white/[0.02] border border-white/10 rounded-xl space-y-2">
-                                    <span className="font-mono text-xs font-semibold text-[#819fa7]">01 // Gerçek Zamanlı</span>
+                                <div className="p-3.5 bg-[#0E0E0E]/45 border border-[#636363]/35 rounded-xl space-y-2">
+                                    <span className="font-mono text-xs font-semibold text-[#CDCDCD]">01 // Gerçek Zamanlı</span>
                                     <Field label="Başlık" value={sectionData.features?.realtime?.title || ""} path="aiAssistant.features.realtime.title" />
                                     <Field label="Açıklama" value={sectionData.features?.realtime?.desc || ""} path="aiAssistant.features.realtime.desc" multiline />
                                 </div>
-                                <div className="p-3.5 bg-white/[0.02] border border-white/10 rounded-xl space-y-2">
-                                    <span className="font-mono text-xs font-semibold text-[#819fa7]">02 // Bağlam Farkında</span>
+                                <div className="p-3.5 bg-[#0E0E0E]/45 border border-[#636363]/35 rounded-xl space-y-2">
+                                    <span className="font-mono text-xs font-semibold text-[#CDCDCD]">02 // Bağlam Farkında</span>
                                     <Field label="Başlık" value={sectionData.features?.context?.title || ""} path="aiAssistant.features.context.title" />
                                     <Field label="Açıklama" value={sectionData.features?.context?.desc || ""} path="aiAssistant.features.context.desc" multiline />
                                 </div>
-                                <div className="p-3.5 bg-white/[0.02] border border-white/10 rounded-xl space-y-2">
-                                    <span className="font-mono text-xs font-semibold text-[#819fa7]">03 // Yeni projelerle güncelleniyor</span>
+                                <div className="p-3.5 bg-[#0E0E0E]/45 border border-[#636363]/35 rounded-xl space-y-2">
+                                    <span className="font-mono text-xs font-semibold text-[#CDCDCD]">03 // Yeni projelerle güncelleniyor</span>
                                     <Field label="Başlık" value={sectionData.features?.learning?.title || ""} path="aiAssistant.features.learning.title" />
                                     <Field label="Açıklama" value={sectionData.features?.learning?.desc || ""} path="aiAssistant.features.learning.desc" multiline />
                                 </div>
@@ -1064,7 +1064,7 @@ export default function AdminPage() {
                 return (
                     <div className="space-y-6">
                         <div className="space-y-3">
-                            <h3 className="text-sm font-semibold text-[#819fa7]">⚓ Alt Bilgi (Footer) Alanları</h3>
+                            <h3 className="text-sm font-semibold text-[#CDCDCD]">⚓ Alt Bilgi (Footer) Alanları</h3>
                             <Field label="Slogan / Tanıtım Metni (Tagline)" value={sectionData.tagline || ""} path="footer.tagline" multiline />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <Field label="Hızlı Bağlantılar Başlığı" value={sectionData.quickLinks || ""} path="footer.quickLinks" />
@@ -1082,7 +1082,7 @@ export default function AdminPage() {
             case "navigation":
                 return (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-semibold text-[#819fa7]">🧭 Menü Başlıkları</h3>
+                        <h3 className="text-sm font-semibold text-[#CDCDCD]">🧭 Menü Başlıkları</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <Field label="Hakkımda" value={sectionData.about || ""} path="navigation.about" />
                             <Field label="Projeler" value={sectionData.projects || ""} path="navigation.projects" />
@@ -1097,7 +1097,7 @@ export default function AdminPage() {
             case "contact":
                 return (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-semibold text-[#819fa7]">📬 İletişim Formu Alanları</h3>
+                        <h3 className="text-sm font-semibold text-[#CDCDCD]">📬 İletişim Formu Alanları</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <Field label="Başlık" value={sectionData.title || ""} path="contact.title" />
                             <Field label="İsim Etiketi" value={sectionData.name || ""} path="contact.name" />
@@ -1116,7 +1116,7 @@ export default function AdminPage() {
             case "metadata":
                 return (
                     <div className="space-y-4">
-                        <h3 className="text-sm font-semibold text-[#819fa7]">🌐 SEO Meta Etiketleri</h3>
+                        <h3 className="text-sm font-semibold text-[#CDCDCD]">🌐 SEO Meta Etiketleri</h3>
                         <Field label="Site Başlığı (Tarayıcı Sekmesi / Browser Title)" value={translations.metadata?.title || ""} path="metadata.title" />
                         <Field label="Site Açıklaması (Google Arama Sonucu / Meta Description)" value={translations.metadata?.description || ""} path="metadata.description" multiline />
                     </div>
@@ -1125,7 +1125,7 @@ export default function AdminPage() {
             default:
                 return (
                     <div className="space-y-3">
-                        <p className="text-xs text-white/50 mb-4">Bu bölümün tüm alanları:</p>
+                        <p className="text-xs text-[#636363] mb-4">Bu bölümün tüm alanları:</p>
                         {Object.entries(sectionData).map(([k, v]: [string, any]) => {
                             if (typeof v === "string") {
                                 return <Field key={k} label={k} value={v} path={`${activeTab}.${k}`} />;
@@ -1138,22 +1138,22 @@ export default function AdminPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-white">
+        <div className="min-h-screen bg-[#0E0E0E] text-[#CDCDCD]">
             {/* Header */}
-            <header className="sticky top-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/10">
+            <header className="sticky top-0 z-50 bg-[#0E0E0E]/95 backdrop-blur-xl border-b border-[#636363]/35">
                 <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <h1 className="text-base font-bold font-display text-white flex items-center gap-2">
-                            <Terminal className="w-5 h-5 text-[#819fa7]" />
+                        <h1 className="text-base font-bold font-display text-[#CDCDCD] flex items-center gap-2">
+                            <Terminal className="w-5 h-5 text-[#636363]" />
                             <span>Admin CMS</span>
                         </h1>
-                        <div className="flex bg-white/[0.03] rounded-xl p-1 border border-white/10">
+                        <div className="flex bg-[#232323] rounded-xl p-1 border border-[#636363]/35">
                             <button
                                 onClick={() => setLang("tr")}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                     lang === "tr" 
-                                        ? "bg-white text-black shadow-sm" 
-                                        : "text-white/50 hover:text-white"
+                                        ? "bg-[#CDCDCD] text-[#0E0E0E] shadow-sm" 
+                                        : "text-[#636363] hover:text-[#CDCDCD]"
                                 }`}
                             >
                                 🇹🇷 Türkçe
@@ -1162,8 +1162,8 @@ export default function AdminPage() {
                                 onClick={() => setLang("en")}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                     lang === "en" 
-                                        ? "bg-white text-black shadow-sm" 
-                                        : "text-white/50 hover:text-white"
+                                        ? "bg-[#CDCDCD] text-[#0E0E0E] shadow-sm" 
+                                        : "text-[#636363] hover:text-[#CDCDCD]"
                                 }`}
                             >
                                 🇬🇧 English
@@ -1177,7 +1177,7 @@ export default function AdminPage() {
                                     initial={{ opacity: 0, y: -5 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0 }}
-                                    className="text-white text-xs font-mono bg-white/10 border border-white/20 px-3 py-1.5 rounded-xl shadow-sm"
+                                    className="text-[#CDCDCD] text-xs font-mono bg-[#232323] border border-[#636363]/40 px-3 py-1.5 rounded-xl shadow-sm"
                                 >
                                     {saveMessage}
                                 </motion.span>
@@ -1186,14 +1186,14 @@ export default function AdminPage() {
                         <button
                             onClick={() => fetchTranslations(token || "", lang)}
                             title="Yenile"
-                            className="p-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-white/70 text-xs transition-colors"
+                            className="p-2.5 bg-[#232323] hover:bg-[#636363]/30 rounded-xl text-[#CDCDCD] text-xs transition-colors"
                         >
                             <RefreshCw className="w-4 h-4" />
                         </button>
                         <button
                             onClick={handleDownloadJson}
                             title="JSON İndir"
-                            className="flex items-center gap-1.5 px-3.5 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-white/70 text-xs font-semibold transition-colors"
+                            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#232323] hover:bg-[#636363]/30 rounded-xl text-[#CDCDCD] text-xs font-semibold transition-colors"
                         >
                             <Download className="w-4 h-4" />
                             <span className="hidden sm:inline">JSON İndir</span>
@@ -1202,14 +1202,14 @@ export default function AdminPage() {
                             href={`/${lang}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/15 border border-white/15 rounded-xl text-white text-xs font-semibold transition-all"
+                            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#232323] hover:bg-[#636363]/30 border border-[#636363]/40 rounded-xl text-[#CDCDCD] text-xs font-semibold transition-all"
                         >
-                            <Monitor className="w-4 h-4 text-[#819fa7]" />
+                            <Monitor className="w-4 h-4 text-[#636363]" />
                             <span className="hidden sm:inline">Siteyi Gör ↗</span>
                         </a>
                         <button
                             onClick={handleLogout}
-                            className="flex items-center gap-1.5 px-3 py-2 text-red-400/80 hover:text-red-400 text-xs font-medium transition-colors"
+                            className="flex items-center gap-1.5 px-3 py-2 text-[#636363] hover:text-[#CDCDCD] text-xs font-medium transition-colors"
                         >
                             <LogOut className="w-4 h-4" />
                             <span className="hidden sm:inline">Çıkış</span>
@@ -1228,12 +1228,12 @@ export default function AdminPage() {
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-left text-xs font-medium transition-all ${
                                     activeTab === tab.id
-                                        ? "bg-white/10 text-white border border-white/15 shadow-sm font-semibold"
-                                        : "text-white/60 hover:text-white hover:bg-white/5"
+                                        ? "bg-[#232323] text-[#CDCDCD] border border-[#636363]/45 shadow-sm font-semibold"
+                                        : "text-[#636363] hover:text-[#CDCDCD] hover:bg-[#232323]/60"
                                 }`}
                             >
                                 <span>{tab.label}</span>
-                                {activeTab === tab.id && <div className="w-1.5 h-1.5 rounded-full bg-[#819fa7]" />}
+                                {activeTab === tab.id && <div className="w-1.5 h-1.5 rounded-full bg-[#CDCDCD]" />}
                             </button>
                         ))}
                     </div>
@@ -1243,24 +1243,24 @@ export default function AdminPage() {
                 <main className="flex-1 min-w-0">
                     {loading ? (
                         <div className="flex flex-col items-center justify-center py-24 gap-3">
-                            <Loader2 className="w-8 h-8 text-[#819fa7] animate-spin" />
-                            <p className="text-xs text-white/40 font-mono">İçerikler yükleniyor...</p>
+                            <Loader2 className="w-8 h-8 text-[#CDCDCD] animate-spin" />
+                            <p className="text-xs text-[#636363] font-mono">İçerikler yükleniyor...</p>
                         </div>
                     ) : (
                         <motion.div
                             key={`${lang}-${activeTab}`}
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-[#111113] rounded-3xl border border-white/10 p-6 sm:p-8 shadow-2xl"
+                            className="bg-[#232323] rounded-3xl border border-[#636363]/40 p-6 sm:p-8 shadow-2xl"
                         >
-                            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/5">
-                                <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+                            <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#636363]/25">
+                                <h2 className="text-base font-bold text-[#CDCDCD] flex items-center gap-2.5">
                                     <span>{TABS.find(t => t.id === activeTab)?.label}</span>
-                                    <span className="text-xs px-2.5 py-0.5 rounded-lg bg-white/10 text-[#819fa7] border border-white/10 font-mono">
+                                    <span className="text-xs px-2.5 py-0.5 rounded-lg bg-[#0E0E0E]/60 text-[#CDCDCD] border border-[#636363]/35 font-mono">
                                         {lang.toUpperCase()}
                                     </span>
                                 </h2>
-                                <span className="text-[11px] font-mono text-white/40 hidden sm:inline">
+                                <span className="text-[11px] font-mono text-[#636363] hidden sm:inline">
                                     Alanı düzenleyip sağdaki butona bastığında anında kaydedilir.
                                 </span>
                             </div>

@@ -45,8 +45,8 @@ function NeuralSphere() {
       {/* Transparent core */}
       <Sphere args={[2.0, 64, 64]}>
         <meshPhysicalMaterial
-          color="#819fa7"
-          emissive="#819fa7"
+          color="#CDCDCD"
+          emissive="#636363"
           emissiveIntensity={0.2}
           roughness={0.1}
           metalness={0.9}
@@ -60,7 +60,7 @@ function NeuralSphere() {
       {/* Dense wireframe network */}
       <Sphere args={[2.0, 24, 24]}>
         <meshBasicMaterial
-          color="#819fa7"
+          color="#CDCDCD"
           wireframe
           transparent
           opacity={0.6}
@@ -70,7 +70,7 @@ function NeuralSphere() {
       {/* Outer sparse wireframe */}
       <Sphere args={[2.05, 12, 12]}>
         <meshBasicMaterial
-          color="#5b6e74"
+          color="#636363"
           wireframe
           transparent
           opacity={0.3}
@@ -103,8 +103,8 @@ function NeuralNodes({ nodes }: { nodes: Array<{ x: number; y: number; z: number
         <mesh key={i} position={[pos.x, pos.y, pos.z]}>
           <sphereGeometry args={[0.04, 8, 8]} />
           <meshStandardMaterial
-            color="#819fa7"
-            emissive="#819fa7"
+            color="#CDCDCD"
+            emissive="#CDCDCD"
             emissiveIntensity={1.0}
           />
         </mesh>
@@ -188,7 +188,7 @@ function NeuralConnections({ nodes }: { nodes: Array<{ x: number; y: number; z: 
           const points = [conn.start, conn.end];
           const geometry = new THREE.BufferGeometry().setFromPoints(points);
           const material = new THREE.LineBasicMaterial({
-            color: '#819fa7',
+            color: '#636363',
             transparent: true,
             opacity: 0.2
           });
@@ -204,8 +204,8 @@ function NeuralConnections({ nodes }: { nodes: Array<{ x: number; y: number; z: 
           <mesh key={i}>
             <sphereGeometry args={[0.02, 8, 8]} />
             <meshStandardMaterial
-              color="#819fa7"
-              emissive="#819fa7"
+              color="#CDCDCD"
+              emissive="#CDCDCD"
               emissiveIntensity={2.0}
               transparent
               opacity={0.8}
@@ -287,7 +287,7 @@ function ParticleStreams() {
       </bufferGeometry>
       <pointsMaterial
         size={0.015}
-        color="#819fa7"
+        color="#CDCDCD"
         transparent
         opacity={0.6}
         sizeAttenuation
@@ -343,8 +343,8 @@ function FloatingDataPoints() {
         <mesh key={i} position={[point.x, point.y, point.z]}>
           <sphereGeometry args={[0.025, 8, 8]} />
           <meshStandardMaterial
-            color="#5b6e74"
-            emissive="#5b6e74"
+            color="#636363"
+            emissive="#636363"
             emissiveIntensity={0.8}
             transparent
             opacity={0.7}
@@ -382,8 +382,8 @@ function GeometricRings() {
       <mesh ref={outerRingRef}>
         <torusGeometry args={[3.2, 0.02, 6, 6]} />
         <meshStandardMaterial
-          color="#819fa7"
-          emissive="#819fa7"
+          color="#CDCDCD"
+          emissive="#CDCDCD"
           emissiveIntensity={0.6}
         />
       </mesh>
@@ -391,8 +391,8 @@ function GeometricRings() {
       <mesh ref={middleRingRef}>
         <torusGeometry args={[2.8, 0.018, 8, 8]} />
         <meshStandardMaterial
-          color="#5b6e74"
-          emissive="#5b6e74"
+          color="#636363"
+          emissive="#636363"
           emissiveIntensity={0.5}
         />
       </mesh>
@@ -400,8 +400,8 @@ function GeometricRings() {
       <mesh ref={innerRingRef}>
         <torusGeometry args={[2.3, 0.015, 12, 12]} />
         <meshStandardMaterial
-          color="#819fa7"
-          emissive="#819fa7"
+          color="#CDCDCD"
+          emissive="#CDCDCD"
           emissiveIntensity={0.4}
         />
       </mesh>
@@ -428,15 +428,15 @@ function DynamicLights() {
   return (
     <>
       <ambientLight intensity={0.3} />
-      <pointLight ref={light1Ref} position={[6, 6, 6]} intensity={1.5} color="#819fa7" />
-      <pointLight ref={light2Ref} position={[-6, -6, 3]} intensity={0.8} color="#5b6e74" />
-      <pointLight position={[0, 0, 8]} intensity={0.6} color="#819fa7" />
+      <pointLight ref={light1Ref} position={[6, 6, 6]} intensity={1.5} color="#CDCDCD" />
+      <pointLight ref={light2Ref} position={[-6, -6, 3]} intensity={0.8} color="#636363" />
+      <pointLight position={[0, 0, 8]} intensity={0.6} color="#CDCDCD" />
       <spotLight
         position={[0, 8, 0]}
         angle={0.4}
         penumbra={1}
         intensity={0.7}
-        color="#819fa7"
+        color="#CDCDCD"
       />
     </>
   );

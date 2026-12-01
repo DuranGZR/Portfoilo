@@ -15,7 +15,7 @@ const CARD_POSITIONS = [
 export default function About() {
   const t = useTranslations('about');
   const locale = useLocale();
-  const messages = useMessages() as any;
+  const messages = useMessages() as { about?: { traits?: { items?: string[] } } };
   const activeCvHref =
     locale === 'en' ? '/cv/Duran_Gezer_CV_EN.pdf' : '/cv/Duran_Gezer_CV_TR.pdf';
 
@@ -29,15 +29,15 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-6 bg-[#0d0d0d] portfolio-light:bg-paper content-visibility-auto">
+    <section id="about" className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-6 bg-[#0E0E0E] portfolio-light:bg-paper content-visibility-auto">
       <div className="relative z-10 max-w-[1100px] w-full mx-auto md:my-auto">
         {/* Section Label + Title (Dile göre dinamik: TR'de HAKKIMDA, EN'de ABOUT ME) */}
         <SectionReveal delay={0}>
           <div className="mb-8">
-            <div className="font-mono text-xs font-medium tracking-normal text-[#819fa7] portfolio-light:text-ink-accent normal-case mb-2">
+            <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-2">
               {t('badge')}
             </div>
-            <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#f3f5f9] portfolio-light:text-ink tracking-tight leading-[1.08]">
+            <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.08]">
               {t('headline')}
             </h2>
           </div>
@@ -48,7 +48,7 @@ export default function About() {
           <div className="flex flex-col sm:flex-row items-start gap-6 md:gap-7">
           {/* Avatar (140x140px tam yuvarlak profil çerçevesi) */}
           <div className="shrink-0">
-            <div className="w-[140px] h-[140px] rounded-full overflow-hidden border border-white/10 portfolio-light:border-paper-line bg-[#161616] portfolio-light:bg-paper-tint relative flex items-center justify-center">
+            <div className="w-[140px] h-[140px] rounded-full overflow-hidden border border-[#636363]/40 portfolio-light:border-paper-line bg-[#232323] portfolio-light:bg-paper-tint relative flex items-center justify-center">
               {!imgFailed ? (
                 <img
                   src="/profilFoto.jpg"
@@ -58,7 +58,7 @@ export default function About() {
                   draggable={false}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1a2327] portfolio-light:from-paper-tint to-[#0f1416] portfolio-light:to-paper-raised text-[#819fa7] portfolio-light:text-ink-accent select-none">
+                <div className="w-full h-full flex items-center justify-center bg-[#232323] portfolio-light:bg-paper-tint text-[#CDCDCD] portfolio-light:text-ink-accent select-none">
                   <span className="font-display font-bold text-3xl tracking-wider text-gradient">
                     DG
                   </span>
@@ -70,40 +70,40 @@ export default function About() {
           {/* Profile Info (İsim, Sayaçlar ve Biyografi) */}
           <div className="flex-1 flex flex-col gap-2">
             {/* İsim */}
-            <div className="inline-flex items-center gap-2 text-xl font-bold text-[#f3f5f9] portfolio-light:text-ink tracking-tight font-display">
+            <div className="inline-flex items-center gap-2 text-xl font-bold text-[#CDCDCD] portfolio-light:text-ink tracking-tight font-display">
               <span>{t('name')}</span>
             </div>
 
             {/* Quick Stats: PROJECTS | CERTIFICATES | GRADUATED */}
             <div className="flex flex-row items-center gap-8 mt-1">
               <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-xs font-medium text-white/40 portfolio-light:text-ink-muted tracking-normal normal-case">
+                <span className="font-mono text-xs font-medium text-[#636363] portfolio-light:text-ink-muted tracking-normal normal-case">
                   {t('stats.projectsLabel')}
                 </span>
-                <span className="text-base font-bold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                <span className="text-base font-bold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                   {t('stats.projectsValue')}
                 </span>
               </div>
               <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-xs font-medium text-white/40 portfolio-light:text-ink-muted tracking-normal normal-case">
+                <span className="font-mono text-xs font-medium text-[#636363] portfolio-light:text-ink-muted tracking-normal normal-case">
                   {t('stats.certsLabel')}
                 </span>
-                <span className="text-base font-bold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                <span className="text-base font-bold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                   {t('stats.certsValue')}
                 </span>
               </div>
               <div className="flex flex-col gap-0.5">
-                <span className="font-mono text-xs font-medium text-white/40 portfolio-light:text-ink-muted tracking-normal normal-case">
+                <span className="font-mono text-xs font-medium text-[#636363] portfolio-light:text-ink-muted tracking-normal normal-case">
                   {t('stats.gradLabel')}
                 </span>
-                <span className="text-base font-bold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                <span className="text-base font-bold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                   {t('stats.gradValue')}
                 </span>
               </div>
             </div>
 
             {/* Description Paragraph */}
-            <div className="text-[15px] leading-[1.8] text-white/60 portfolio-light:text-ink-muted mt-3 space-y-4 max-w-[950px]">
+            <div className="text-[15px] leading-[1.8] text-[#CDCDCD]/70 portfolio-light:text-ink-muted mt-3 space-y-4 max-w-[950px]">
               <p>
                 {t('bio')}
               </p>
@@ -113,17 +113,17 @@ export default function About() {
                   href={activeCvHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white portfolio-light:text-ink font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity"
+                  className="text-[#CDCDCD] portfolio-light:text-ink font-semibold underline underline-offset-4 hover:opacity-75 transition-opacity"
                 >
                   {t('resumeLink')}
                 </a>{' '}
-                <span className="text-xs font-mono text-white/40 portfolio-light:text-ink-muted">
+                <span className="text-xs font-mono text-[#636363] portfolio-light:text-ink-muted">
                   (
                   <a
                     href="/cv/Duran_Gezer_CV_TR.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white portfolio-light:hover:text-ink transition-colors"
+                    className="hover:text-[#CDCDCD] portfolio-light:hover:text-ink transition-colors"
                   >
                     TR
                   </a>
@@ -132,7 +132,7 @@ export default function About() {
                     href="/cv/Duran_Gezer_CV_EN.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-white portfolio-light:hover:text-ink transition-colors"
+                    className="hover:text-[#CDCDCD] portfolio-light:hover:text-ink transition-colors"
                   >
                     EN
                   </a>
@@ -150,20 +150,20 @@ export default function About() {
           <div className="mt-8 pt-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* Sol Taraf: CURRENTLY Strip */}
           <div className="flex flex-col gap-3">
-            <div className="font-mono text-xs font-medium tracking-normal text-white/40 portfolio-light:text-ink-muted normal-case">
+            <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-muted normal-case">
               {t('currently.title')}
             </div>
             <div className="flex flex-wrap items-center gap-6 sm:gap-7">
               {/* Building */}
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#1a1a1a] portfolio-light:bg-paper-raised border border-white/10 portfolio-light:border-paper-line text-[#f3f5f9] portfolio-light:text-ink shrink-0">
-                  <Code2 className="w-4 h-4 text-[#819fa7] portfolio-light:text-ink-accent" />
+                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#232323] portfolio-light:bg-paper-raised border border-[#636363]/40 portfolio-light:border-paper-line text-[#CDCDCD] portfolio-light:text-ink shrink-0">
+                  <Code2 className="w-4 h-4 text-[#CDCDCD] portfolio-light:text-ink-accent" />
                 </span>
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                  <span className="text-sm font-semibold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                     {t('currently.buildingLabel')}
                   </span>
-                  <span className="text-xs text-white/40 portfolio-light:text-ink-muted leading-tight">
+                  <span className="text-xs text-[#CDCDCD]/60 portfolio-light:text-ink-muted leading-tight">
                     {t('currently.buildingDesc')}
                   </span>
                 </div>
@@ -171,14 +171,14 @@ export default function About() {
 
               {/* Exploring */}
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#1a1a1a] portfolio-light:bg-paper-raised border border-white/10 portfolio-light:border-paper-line text-[#f3f5f9] portfolio-light:text-ink shrink-0">
-                  <FlaskConical className="w-4 h-4 text-[#819fa7] portfolio-light:text-ink-accent" />
+                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#232323] portfolio-light:bg-paper-raised border border-[#636363]/40 portfolio-light:border-paper-line text-[#CDCDCD] portfolio-light:text-ink shrink-0">
+                  <FlaskConical className="w-4 h-4 text-[#CDCDCD] portfolio-light:text-ink-accent" />
                 </span>
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                  <span className="text-sm font-semibold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                     {t('currently.exploringLabel')}
                   </span>
-                  <span className="text-xs text-white/40 portfolio-light:text-ink-muted leading-tight">
+                  <span className="text-xs text-[#CDCDCD]/60 portfolio-light:text-ink-muted leading-tight">
                     {t('currently.exploringDesc')}
                   </span>
                 </div>
@@ -186,14 +186,14 @@ export default function About() {
 
               {/* Learning */}
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#1a1a1a] portfolio-light:bg-paper-raised border border-white/10 portfolio-light:border-paper-line text-[#f3f5f9] portfolio-light:text-ink shrink-0">
-                  <Rocket className="w-4 h-4 text-[#819fa7] portfolio-light:text-ink-accent" />
+                <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[#232323] portfolio-light:bg-paper-raised border border-[#636363]/40 portfolio-light:border-paper-line text-[#CDCDCD] portfolio-light:text-ink shrink-0">
+                  <Rocket className="w-4 h-4 text-[#CDCDCD] portfolio-light:text-ink-accent" />
                 </span>
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-[#f3f5f9] portfolio-light:text-ink leading-tight">
+                  <span className="text-sm font-semibold text-[#CDCDCD] portfolio-light:text-ink leading-tight">
                     {t('currently.learningLabel')}
                   </span>
-                  <span className="text-xs text-white/40 portfolio-light:text-ink-muted leading-tight">
+                  <span className="text-xs text-[#CDCDCD]/60 portfolio-light:text-ink-muted leading-tight">
                     {t('currently.learningDesc')}
                   </span>
                 </div>
@@ -207,7 +207,7 @@ export default function About() {
               type="button"
               disabled={traits.length < 2}
               onClick={handleStackClick}
-              className="relative w-[240px] h-[170px] text-left cursor-pointer select-none rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#819fa7]"
+              className="relative w-[240px] h-[170px] text-left cursor-pointer select-none rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#CDCDCD]"
               style={{ perspective: '800px' }}
               aria-label={`${traits[currentIndex]}. ${t('traits.next')}`}
               title={t('traits.next')}
@@ -232,9 +232,9 @@ export default function About() {
                   // Front Card (Tilted slightly left)
                   styleObj = {
                     ...styleObj,
-                    background: 'var(--about-card-raised, #141414)',
-                    border: '1px solid var(--about-card-line, rgba(255, 255, 255, 0.12))',
-                    boxShadow: 'var(--about-card-shadow, 0 20px 40px -15px rgba(0, 0, 0, 0.7))',
+                    background: 'var(--about-card-raised, #232323)',
+                    border: '1px solid var(--about-card-line, rgba(99, 99, 99, 0.45))',
+                    boxShadow: 'var(--about-card-shadow, 0 20px 40px -15px rgba(14, 14, 14, 0.8))',
                     transform: `translate(${CARD_POSITIONS[0].tx}px, ${CARD_POSITIONS[0].ty}px) rotate(${CARD_POSITIONS[0].rot}deg) scale(${CARD_POSITIONS[0].sc})`,
                     opacity: CARD_POSITIONS[0].op,
                     zIndex: CARD_POSITIONS[0].z,
@@ -243,9 +243,9 @@ export default function About() {
                   // Second Card (Tilted right)
                   styleObj = {
                     ...styleObj,
-                    background: 'var(--about-card-tint, #131313)',
-                    border: '1px solid var(--about-card-line, rgba(255, 255, 255, 0.08))',
-                    boxShadow: 'var(--about-card-shadow, 0 14px 30px -12px rgba(0, 0, 0, 0.5))',
+                    background: 'var(--about-card-tint, #232323)',
+                    border: '1px solid var(--about-card-line, rgba(99, 99, 99, 0.35))',
+                    boxShadow: 'var(--about-card-shadow, 0 14px 30px -12px rgba(14, 14, 14, 0.65))',
                     transform: `translate(${CARD_POSITIONS[1].tx}px, ${CARD_POSITIONS[1].ty}px) rotate(${CARD_POSITIONS[1].rot}deg) scale(${CARD_POSITIONS[1].sc})`,
                     opacity: CARD_POSITIONS[1].op,
                     zIndex: CARD_POSITIONS[1].z,
@@ -254,9 +254,9 @@ export default function About() {
                   // Third Card (Tilted left)
                   styleObj = {
                     ...styleObj,
-                    background: 'var(--about-card-selected, #111111)',
-                    border: '1px solid var(--about-card-line, rgba(255, 255, 255, 0.05))',
-                    boxShadow: 'var(--about-card-shadow, 0 10px 25px -12px rgba(0, 0, 0, 0.4))',
+                    background: 'var(--about-card-selected, #232323)',
+                    border: '1px solid var(--about-card-line, rgba(99, 99, 99, 0.25))',
+                    boxShadow: 'var(--about-card-shadow, 0 10px 25px -12px rgba(14, 14, 14, 0.5))',
                     transform: `translate(${CARD_POSITIONS[2].tx}px, ${CARD_POSITIONS[2].ty}px) rotate(${CARD_POSITIONS[2].rot}deg) scale(${CARD_POSITIONS[2].sc})`,
                     opacity: CARD_POSITIONS[2].op,
                     zIndex: CARD_POSITIONS[2].z,
@@ -265,8 +265,8 @@ export default function About() {
                   // Exiting Card (Sliding out to the top-right)
                   styleObj = {
                     ...styleObj,
-                    background: 'var(--about-card-raised, #141414)',
-                    border: '1px solid var(--about-card-line, rgba(255, 255, 255, 0.05))',
+                    background: 'var(--about-card-raised, #232323)',
+                    border: '1px solid var(--about-card-line, rgba(99, 99, 99, 0.25))',
                     transform: `translate(${CARD_POSITIONS[3].tx}px, ${CARD_POSITIONS[3].ty}px) rotate(${CARD_POSITIONS[3].rot}deg) scale(${CARD_POSITIONS[3].sc})`,
                     opacity: 0,
                     zIndex: 5,
@@ -276,7 +276,7 @@ export default function About() {
                   // Other hidden cards
                   styleObj = {
                     ...styleObj,
-                    background: 'var(--about-card-selected, #111111)',
+                    background: 'var(--about-card-selected, #232323)',
                     border: 'none',
                     transform: 'translate(40px, 30px) scale(0.8)',
                     opacity: 0,
@@ -287,10 +287,10 @@ export default function About() {
 
                 return (
                   <span key={trait} style={styleObj} aria-hidden={pos !== 0} className="motion-reduce:!transition-none">
-                    <span className="font-mono text-xs font-medium text-white/40 portfolio-light:text-ink-muted">
+                    <span className="font-mono text-xs font-medium text-[#636363] portfolio-light:text-ink-muted">
                       {t('traits.label')} · {index + 1}/{traits.length}
                     </span>
-                    <span className="text-base font-semibold leading-relaxed text-[#f3f5f9] portfolio-light:text-ink">
+                    <span className="text-base font-semibold leading-relaxed text-[#CDCDCD] portfolio-light:text-ink">
                       {trait}
                     </span>
                   </span>

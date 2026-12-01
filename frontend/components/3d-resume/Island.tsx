@@ -94,7 +94,7 @@ const Island = memo(function Island({
             {/* Main platform - clean cylinder */}
             <mesh>
                 <cylinderGeometry args={[3.2, 3.5, 0.6, 28]} />
-                <meshStandardMaterial color="#0c0c0c" metalness={0.92} roughness={0.18} />
+                <meshStandardMaterial color="#232323" metalness={0.92} roughness={0.18} />
             </mesh>
 
             {/* Top surface accent */}
@@ -112,7 +112,7 @@ const Island = memo(function Island({
             {/* Inner dark circle */}
             <mesh position={[0, 0.33, 0]}>
                 <cylinderGeometry args={[2.4, 2.4, 0.02, 28]} />
-                <meshStandardMaterial color="#080808" metalness={0.9} roughness={0.2} />
+                <meshStandardMaterial color="#0E0E0E" metalness={0.9} roughness={0.2} />
             </mesh>
 
             {/* Outer ring - thin elegant */}
@@ -130,7 +130,7 @@ const Island = memo(function Island({
             {/* Bottom crystal */}
             <mesh position={[0, -0.8, 0]}>
                 <coneGeometry args={[2.8, 1.5, 24]} />
-                <meshStandardMaterial color="#050505" metalness={0.92} roughness={0.14} />
+                <meshStandardMaterial color="#0E0E0E" metalness={0.92} roughness={0.14} />
             </mesh>
 
             {/* Center icon */}
@@ -140,7 +140,7 @@ const Island = memo(function Island({
             <Text
                 position={[0, 2.5, 0]}
                 fontSize={0.5}
-                color="#f3f5f9"
+                color="#CDCDCD"
                 anchorX="center"
                 anchorY="middle"
                 letterSpacing={0.05}
@@ -153,7 +153,7 @@ const Island = memo(function Island({
                 <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                     <ringGeometry args={[3.7, 3.85, 36]} />
                     <meshBasicMaterial
-                        color="#ffffff"
+                        color="#CDCDCD"
                         transparent
                         opacity={0.4}
                         side={THREE.DoubleSide}

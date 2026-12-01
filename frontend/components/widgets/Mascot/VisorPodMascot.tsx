@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Image from 'next/image';
 import {
   motion,
   useMotionValue,
@@ -8,11 +9,6 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
-
-export const MASCOT_IDLE_EYES = [
-  'M 33 55.5 C 34.8 45, 46.2 45, 48 55.5',
-  'M 61 55.5 C 62.8 45, 74.2 45, 76 55.5',
-] as const;
 
 export type MascotMood =
   | 'idle'
@@ -33,7 +29,7 @@ interface VisorPodMascotProps {
   isIntroducing?: boolean;
   /** Normalized 0..1 reading sweep progress while the user types */
   typingProgress?: number;
-  /** Live syllable energy (0..1) driving the 5-bar LED voice equalizer & audio aura */
+  /** Live syllable energy (0..1) driving the articulated jaw & forehead circuit */
   speechEnergy?: number;
   /** Syllable tick counter driving subtle conversational head gestures */
   speechTick?: number;
@@ -47,19 +43,11 @@ interface VisorPodMascotProps {
 }
 
 const SIZE_MAP = {
-  sm: { width: 40, height: 36 },
-  md: { width: 52, height: 47 },
-  lg: { width: 74, height: 67 },
-  xl: { width: 88, height: 80 },
+  sm: { width: 44, height: 44 },
+  md: { width: 56, height: 56 },
+  lg: { width: 74, height: 74 },
+  xl: { width: 90, height: 90 },
 } as const;
-
-const EQUALIZER_BARS = [
-  { cx: 44.5, weight: 0.48, phase: 0.7 },
-  { cx: 49.5, weight: 0.82, phase: 1.3 },
-  { cx: 54.5, weight: 1.0, phase: 0.0 },
-  { cx: 59.5, weight: 0.78, phase: 1.9 },
-  { cx: 64.5, weight: 0.45, phase: 0.4 },
-] as const;
 
 export default function VisorPodMascot({
   mood = 'idle',
@@ -88,45 +76,29 @@ export default function VisorPodMascot({
   const rawLookX = useMotionValue(0);
   const rawLookY = useMotionValue(0);
 
-  // 3D Face orientation across the rounded pod: 0 = facing left, 18 = facing right
-  const rawFaceOffset = useMotionValue(facing === 'right' ? 18 : 0);
+  // Base 3D turn direction: -1 when facing left (docked bottom-right), +1 when facing right
+  const rawFaceDir = useMotionValue(facing === 'right' ? 1 : -1);
 
   const smoothLookX = useSpring(rawLookX, { stiffness: 170, damping: 22, mass: 0.55 });
   const smoothLookY = useSpring(rawLookY, { stiffness: 170, damping: 22, mass: 0.55 });
-  const smoothFaceOffset = useSpring(rawFaceOffset, { stiffness: 62, damping: 16, mass: 0.9 });
+  const smoothFaceDir = useSpring(rawFaceDir, { stiffness: 68, damping: 16, mass: 0.85 });
 
   useEffect(() => {
-    rawFaceOffset.set(facing === 'right' ? 18 : 0);
-  }, [facing, rawFaceOffset]);
+    rawFaceDir.set(facing === 'right' ? 1 : -1);
+  }, [facing, rawFaceDir]);
 
-  // Multi-layer 3D perspective transforms
-  const podRotateY = useTransform(
-    [smoothLookX, smoothFaceOffset],
-    ([lx, fo]: number[]) => {
-      const baseAngle = (fo / 18) * 10 - 5;
-      return baseAngle + lx * 9;
-    }
+  // Multi-layer 3D perspective transforms (astrolabe rings trail at 0.55x for layered depth)
+  const headRotateY = useTransform(
+    [smoothLookX, smoothFaceDir],
+    ([lx, fd]: number[]) => fd * 5.0 + lx * 8.5
   );
-  const podRotateX = useTransform(smoothLookY, [-1, 1], [8, -8]);
+  const headRotateX = useTransform(smoothLookY, [-1, 1], [7, -7]);
+  const ringRotateY = useTransform(headRotateY, (v) => v * 0.55);
+  const ringRotateX = useTransform(headRotateX, (v) => v * 0.55);
 
-  const visorShiftX = useTransform(
-    [smoothLookX, smoothFaceOffset],
-    ([lx, fo]: number[]) => {
-      const cursorShift =
-        fo < 9
-          ? lx < 0
-            ? lx * 2.2
-            : lx * 6.2
-          : lx > 0
-            ? lx * 2.2
-            : lx * 6.2;
-      return fo + cursorShift;
-    }
-  );
-  const visorShiftY = useTransform(smoothLookY, [-1, 1], [-2.2, 2.2]);
-  const eyeShiftX = useTransform(smoothLookX, [-1, 1], [-7, 7]);
-  const eyeShiftY = useTransform(smoothLookY, [-1, 1], [-5.8, 5.8]);
-  const eyePerspectiveScaleX = useTransform(smoothLookX, [-1, 0, 1], [0.89, 1, 0.89]);
+  // Optical slit travel inside the 100x100 SVG eye sockets
+  const eyeShiftX = useTransform(smoothLookX, [-1, 1], [-2.1, 2.1]);
+  const eyeShiftY = useTransform(smoothLookY, [-1, 1], [-1.05, 1.05]);
 
   // Cursor tracking & proximity detection
   useEffect(() => {
@@ -173,8 +145,8 @@ export default function VisorPodMascot({
           return;
         }
         tracking = true;
-        rawLookX.set(dx / maxRadius);
-        rawLookY.set(dy / maxRadius);
+        rawLookX.set(Math.max(-1, Math.min(1, dx / maxRadius)));
+        rawLookY.set(Math.max(-1, Math.min(1, dy / maxRadius)));
 
         const isNear = distanceSquared < 165 * 165;
         setProximityNear((prev) => (prev !== isNear ? isNear : prev));
@@ -191,27 +163,26 @@ export default function VisorPodMascot({
     };
   }, [enableCursorTracking, mood, prefersReducedMotion, rawLookX, rawLookY]);
 
-  // Mood-specific gaze overrides & natural speaking eye gestures
+  // Mood-specific gaze overrides & authoritative speaking gestures
   useEffect(() => {
     if (isIntroducing) {
-      rawLookX.set(0.4);
+      rawLookX.set(0.45);
       rawLookY.set(0.65);
     } else if (mood === 'user-typing') {
-      const sweep = (typingProgress - 0.5) * 1.45;
-      rawLookX.set(Math.max(-0.8, Math.min(0.85, sweep)));
+      const sweep = (typingProgress - 0.5) * 1.5;
+      rawLookX.set(Math.max(-0.85, Math.min(0.85, sweep)));
       rawLookY.set(0.68);
     } else if (mood === 'greeting') {
       rawLookX.set(facing === 'right' ? 0.16 : -0.16);
       rawLookY.set(-0.05);
     } else if (mood === 'speaking') {
-      // Subtle expressive glance toward dialogue bubble while speaking
-      const dir = facing === 'right' ? 0.18 : -0.18;
+      const dir = facing === 'right' ? 0.2 : -0.2;
       const microGesture = Math.sin(speechTick * 0.35) * 0.08;
       rawLookX.set(dir + microGesture);
-      rawLookY.set(-0.12 + Math.cos(speechTick * 0.25) * 0.06);
+      rawLookY.set(-0.1 + Math.cos(speechTick * 0.25) * 0.06);
     } else if (mood === 'error') {
       rawLookX.set(0);
-      rawLookY.set(0.25);
+      rawLookY.set(0.2);
     }
   }, [isIntroducing, mood, typingProgress, facing, speechTick, rawLookX, rawLookY]);
 
@@ -221,18 +192,18 @@ export default function VisorPodMascot({
 
     let step = 0;
     rawLookY.set(-0.55);
-    rawLookX.set(-0.45);
+    rawLookX.set(-0.5);
 
     const interval = setInterval(() => {
       step = (step + 1) % 3;
       if (step === 0) {
-        rawLookX.set(-0.48);
+        rawLookX.set(-0.52);
         rawLookY.set(-0.55);
       } else if (step === 1) {
-        rawLookX.set(0.52);
+        rawLookX.set(0.54);
         rawLookY.set(-0.5);
       } else {
-        rawLookX.set(0.04);
+        rawLookX.set(0.02);
         rawLookY.set(-0.35);
       }
     }, 620);
@@ -250,12 +221,12 @@ export default function VisorPodMascot({
     let doubleResetTimeout: ReturnType<typeof setTimeout>;
 
     const scheduleNextBlink = () => {
-      const delay = 2600 + Math.random() * 2900;
+      const delay = 2700 + Math.random() * 2900;
       blinkTimeout = setTimeout(() => {
         setIsBlinking(true);
         resetTimeout = setTimeout(() => {
           setIsBlinking(false);
-          if (Math.random() < 0.22) {
+          if (Math.random() < 0.2) {
             doubleTimeout = setTimeout(() => {
               setIsBlinking(true);
               doubleResetTimeout = setTimeout(() => {
@@ -266,7 +237,7 @@ export default function VisorPodMascot({
           } else {
             scheduleNextBlink();
           }
-        }, 120);
+        }, 115);
       }, delay);
     };
 
@@ -282,18 +253,34 @@ export default function VisorPodMascot({
 
   const dimensions = SIZE_MAP[size];
   const isActivelySpeaking = mood === 'speaking' && speechEnergy > 0.14;
+  const isError = mood === 'error';
 
-  // Natural conversational head tilt & syllable bob while speaking!
+  // Authoritative conversational tilt & bob synced to speech syllables
   const speakingTilt =
     mood === 'speaking' && !prefersReducedMotion
-      ? Math.sin(speechTick * 0.42) * 3.2 * Math.max(0.35, speechEnergy)
+      ? Math.sin(speechTick * 0.42) * 2.6 * Math.max(0.35, speechEnergy)
       : 0;
   const speakingBobY =
-    mood === 'speaking' && !prefersReducedMotion ? -speechEnergy * 2.8 : 0;
+    mood === 'speaking' && !prefersReducedMotion ? -speechEnergy * 2.4 : 0;
+
+  // Demo A glowing horizontal mouth aperture proportions driven cleanly by speechEnergy
+  const mouthWidth =
+    mood === 'speaking'
+      ? 10.8 + speechEnergy * 5.0
+      : mood === 'thinking'
+        ? 12.0
+        : 10.6;
+  const mouthHeight =
+    mood === 'speaking' && !prefersReducedMotion ? 1.6 + speechEnergy * 2.1 : 1.55;
+  const mouthActive =
+    (mood === 'speaking' && speechEnergy > 0.1) ||
+    mood === 'thinking' ||
+    isHovered ||
+    proximityNear;
 
   const postureScale =
     mood === 'speaking'
-      ? 1 + speechEnergy * 0.028
+      ? 1 + speechEnergy * 0.024
       : isHovered || proximityNear
         ? 1.04
         : isFlying
@@ -305,13 +292,24 @@ export default function VisorPodMascot({
       ? speakingTilt
       : mood === 'user-typing'
         ? facing === 'right'
-          ? 3.5
-          : -3.5
+          ? 3
+          : -3
         : mood === 'greeting'
           ? facing === 'right'
-            ? 3
-            : -3
+            ? 2.5
+            : -2.5
           : 0;
+
+  const opticColor = isError ? '#636363' : '#CDCDCD';
+  const mouthColor = isError ? '#636363' : mouthActive ? '#CDCDCD' : '#636363';
+  const ringSwayAmp = mood === 'thinking' ? 2.6 : 1.35;
+  const ringSwayDuration = mood === 'thinking' ? 2.2 : 4.8;
+  const ringBreathScale =
+    mood === 'speaking'
+      ? 1.015 + speechEnergy * 0.025
+      : isHovered || proximityNear
+        ? 1.03
+        : 1;
 
   return (
     <div
@@ -335,21 +333,30 @@ export default function VisorPodMascot({
       style={{
         width: dimensions.width,
         height: dimensions.height,
-        perspective: 520,
+        perspective: 540,
       }}
       className={`visor-pod relative select-none flex items-center justify-center ${
         onClick
-          ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9ac4d2]/60 rounded-2xl'
+          ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CDCDCD]/60 rounded-2xl'
           : ''
       } ${className}`}
     >
       {/* Continuous GPU Float Layer */}
       <div
-        className="w-full h-full relative flex items-center justify-center"
+        className="w-full h-full relative flex items-center justify-center pointer-events-none"
         style={
-          prefersReducedMotion || isIntroducing || !(isHovered || proximityNear || isFlying || mood === 'speaking' || mood === 'thinking' || mood === 'user-typing')
+          prefersReducedMotion ||
+          isIntroducing ||
+          !(
+            isHovered ||
+            proximityNear ||
+            isFlying ||
+            mood === 'speaking' ||
+            mood === 'thinking' ||
+            mood === 'user-typing'
+          )
             ? undefined
-            : { animation: 'float 3.6s ease-in-out infinite' }
+            : { animation: 'float 3.8s ease-in-out infinite' }
         }
       >
         {/* EXPANDING AUDIO SOUND-WAVE RINGS WHEN SPEAKING */}
@@ -357,14 +364,14 @@ export default function VisorPodMascot({
           <>
             <motion.div
               aria-hidden="true"
-              initial={{ scale: 0.9, opacity: 0.55 }}
+              initial={{ scale: 0.9, opacity: 0.5 }}
               animate={{ scale: 1.48, opacity: 0 }}
               transition={{ duration: 1.15, repeat: Infinity, ease: 'easeOut' }}
-              className="absolute inset-0 rounded-full border border-[#bce3f0]/45 pointer-events-none"
+              className="absolute inset-0 rounded-full border border-[#CDCDCD]/40 pointer-events-none"
             />
             <motion.div
               aria-hidden="true"
-              initial={{ scale: 0.9, opacity: 0.4 }}
+              initial={{ scale: 0.9, opacity: 0.35 }}
               animate={{ scale: 1.65, opacity: 0 }}
               transition={{
                 duration: 1.15,
@@ -372,7 +379,7 @@ export default function VisorPodMascot({
                 repeat: Infinity,
                 ease: 'easeOut',
               }}
-              className="absolute inset-0 rounded-full border border-[#9ec3d0]/30 pointer-events-none"
+              className="absolute inset-0 rounded-full border border-[#636363]/45 pointer-events-none"
             />
           </>
         )}
@@ -383,366 +390,164 @@ export default function VisorPodMascot({
           animate={{
             opacity:
               mood === 'speaking'
-                ? 0.68 + speechEnergy * 0.3
+                ? 0.65 + speechEnergy * 0.3
                 : isFlying
-                  ? 0.9
+                  ? 0.85
                   : proximityNear || isHovered
-                    ? 0.85
-                    : 0.62,
+                    ? 0.8
+                    : 0.55,
             scale:
               mood === 'speaking'
-                ? 1.08 + speechEnergy * 0.22
+                ? 1.06 + speechEnergy * 0.2
                 : isFlying
-                  ? 1.22
+                  ? 1.18
                   : proximityNear || isHovered
-                    ? 1.15
-                    : 1.05,
+                    ? 1.12
+                    : 1.04,
           }}
           transition={{ duration: 0.14, ease: 'easeOut' }}
           className="absolute -inset-4 rounded-full pointer-events-none"
           style={{
             background:
-              'radial-gradient(circle, rgba(129, 159, 167, 0.08) 0%, transparent 65%)',
+              'radial-gradient(circle, rgba(205, 205, 205, 0.08) 0%, transparent 65%)',
           }}
         />
 
-        {/* 3D Perspective Angled Visor Pod */}
+        {/* Layered 3D Halftone Astrolabe Core (Demo A: Calm Orbital Sway + Glowing Slit Mouth) */}
         <motion.div
-          style={{
-            rotateX: podRotateX,
-            rotateY: podRotateY,
-            transformStyle: 'preserve-3d',
-          }}
-          animate={{
-            scale: postureScale,
-            rotateZ: postureRotate,
-            y: speakingBobY,
-          }}
-          transition={{ type: 'spring', stiffness: 240, damping: 18 }}
           whileTap={onClick ? { scale: 0.93 } : undefined}
-          className="w-full h-full relative z-10"
+          className="h-full aspect-square relative z-10 visor-pod-art pointer-events-none drop-shadow-[0_6px_11px_rgba(14,14,14,0.65)]"
         >
-          <svg
-            viewBox="0 0 128 114"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="visor-pod-art w-full h-full overflow-visible drop-shadow-[0_5px_8px_rgba(0,0,0,0.45)]"
+          {/* 1. Back Orbital Halftone Rings Layer (shared transform with front X-cross) */}
+          <motion.div
+            style={{
+              rotateX: ringRotateX,
+              rotateY: ringRotateY,
+              transformStyle: 'preserve-3d',
+            }}
+            animate={{
+              scale: prefersReducedMotion ? ringBreathScale : [ringBreathScale, ringBreathScale + 0.02, ringBreathScale],
+              rotateZ: prefersReducedMotion ? 0 : [-ringSwayAmp, ringSwayAmp, -ringSwayAmp],
+            }}
+            transition={{
+              scale: { duration: ringSwayDuration, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' },
+              rotateZ: { duration: ringSwayDuration, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' },
+            }}
+            className="absolute inset-0 w-full h-full pointer-events-none"
           >
-            <defs>
-              <radialGradient
-                id={`${uid}-shell-main`}
-                cx="50%"
-                cy="14%"
-                r="86%"
-                fx="48%"
-                fy="10%"
+            <Image
+              src="/images/mascot/astrolabe-rings-back.webp"
+              alt=""
+              width={512}
+              height={512}
+              priority
+              unoptimized
+              className="w-full h-full object-contain pointer-events-none"
+            />
+          </motion.div>
+
+          {/* 2. Center Sculpted Halftone Core Sphere + Live Eyes & Glowing Mouth Slit */}
+          <motion.div
+            style={{
+              rotateX: headRotateX,
+              rotateY: headRotateY,
+              transformStyle: 'preserve-3d',
+            }}
+            animate={{
+              scale: postureScale,
+              rotateZ: postureRotate,
+              y: speakingBobY,
+            }}
+            transition={{ type: 'spring', stiffness: 240, damping: 18 }}
+            className="absolute inset-0 w-full h-full pointer-events-none"
+          >
+            <Image
+              src="/images/mascot/astrolabe-core.webp"
+              alt=""
+              width={512}
+              height={512}
+              priority
+              unoptimized
+              className="w-full h-full object-contain pointer-events-none"
+            />
+
+            <svg
+              viewBox="0 0 100 100"
+              className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <filter id={`${uid}-optic-glow`} x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="1.35" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Live Cursor-Tracking & Blinking Optical Slits inside Carved Sockets */}
+              <motion.g
+                style={{ x: eyeShiftX, y: eyeShiftY }}
+                filter={`url(#${uid}-optic-glow)`}
               >
-                <stop offset="0%" stopColor="var(--mascot-shell-highlight, #586573)" />
-                <stop offset="24%" stopColor="var(--mascot-shell-light, #3e4854)" />
-                <stop offset="54%" stopColor="var(--mascot-shell-mid, #283038)" />
-                <stop offset="82%" stopColor="var(--mascot-shell-shade, #191e24)" />
-                <stop offset="100%" stopColor="var(--mascot-shell-edge, #101419)" />
-              </radialGradient>
-
-              <radialGradient id={`${uid}-cheek-right`} cx="85%" cy="38%" r="54%">
-                <stop offset="0%" stopColor="#6f8391" stopOpacity="0.28" />
-                <stop offset="55%" stopColor="#3b4652" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#161b21" stopOpacity="0" />
-              </radialGradient>
-
-              <radialGradient id={`${uid}-cheek-left`} cx="15%" cy="38%" r="54%">
-                <stop offset="0%" stopColor="#6f8391" stopOpacity="0.28" />
-                <stop offset="55%" stopColor="#3b4652" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="#161b21" stopOpacity="0" />
-              </radialGradient>
-
-              <linearGradient id={`${uid}-chin-ao`} x1="50%" y1="60%" x2="50%" y2="100%">
-                <stop offset="0%" stopColor="#000000" stopOpacity="0" />
-                <stop offset="100%" stopColor="#050709" stopOpacity="var(--mascot-chin-opacity, 0.55)" />
-              </linearGradient>
-
-              <linearGradient id={`${uid}-rim-light`} x1="25%" y1="0%" x2="75%" y2="100%">
-                <stop offset="0%" stopColor="#d4ecf5" stopOpacity="0.55" />
-                <stop offset="35%" stopColor="#9abac7" stopOpacity="0.32" />
-                <stop offset="72%" stopColor="#6d8894" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#263038" stopOpacity="0.35" />
-              </linearGradient>
-
-              <radialGradient id={`${uid}-visor-glass`} cx="50%" cy="46%" r="65%">
-                <stop offset="0%" stopColor="var(--mascot-visor-center, #172129)" />
-                <stop offset="52%" stopColor="var(--mascot-visor-mid, #0a0e13)" />
-                <stop offset="100%" stopColor="var(--mascot-visor-edge, #040608)" />
-              </radialGradient>
-
-              <linearGradient id={`${uid}-visor-top-arc`} x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stopColor="#e6f5fa" stopOpacity="0.38" />
-                <stop offset="55%" stopColor="#b8dce8" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </linearGradient>
-
-              <linearGradient id={`${uid}-visor-sheen`} x1="15%" y1="0%" x2="65%" y2="85%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
-                <stop offset="55%" stopColor="#b8dce8" stopOpacity="0.03" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-              </linearGradient>
-
-              <radialGradient id={`${uid}-eye-ambient`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#aae0f2" stopOpacity="0.42" />
-                <stop offset="55%" stopColor="#819fa7" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#819fa7" stopOpacity="0" />
-              </radialGradient>
-
-              <filter
-                id={`${uid}-eye-glow`}
-                x="-70%"
-                y="-70%"
-                width="240%"
-                height="240%"
-                colorInterpolationFilters="sRGB"
-              >
-                <feGaussianBlur in="SourceGraphic" stdDeviation="4.0" result="wideGlow" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="tightGlow" />
-                <feMerge>
-                  <feMergeNode in="wideGlow" />
-                  <feMergeNode in="tightGlow" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-
-              <clipPath id={`${uid}-visor-clip`}>
-                <path d="M 55 19.5 C 78.5 19.5, 90.5 30, 90.5 54 C 90.5 78, 78.5 88.5, 55 88.5 C 31.5 88.5, 19.5 78, 19.5 54 C 19.5 30, 31.5 19.5, 55 19.5 Z" />
-              </clipPath>
-            </defs>
-
-            {/* 1. OUTER 3D SQUIRCLE CUSHION SHELL */}
-            <path
-              d="M 64 8 C 96 8, 116 20, 116 54 C 116 86, 96 100, 64 100 C 32 100, 12 86, 12 54 C 12 20, 32 8, 64 8 Z"
-              fill={`url(#${uid}-shell-main)`}
-            />
-            <motion.path
-              animate={{ opacity: facing === 'left' ? 1 : 0 }}
-              transition={{ duration: 0.6 }}
-              d="M 64 8 C 96 8, 116 20, 116 54 C 116 86, 96 100, 64 100 C 32 100, 12 86, 12 54 C 12 20, 32 8, 64 8 Z"
-              fill={`url(#${uid}-cheek-right)`}
-            />
-            <motion.path
-              animate={{ opacity: facing === 'right' ? 1 : 0 }}
-              transition={{ duration: 0.6 }}
-              d="M 64 8 C 96 8, 116 20, 116 54 C 116 86, 96 100, 64 100 C 32 100, 12 86, 12 54 C 12 20, 32 8, 64 8 Z"
-              fill={`url(#${uid}-cheek-left)`}
-            />
-            <path
-              d="M 64 8 C 96 8, 116 20, 116 54 C 116 86, 96 100, 64 100 C 32 100, 12 86, 12 54 C 12 20, 32 8, 64 8 Z"
-              fill={`url(#${uid}-chin-ao)`}
-            />
-            <path
-              d="M 64 8.75 C 95.4 8.75, 115.2 20.6, 115.2 54 C 115.2 85.4, 95.4 99.25, 64 99.25 C 32.6 99.25, 12.8 85.4, 12.8 54 C 12.8 20.6, 32.6 8.75, 64 8.75 Z"
-              stroke={`url(#${uid}-rim-light)`}
-              strokeWidth="1.5"
-            />
-
-            {/* 2. RECESSED TALL-SQUIRCLE VISOR */}
-            <motion.g style={{ x: visorShiftX, y: visorShiftY }}>
-              <path
-                d="M 55 17.5 C 80 17.5, 92.5 28.5, 92.5 54 C 92.5 79.5, 80 90.5, 55 90.5 C 30 90.5, 17.5 79.5, 17.5 54 C 17.5 28.5, 30 17.5, 55 17.5 Z"
-                fill="#030406"
-                stroke="rgba(198, 226, 236, 0.16)"
-                strokeWidth="1.1"
-              />
-
-              <path
-                d="M 55 19.5 C 78.5 19.5, 90.5 30, 90.5 54 C 90.5 78, 78.5 88.5, 55 88.5 C 31.5 88.5, 19.5 78, 19.5 54 C 19.5 30, 31.5 19.5, 55 19.5 Z"
-                fill={`url(#${uid}-visor-glass)`}
-              />
-
-              <g clipPath={`url(#${uid}-visor-clip)`}>
-                <path
-                  d="M 19.5 60 C 19.5 30, 31.5 19.5, 58 19.5 C 70 19.5, 79 22.5, 84 28 C 64 31, 46 44, 35 72 C 26 68, 20.5 64, 19.5 60 Z"
-                  fill={`url(#${uid}-visor-sheen)`}
-                />
-
                 <motion.g
-                  style={{
-                    x: eyeShiftX,
-                    y: eyeShiftY,
-                    scaleX: eyePerspectiveScaleX,
-                    transformOrigin: '54.5px 53px',
-                  }}
+                  data-mascot-eyes
+                  animate={{ scaleY: isBlinking && !isIntroducing ? 0.1 : 1 }}
+                  transition={{ duration: 0.085, ease: 'easeInOut' }}
+                  style={{ transformOrigin: '50px 50.57px' }}
                 >
-                  <ellipse
-                    cx="40.5"
-                    cy="50"
-                    rx="16"
-                    ry="14"
-                    fill={`url(#${uid}-eye-ambient)`}
-                  />
-                  <ellipse
-                    cx="68.5"
-                    cy="50"
-                    rx="16"
-                    ry="14"
-                    fill={`url(#${uid}-eye-ambient)`}
-                  />
-
-                  <motion.g
-                    data-mascot-eyes
-                    animate={{ scaleY: isBlinking && !isIntroducing ? 0.08 : 1 }}
-                    transition={{ duration: 0.09, ease: 'easeInOut' }}
-                    style={{ transformOrigin: '54.5px 50px' }}
-                    filter={`url(#${uid}-eye-glow)`}
-                  >
-                    {mood === 'error' ? (
-                      <>
-                        <path
-                          d="M 33.5 54 C 36.5 48.5, 43.5 47.5, 47.5 50.5"
-                          stroke="#d4f2fc"
-                          strokeWidth="6"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M 75.5 54 C 72.5 48.5, 65.5 47.5, 61.5 50.5"
-                          stroke="#d4f2fc"
-                          strokeWidth="6"
-                          strokeLinecap="round"
-                        />
-                      </>
-                    ) : mood === 'user-typing' || mood === 'thinking' ? (
-                      <>
-                        <rect
-                          x="35"
-                          y="43.5"
-                          width="11.5"
-                          height="14.5"
-                          rx="5.75"
-                          fill="#d6f3fc"
-                        />
-                        <rect
-                          x="63"
-                          y="43.5"
-                          width="11.5"
-                          height="14.5"
-                          rx="5.75"
-                          fill="#d6f3fc"
-                        />
-                        <circle cx="39" cy="47.5" r="1.5" fill="#ffffff" opacity="0.9" />
-                        <circle cx="67" cy="47.5" r="1.5" fill="#ffffff" opacity="0.9" />
-                      </>
-                    ) : (
-                      /* Happy Curved Glowing Arc Eyes (Slightly raised when speaking to give room for LED equalizer!) */
-                      <>
-                        <path
-                          d={
-                            mood === 'speaking'
-                              ? 'M 33 52.5 C 34.8 42.5, 46.2 42.5, 48 52.5'
-                              : MASCOT_IDLE_EYES[0]
-                          }
-                          stroke="#d6f3fc"
-                          strokeWidth="6.8"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d={
-                            mood === 'speaking'
-                              ? 'M 61 52.5 C 62.8 42.5, 74.2 42.5, 76 52.5'
-                              : MASCOT_IDLE_EYES[1]
-                          }
-                          stroke="#d6f3fc"
-                          strokeWidth="6.8"
-                          strokeLinecap="round"
-                        />
-                      </>
-                    )}
-                  </motion.g>
-
-                  {/* SYLLABLE-SYNCED 5-BAR LED VOICE EQUALIZER WHEN SPEAKING */}
-                  {mood === 'speaking' ? (
-                    <g filter={`url(#${uid}-eye-glow)`}>
-                      {EQUALIZER_BARS.map((bar) => {
-                        const harmonic =
-                          0.68 + 0.32 * Math.abs(Math.sin(speechTick * 0.9 + bar.phase));
-                        const barHeight = Math.max(
-                          2.2,
-                          2.2 + speechEnergy * 11.5 * bar.weight * harmonic
-                        );
-                        return (
-                          <rect
-                            key={bar.cx}
-                            x={bar.cx - 1.3}
-                            y={68.5 - barHeight / 2}
-                            width="2.6"
-                            height={barHeight}
-                            rx="1.3"
-                            fill="#daf5ff"
-                            style={{
-                              transition: 'height 65ms ease-out, y 65ms ease-out',
-                            }}
-                          />
-                        );
-                      })}
-                    </g>
-                  ) : mood === 'thinking' ? (
-                    <g transform="translate(54.5, 70)">
-                      {[-7, 0, 7].map((dx, idx) => (
-                        <motion.circle
-                          key={dx}
-                          cx={dx}
-                          cy={0}
-                          r="2.1"
-                          fill="#d4f2fc"
-                          animate={{
-                            opacity: [0.3, 1, 0.3],
-                            y: [0, -2.5, 0],
-                          }}
-                          transition={{
-                            duration: 0.72,
-                            repeat: Infinity,
-                            delay: idx * 0.15,
-                            ease: 'easeInOut',
-                          }}
-                        />
-                      ))}
-                    </g>
-                  ) : mood === 'user-typing' ? (
-                    <path
-                      d="M 49.5 69 Q 54.5 71 59.5 69"
-                      stroke="#b8dce8"
-                      strokeOpacity="0.6"
-                      strokeWidth="2.1"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                  ) : (
-                    <path
-                      d="M 47.5 69.5 Q 54.5 73.5 61.5 69.5"
-                      stroke={
-                        isHovered || proximityNear || mood === 'happy'
-                          ? 'rgba(200, 236, 248, 0.42)'
-                          : 'rgba(3, 5, 8, 0.92)'
-                      }
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      fill="none"
-                    />
-                  )}
+                  <rect x="31.59" y="48.87" width="11.4" height="3.4" rx="1.6" fill={opticColor} />
+                  <rect x="57.37" y="48.87" width="11.4" height="3.4" rx="1.6" fill={opticColor} />
                 </motion.g>
+              </motion.g>
 
-                <path
-                  d="M 28 27.5 C 39 21, 71 21, 82 27.5 C 70 23.5, 40 23.5, 28 27.5 Z"
-                  fill={`url(#${uid}-visor-top-arc)`}
-                />
-              </g>
-
-              <path
-                d="M 55 19.5 C 78.5 19.5, 90.5 30, 90.5 54 C 90.5 78, 78.5 88.5, 55 88.5 C 31.5 88.5, 19.5 78, 19.5 54 C 19.5 30, 31.5 19.5, 55 19.5 Z"
-                stroke="rgba(220, 240, 248, 0.1)"
-                strokeWidth="0.9"
+              {/* Demo A: Minimal Horizontal Mouth Aperture Widening & Glowing on Speech */}
+              <rect
+                data-mascot-mouth
+                x={50.07 - mouthWidth / 2}
+                y={65.34 - mouthHeight / 2}
+                width={mouthWidth}
+                height={mouthHeight}
+                rx={mouthHeight / 2}
+                fill={mouthColor}
+                filter={mood === 'speaking' && speechEnergy > 0.12 ? `url(#${uid}-optic-glow)` : undefined}
+                style={{ transition: 'width 65ms ease-out, height 65ms ease-out, x 65ms ease-out, y 65ms ease-out, fill 120ms ease' }}
               />
-            </motion.g>
-          </svg>
+            </svg>
+          </motion.div>
+
+          {/* 3. Front Orbital Lower Crossing Ribbons (synchronized with back rings layer) */}
+          <motion.div
+            style={{
+              rotateX: ringRotateX,
+              rotateY: ringRotateY,
+              transformStyle: 'preserve-3d',
+            }}
+            animate={{
+              scale: prefersReducedMotion ? ringBreathScale : [ringBreathScale, ringBreathScale + 0.02, ringBreathScale],
+              rotateZ: prefersReducedMotion ? 0 : [-ringSwayAmp, ringSwayAmp, -ringSwayAmp],
+            }}
+            transition={{
+              scale: { duration: ringSwayDuration, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' },
+              rotateZ: { duration: ringSwayDuration, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' },
+            }}
+            className="absolute inset-0 w-full h-full pointer-events-none"
+          >
+            <Image
+              src="/images/mascot/astrolabe-rings-front.webp"
+              alt=""
+              width={512}
+              height={512}
+              priority
+              unoptimized
+              className="w-full h-full object-contain pointer-events-none"
+            />
+          </motion.div>
         </motion.div>
       </div>
 
-      {/* 3. FLOATING HOVER FLOOR SHADOW */}
+      {/* FLOATING HOVER FLOOR SHADOW */}
       {showShadow && (
         <div
           aria-hidden="true"
@@ -750,7 +555,7 @@ export default function VisorPodMascot({
           style={{
             opacity: isFlying ? 0.25 : 0.75,
             background:
-              'var(--mascot-floor-shadow, radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 80%))',
+              'var(--mascot-floor-shadow, radial-gradient(ellipse at center, rgba(14, 14, 14, 0.9) 0%, rgba(14, 14, 14, 0.45) 55%, transparent 80%))',
           }}
         />
       )}

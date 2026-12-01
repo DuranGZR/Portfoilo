@@ -32,6 +32,13 @@ class ApprovedProfileTests(unittest.TestCase):
         self.assertIn('tek yetkili kaynak ONAYLI PROFİL', prompt)
         self.assertIn('yeni kişisel gerçeklerin kaynağı değildir', prompt)
         self.assertIn('Bu bilgi onaylı profilde yer almıyor', prompt)
+        self.assertIn('resmi, kurumsal ve ciddi bir dil kullan', prompt)
+        self.assertIn('kesinlikle emoji', prompt)
+
+    def test_strip_emojis_preserves_markdown_and_turkish(self):
+        raw = "Merhaba! 👋 [AskDocs](/tr/projects/askdocs) 🚀\n  - Türkçe destek 💻 !"
+        cleaned = ai_service.strip_emojis(raw)
+        self.assertEqual(cleaned, "Merhaba! [AskDocs](/tr/projects/askdocs)\n  - Türkçe destek!")
 
     def test_file_changes_reach_the_next_prompt_without_restart(self):
         profile = copy.deepcopy(ai_service.load_knowledge_base())

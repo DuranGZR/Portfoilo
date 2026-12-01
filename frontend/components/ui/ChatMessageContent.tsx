@@ -47,8 +47,8 @@ function parseInline(
           key={key}
           className={
             isUser
-              ? 'font-bold text-[#040608]'
-              : 'font-semibold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]'
+              ? 'font-bold text-[#0E0E0E]'
+              : 'font-semibold text-[#CDCDCD] drop-shadow-[0_1px_2px_rgba(14,14,14,0.5)]'
           }
         >
           {boldText}
@@ -77,8 +77,8 @@ function parseInline(
           key={key}
           className={
             isUser
-              ? 'px-1.5 py-0.5 rounded bg-black/10 font-mono text-[11px] sm:text-[12px] text-[#090c10]'
-              : 'px-1.5 py-0.5 rounded bg-white/10 font-mono text-[11px] sm:text-[12px] text-[#bce7f7]'
+              ? 'px-1.5 py-0.5 rounded bg-[#0E0E0E]/12 font-mono text-[11px] sm:text-[12px] text-[#0E0E0E]'
+              : 'px-1.5 py-0.5 rounded bg-[#CDCDCD]/12 font-mono text-[11px] sm:text-[12px] text-[#CDCDCD]'
           }
         >
           {codeText}
@@ -98,8 +98,8 @@ function parseInline(
             rel="noopener noreferrer"
             className={
               isUser
-                ? 'underline font-semibold text-[#090c10] hover:opacity-80 transition-opacity'
-                : 'underline underline-offset-2 text-[#7ed8f8] hover:text-[#bae2f0] transition-colors'
+                ? 'underline font-semibold text-[#0E0E0E] hover:opacity-80 transition-opacity'
+                : 'underline underline-offset-2 text-[#CDCDCD] hover:text-[#636363] transition-colors'
             }
           >
             {label}
@@ -142,7 +142,7 @@ export default function ChatMessageContent({
     const cursor = isStreaming ? (
       <span
         aria-hidden="true"
-        className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#d6f3fc] animate-pulse rounded-xs"
+        className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#CDCDCD] animate-pulse rounded-xs"
       />
     ) : null;
 
@@ -165,7 +165,7 @@ export default function ChatMessageContent({
           <div key={`line-${lineIdx}`} className="my-2.5">
             <div
               className={`border-t ${
-                isUser ? 'border-black/15' : 'border-white/15'
+                isUser ? 'border-[#0E0E0E]/20' : 'border-[#636363]/40'
               }`}
             />
             {isLastLine && cursor}
@@ -181,8 +181,8 @@ export default function ChatMessageContent({
             key={`line-${lineIdx}`}
             className={`font-semibold mt-2 mb-1 ${
               isUser
-                ? 'text-[#040608] text-[13px] sm:text-[13.5px]'
-                : 'text-white text-[13px] sm:text-[13.5px]'
+                ? 'text-[#0E0E0E] text-[13px] sm:text-[13.5px]'
+                : 'text-[#CDCDCD] text-[13px] sm:text-[13.5px]'
             }`}
           >
             {parseInline(headerMatch[1], isUser, `line-${lineIdx}`)}
@@ -202,7 +202,7 @@ export default function ChatMessageContent({
           >
             <span
               className={`select-none text-[12px] leading-[1.48] mt-px shrink-0 ${
-                isUser ? 'text-[#1e2d33]' : 'text-[#819fa7]'
+                isUser ? 'text-[#232323]' : 'text-[#636363]'
               }`}
             >
               •
@@ -227,7 +227,7 @@ export default function ChatMessageContent({
           >
             <span
               className={`select-none font-mono text-[11px] leading-[1.48] mt-px shrink-0 ${
-                isUser ? 'text-[#1e2d33]' : 'text-[#819fa7]'
+                isUser ? 'text-[#232323]' : 'text-[#636363]'
               }`}
             >
               {num}.

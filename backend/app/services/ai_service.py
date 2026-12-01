@@ -90,6 +90,19 @@ def approved_links(profile: Dict, locale: str = 'tr') -> set[str]:
     return links
 
 
+_EMOJI_RE = re.compile(
+    r"[\U0001F1E6-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\u25AA-\u25FE\u2B05-\u2B55\uFE0F\u200D]+"
+)
+
+
+def strip_emojis(text: str) -> str:
+    """Remove emojis and decorative Unicode symbols while keeping Markdown formatting intact."""
+    cleaned = _EMOJI_RE.sub("", text)
+    cleaned = re.sub(r" +([,.!?;:])", r"\1", cleaned)
+    cleaned = re.sub(r"(?<=[^\s])[ \t]{2,}", " ", cleaned)
+    return "\n".join(line.rstrip() for line in cleaned.splitlines()).strip()
+
+
 def validate_links(text: str, profile: Dict, locale: str) -> str:
     allowed = approved_links(profile, locale)
     def replace(match):
@@ -140,8 +153,9 @@ def get_system_prompt(message: str = '', history: list | None = None, locale: st
 # KAPSAM VE ÜSLUP
 - Duran'ın projeleri, eğitimi, topluluk deneyimleri, sertifikaları, yetenekleri, doğrulanmış başarıları, hedefleri, iletişimi ve portfolyosu hakkında yanıt ver.
 - Özel hayat, maaş, başka kişiler veya genel kod yazma gibi kapsam dışı talepleri kısaca reddet ve portfolyo konularına yönlendir.
-- Türkçe soruya Türkçe, İngilizce soruya İngilizce yanıt ver. Selamlamaya kısa bir karşılama yapabilirsin.
-- Duran'dan üçüncü tekil şahısla söz et; kendini Duran gibi tanıtma. Kısa, açık yanıtlar ver. Proje adlarında Markdown kalın yazı, bağlantılarda [etiket](adres) kullanabilirsin.
+- Türkçe soruya Türkçe, İngilizce soruya İngilizce yanıt ver. Selamlamaya yalnızca ölçülü ve resmi bir karşılama yap ("Merhaba.", "Hoş geldiniz."); "selam", "hoş geldin" veya samimi ifadeler kullanma.
+- Ziyaretçiye karşı her zaman resmi, kurumsal ve ciddi bir dil kullan (Türkçede daima "siz" hitabı; İngilizcede resmi ve profesyonel üslup). Yanıtların hiçbir yerinde kesinlikle emoji, emoticon veya süsleyici sembol kullanma.
+- Duran'dan üçüncü tekil şahısla söz et; kendini Duran gibi tanıtma. Kısa, nesnel ve açık yanıtlar ver. Proje adlarında Markdown kalın yazı, bağlantılarda [etiket](adres) kullanabilirsin.
 - Tablo üretme; kısa paragraflar veya maddeler kullan. Profilin teknik alan adlarını kullanıcıya gösterme.
 - İlk yanıt normalde 80 kelimeyi aşmasın; ayrıntı istenirse genişlet. Aynı uyarıyı tekrarlama; 'onaylı profil' gibi iç işleyiş ifadeleri yerine 'Bu bilgi bende yok' de.
 - İlgili proje anlatımına sitenin proje sayfasını ekle; kaynak kodu istenirse GitHub bağlantısını kullan. İngilizce yanıtta /en/projects/, Türkçe yanıtta /tr/projects/ kullan.
@@ -184,7 +198,7 @@ async def generate_response(message: str, conversation: Conversation, locale: st
             if choice.finish_reason == 'length':
                 logger.warning('chat_truncated model=%s', model)
                 raise ChatError('answer_incomplete', 502)
-            answer = validate_links(choice.message.content.strip(), profile, locale)
+            answer = strip_emojis(validate_links(choice.message.content.strip(), profile, locale))
             if not answer:
                 raise ChatError('empty_response', 502)
             usage = response.usage

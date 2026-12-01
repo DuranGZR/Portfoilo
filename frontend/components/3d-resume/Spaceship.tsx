@@ -217,10 +217,10 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 <mesh>
                     <capsuleGeometry args={[0.3, 1.2, 8, 16]} />
                     <meshStandardMaterial
-                        color="#1a2a32"
+                        color="#232323"
                         metalness={0.9}
                         roughness={0.2}
-                        emissive="#819fa7"
+                        emissive="#CDCDCD"
                         emissiveIntensity={0.1}
                     />
                 </mesh>
@@ -229,10 +229,10 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 <mesh position={[0, 0.15, 0.4]}>
                     <sphereGeometry args={[0.25, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
                     <meshStandardMaterial
-                        color="#2a4a5a"
+                        color="#636363"
                         metalness={0.5}
                         roughness={0.1}
-                        emissive="#4a8a9a"
+                        emissive="#CDCDCD"
                         emissiveIntensity={0.2}
                         transparent
                         opacity={0.7}
@@ -243,7 +243,7 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 <mesh position={[0.6, 0, -0.2]} rotation={[0, 0, -0.3]}>
                     <boxGeometry args={[0.8, 0.05, 0.5]} />
                     <meshStandardMaterial
-                        color="#1a2a32"
+                        color="#232323"
                         metalness={0.9}
                         roughness={0.3}
                     />
@@ -251,7 +251,7 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 <mesh position={[-0.6, 0, -0.2]} rotation={[0, 0, 0.3]}>
                     <boxGeometry args={[0.8, 0.05, 0.5]} />
                     <meshStandardMaterial
-                        color="#1a2a32"
+                        color="#232323"
                         metalness={0.9}
                         roughness={0.3}
                     />
@@ -260,21 +260,21 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 {/* Engine glow */}
                 <mesh position={[0, -0.1, -0.7]}>
                     <cylinderGeometry args={[0.15, 0.2, 0.3, 16]} />
-                    <meshBasicMaterial color="#5aafbf" transparent opacity={0.8} />
+                    <meshBasicMaterial color="#CDCDCD" transparent opacity={0.8} />
                 </mesh>
 
                 {/* Engine light */}
                 <pointLight
                     ref={engineGlowRef}
                     position={[0, 0, -0.8]}
-                    color="#5aafbf"
+                    color="#CDCDCD"
                     intensity={0.5}
                     distance={5}
                 />
 
                 {/* Accent lights */}
-                <pointLight position={[0.7, 0, 0]} color="#ff4444" intensity={0.3} distance={2} />
-                <pointLight position={[-0.7, 0, 0]} color="#44ff44" intensity={0.3} distance={2} />
+                <pointLight position={[0.7, 0, 0]} color="#CDCDCD" intensity={0.3} distance={2} />
+                <pointLight position={[-0.7, 0, 0]} color="#636363" intensity={0.3} distance={2} />
             </group>
 
             {/* Engine trail particles */}
@@ -282,7 +282,7 @@ export default function Spaceship({ enabled, islands, onIslandApproach }: Spaces
                 <primitive object={trailGeometry} attach="geometry" />
                 <pointsMaterial
                     size={0.15}
-                    color="#5aafbf"
+                    color="#CDCDCD"
                     transparent
                     opacity={0.6}
                     blending={THREE.AdditiveBlending}
