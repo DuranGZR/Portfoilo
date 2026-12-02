@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Code2, FlaskConical, Rocket } from 'lucide-react';
 import { useTranslations, useMessages, useLocale } from 'next-intl';
 import SectionReveal from '@/components/animations/SectionReveal';
+import { SectionIndex } from '@/components/ui/SectionIndex';
 
 const CARD_POSITIONS = [
   { tx: 0, ty: 0, rot: -2, sc: 1, op: 1, z: 30 },
@@ -34,9 +35,7 @@ export default function About() {
         {/* Section Label + Title (Dile göre dinamik: TR'de HAKKIMDA, EN'de ABOUT ME) */}
         <SectionReveal delay={0}>
           <div className="mb-8">
-            <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-2">
-              {t('badge')}
-            </div>
+            <SectionIndex index="01" label={t('badge')} />
             <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.08]">
               {t('headline')}
             </h2>

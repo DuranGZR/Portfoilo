@@ -547,18 +547,194 @@ html[data-hero-theme='light']:has([data-portfolio-page]) #about {
   --about-card-shadow: var(--shadow-paper);
 }
 
-html[data-hero-theme='light']:has([data-portfolio-page]) .project-cover-frame {
-  border-color: var(--color-paper-line-strong);
-  border-radius: 1rem;
+/* Flush Neoclassical Hardwood Gallery Frame */
+.museum-engraved-frame {
+  --frame-molding: 12px;
+  --frame-bg: #4B3C30;
+  --frame-outer-top: #6E5B4C;
+  --frame-outer-side: #56463A;
+  --frame-outer-bottom: #261E18;
+  --frame-fillet-bg: linear-gradient(135deg, #1E1712 0%, #100C09 100%);
+  /* Horizontal hardwood rings + fine lengthwise fibers */
+  --frame-wood-grain-h:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='160' viewBox='0 0 360 160'%3E%3Cfilter id='gh' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.095' numOctaves='3' seed='14' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.06  0 0 0 0 0.035  0 0 0 0 0.02  1 0 0 0 0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncA type='table' tableValues='0.04 0.38 0.08 0.46 0.12 0.50 0.08 0.44 0.10 0.36 0.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gh)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cfilter id='fh' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.36' numOctaves='2' seed='5' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.94  0 0 0 0 0.85  0 0 0 0 0.74  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fh)'/%3E%3C/svg%3E");
+  /* Vertical hardwood rings + fine lengthwise fibers */
+  --frame-wood-grain-v:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='360' viewBox='0 0 160 360'%3E%3Cfilter id='gv' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.095 0.008' numOctaves='3' seed='19' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.06  0 0 0 0 0.035  0 0 0 0 0.02  1 0 0 0 0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncA type='table' tableValues='0.04 0.38 0.08 0.46 0.12 0.50 0.08 0.44 0.10 0.36 0.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gv)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cfilter id='fv' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.36 0.012' numOctaves='2' seed='8' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.94  0 0 0 0 0.85  0 0 0 0 0.74  0 0 0 0.22 -0.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fv)'/%3E%3C/svg%3E");
+  /* Dark Mode: Warm lighter Smoked Walnut timber profile */
+  --frame-rail-top: linear-gradient(
+    to bottom,
+    #5F4D3E 0%, #705C4B 14%, #5C4B3D 30%, #44362B 46%,
+    #645243 62%, #504135 78%, #2C221A 92%, #17120E 100%
+  );
+  --frame-rail-bottom: linear-gradient(
+    to top,
+    #3D3026 0%, #524235 14%, #45372C 30%, #31271F 46%,
+    #4A3B2F 62%, #3B2E25 78%, #221A14 92%, #140F0C 100%
+  );
+  --frame-rail-left: linear-gradient(
+    to right,
+    #574739 0%, #675445 14%, #554538 30%, #3F3228 46%,
+    #5B4A3C 62%, #493B30 78%, #291F18 92%, #15100D 100%
+  );
+  --frame-rail-right: linear-gradient(
+    to left,
+    #42352A 0%, #564639 14%, #483A2E 30%, #342920 46%,
+    #4E3E32 62%, #3E3127 78%, #241C16 92%, #140F0C 100%
+  );
+  position: relative;
+  padding: var(--frame-molding);
+  border-radius: 3px;
+  background-color: var(--frame-bg);
+  border-top: 1px solid var(--frame-outer-top);
+  border-left: 1px solid var(--frame-outer-side);
+  border-right: 1px solid var(--frame-outer-side);
+  border-bottom: 1px solid var(--frame-outer-bottom);
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.88), 0 6px 18px -6px rgba(0, 0, 0, 0.65);
+  isolation: isolate;
+}
+
+.museum-engraved-frame--active {
+  box-shadow: 0 32px 66px -16px rgba(0, 0, 0, 0.96), 0 10px 24px -8px rgba(0, 0, 0, 0.72);
+}
+
+.museum-engraved-frame--dossier {
+  --frame-molding: 14px;
+}
+
+@media (min-width: 640px) {
+  .museum-engraved-frame--gallery {
+    --frame-molding: 17px;
+  }
+
+  .museum-engraved-frame--dossier {
+    --frame-molding: 21px;
+  }
+}
+
+html[data-hero-theme='light']:has([data-portfolio-page]) .museum-engraved-frame {
+  --frame-bg: #231C17;
+  --frame-outer-top: #46392F;
+  --frame-outer-side: #312720;
+  --frame-outer-bottom: #100D0B;
+  --frame-fillet-bg: linear-gradient(135deg, #1D1713 0%, #0D0A08 100%);
+  /* Light Mode: Satin ash-ebony grain rings that catch light on dark charred timber */
+  --frame-wood-grain-h:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='160' viewBox='0 0 360 160'%3E%3Cfilter id='lgh' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.095' numOctaves='3' seed='14' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.62  0 0 0 0 0.54  0 0 0 0 0.46  1 0 0 0 0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncA type='table' tableValues='0.01 0.24 0.03 0.28 0.04 0.26 0.02 0.22 0.02'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lgh)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Cfilter id='lfh' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.36' numOctaves='2' seed='5' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 0 0.015  0 0 0 0.34 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lfh)'/%3E%3C/svg%3E");
+  --frame-wood-grain-v:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='360' viewBox='0 0 160 360'%3E%3Cfilter id='lgv' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.095 0.008' numOctaves='3' seed='19' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.62  0 0 0 0 0.54  0 0 0 0 0.46  1 0 0 0 0' result='m'/%3E%3CfeComponentTransfer in='m'%3E%3CfeFuncA type='table' tableValues='0.01 0.24 0.03 0.28 0.04 0.26 0.02 0.22 0.02'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lgv)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cfilter id='lfv' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.36 0.012' numOctaves='2' seed='8' stitchTiles='stitch' result='r'/%3E%3CfeColorMatrix in='r' type='matrix' values='0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 0 0.015  0 0 0 0.34 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lfv)'/%3E%3C/svg%3E");
+  /* Light Mode: Rich dark Smoked Ebony Wood silhouette against #CDCDCD */
+  --frame-rail-top: linear-gradient(
+    to bottom,
+    #382E26 0%, #483B31 14%, #342B24 30%, #221B16 46%,
+    #3B3028 62%, #2B231D 78%, #16110E 92%, #0C0908 100%
+  );
+  --frame-rail-bottom: linear-gradient(
+    to top,
+    #1E1814 0%, #2E251F 14%, #231C17 30%, #17120F 46%,
+    #28201A 62%, #1D1713 78%, #110D0B 92%, #0A0807 100%
+  );
+  --frame-rail-left: linear-gradient(
+    to right,
+    #322922 0%, #40342B 14%, #2F2620 30%, #1F1914 46%,
+    #352B24 62%, #27201A 78%, #14100D 92%, #0B0807 100%
+  );
+  --frame-rail-right: linear-gradient(
+    to left,
+    #221C17 0%, #322922 14%, #261F1A 30%, #191410 46%,
+    #2C231D 62%, #201A15 78%, #120E0C 92%, #0B0807 100%
+  );
+  box-shadow: 0 14px 32px -16px rgba(14, 14, 14, 0.36);
+}
+
+html[data-hero-theme='light']:has([data-portfolio-page]) .museum-engraved-frame--active {
+  box-shadow: 0 26px 52px -18px rgba(14, 14, 14, 0.54), 0 10px 22px -8px rgba(14, 14, 14, 0.30);
+}
+
+.museum-rail {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.museum-rail--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--frame-molding);
+  background-image: var(--frame-wood-grain-h), var(--frame-rail-top);
+  background-size: 360px 160px, 240px 120px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--frame-molding)) var(--frame-molding), var(--frame-molding) var(--frame-molding));
+}
+
+.museum-rail--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--frame-molding);
+  background-image: var(--frame-wood-grain-h), var(--frame-rail-bottom);
+  background-size: 360px 160px, 240px 120px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+  clip-path: polygon(var(--frame-molding) 0, calc(100% - var(--frame-molding)) 0, 100% 100%, 0 100%);
+}
+
+.museum-rail--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--frame-molding);
+  background-image: var(--frame-wood-grain-v), var(--frame-rail-left);
+  background-size: 160px 360px, 120px 240px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+  clip-path: polygon(0 0, var(--frame-molding) var(--frame-molding), var(--frame-molding) calc(100% - var(--frame-molding)), 0 100%);
+}
+
+.museum-rail--right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--frame-molding);
+  background-image: var(--frame-wood-grain-v), var(--frame-rail-right);
+  background-size: 160px 360px, 120px 240px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
+  clip-path: polygon(0 var(--frame-molding), 100% 0, 100% 100%, 0 calc(100% - var(--frame-molding)));
+}
+
+.museum-corner {
+  position: absolute;
+  width: var(--frame-molding);
+  height: var(--frame-molding);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.museum-corner--tl { top: 0; left: 0; }
+.museum-corner--tr { top: 0; right: 0; transform: scaleX(-1); }
+.museum-corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.museum-corner--br { bottom: 0; right: 0; transform: scale(-1); }
+
+.museum-engraved-fillet {
+  position: relative;
+  z-index: 4;
+  padding: 1px;
+  background: var(--frame-fillet-bg);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.78),
+    inset 0 2px 5px rgba(0, 0, 0, 0.65);
 }
 
 html[data-hero-theme='light']:has([data-portfolio-page]) :is(#projects, .portfolio-project) img[src='/projects/visual-ai.png'] {
   content: url('/projects/visual-ai-light.svg');
 }
 
-/* These covers are 1600 × 1000 composites. The masks reveal their original phone screenshots. */
+/* These covers are 1600 × 1000 composites. The masks reveal their original phone screenshots inside the paspartu viewport. */
 html[data-hero-theme='light']:has([data-portfolio-page]) :is(#projects, .portfolio-project)
-  :has(> img:is([src='/projects/aliagaai.png'], [src='/projects/wedo-card.png'], [src='/projects/dream-interpreter.png'])) {
+  .project-cover-viewport:has(> img:is([src='/projects/aliagaai.png'], [src='/projects/wedo-card.png'], [src='/projects/dream-interpreter.png'])) {
   background-image:
     radial-gradient(ellipse at 25% 16%, #CDCDCD 0%, transparent 65%),
     radial-gradient(ellipse at 88% 88%, color-mix(in srgb, #636363 28%, #CDCDCD) 0%, transparent 65%),
@@ -581,8 +757,12 @@ html[data-hero-theme='light']:has([data-portfolio-page]) :is(#projects, .portfol
   --project-phone-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'><rect x='353' y='72' width='412' height='856' rx='33'/><rect x='835' y='72' width='412' height='856' rx='33'/></svg>");
 }
 
-html[data-hero-theme='light']:has([data-portfolio-page]) #skills img[src='/images/skills/ollama.svg'] {
+html[data-hero-theme='light']:has([data-portfolio-page]) :is(#skills, .portfolio-project) img[src='/images/skills/ollama.svg'] {
   filter: brightness(0) saturate(100%) opacity(0.78);
+}
+
+html[data-hero-theme='light']:has([data-portfolio-page]) .portfolio-project img[src='/images/logos/react.png'] {
+  filter: brightness(0.6) contrast(1.25);
 }
 
 html[data-hero-theme='light']:has([data-portfolio-page]) #skills
@@ -1034,6 +1214,23 @@ html[data-hero-theme='dark']::view-transition-new(root) {
 @keyframes theme-curtain-dark {
   from { clip-path: polygon(-20% 0, 0 0, -20% 100%, -20% 100%); }
   to { clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%); }
+}
+
+/* Theme-matched bottom engraving artwork visibility */
+.footer-artwork-dark {
+  display: block;
+}
+
+.footer-artwork-light {
+  display: none;
+}
+
+html[data-hero-theme='light']:has([data-portfolio-page]) .footer-artwork-dark {
+  display: none;
+}
+
+html[data-hero-theme='light']:has([data-portfolio-page]) .footer-artwork-light {
+  display: block;
 }
 
 /* ===== REDUCED MOTION ===== */

@@ -12,11 +12,28 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import SectionReveal from '@/components/animations/SectionReveal';
+import { SectionIndex } from '@/components/ui/SectionIndex';
+import MuseumEngravedFrame from '@/components/project/MuseumEngravedFrame';
 
 interface ProjectItem {
   key: string;
   slug: string;
   defaultImage: string;
+}
+
+interface ProjectMessageItem {
+  title?: string;
+  category?: string;
+  gallerySummary?: string;
+  tagline?: string;
+  period?: string;
+  image?: string;
+}
+
+interface ProjectsMessages {
+  projects?: {
+    items?: Record<string, ProjectMessageItem>;
+  };
 }
 
 const PROJECT_LIST: ProjectItem[] = [
@@ -54,7 +71,7 @@ function getCircularOffset(index: number, activeIndex: number): number {
 
 export default function Projects() {
   const t = useTranslations('projects');
-  const messages = useMessages() as any;
+  const messages = useMessages() as ProjectsMessages;
   const locale = useLocale();
   const router = useRouter();
   const prefersReducedMotion = useSyncExternalStore(
@@ -67,6 +84,7 @@ export default function Projects() {
   const [viewportW, setViewportW] = useState(1200);
   const [dragOffset, setDragOffset] = useState(0);
   const wheelLockRef = useRef(false);
+  const swipeResetTimerRef = useRef<number | null>(null);
   const pointerStateRef = useRef<{
     active: boolean;
     pointerId: number;
@@ -85,14 +103,19 @@ export default function Projects() {
     didSwipe: false,
   });
 
-  // Track viewport width for responsive 3D coverflow spacing
+  // Track viewport width for responsive 3D coverflow spacing & clean up timers
   useEffect(() => {
     const updateWidth = () => {
       setViewportW(document.documentElement.clientWidth || window.innerWidth);
     };
     updateWidth();
     window.addEventListener('resize', updateWidth, { passive: true });
-    return () => window.removeEventListener('resize', updateWidth);
+    return () => {
+      window.removeEventListener('resize', updateWidth);
+      if (swipeResetTimerRef.current !== null) {
+        window.clearTimeout(swipeResetTimerRef.current);
+      }
+    };
   }, []);
 
   const goNext = useCallback(() => {
@@ -110,6 +133,10 @@ export default function Projects() {
   // Bidirectional Pointer / Touch Swipe Handler (Smooth mobile left & right swipe)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (swipeResetTimerRef.current !== null) {
+      window.clearTimeout(swipeResetTimerRef.current);
+      swipeResetTimerRef.current = null;
+    }
     pointerStateRef.current = {
       active: true,
       pointerId: e.pointerId,
@@ -170,6 +197,12 @@ export default function Projects() {
     st.active = false;
     st.axisLocked = null;
 
+    if (st.didSwipe) {
+      swipeResetTimerRef.current = window.setTimeout(() => {
+        pointerStateRef.current.didSwipe = false;
+        swipeResetTimerRef.current = null;
+      }, 0);
+    }
   };
 
   // Horizontal trackpad two-finger swipe support
@@ -219,9 +252,7 @@ export default function Projects() {
         <SectionReveal delay={0}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 md:mb-10">
             <div>
-              <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-2">
-                {t('badge')}
-              </div>
+              <SectionIndex index="02" label={t('badge')} />
               <h2 className="text-3xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.08]">
                 {t('title')}
               </h2>
@@ -245,6 +276,9 @@ export default function Projects() {
         {/* 3D Album Coverflow Carousel */}
         <SectionReveal delay={0.12}>
           <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={t('title')}
             tabIndex={0}
             onKeyDown={handleKeyDown}
             className="relative w-full my-2 sm:my-6 flex flex-col items-center select-none"
@@ -257,7 +291,7 @@ export default function Projects() {
               onPointerCancel={finishPointerGesture}
               onWheel={handleWheel}
               style={{ perspective: 1200, touchAction: 'pan-y' }}
-              className="relative w-full max-w-[1140px] h-[255px] sm:h-[340px] md:h-[430px] lg:h-[460px] flex items-center justify-center cursor-grab active:cursor-grabbing"
+              className="relative w-full max-w-[1140px] h-[265px] sm:h-[365px] md:h-[450px] lg:h-[480px] flex items-center justify-center cursor-grab active:cursor-grabbing"
             >
               {PROJECT_LIST.map((proj, idx) => {
                 const projData = items[proj.key] || {};
@@ -315,6 +349,25 @@ export default function Projects() {
                               mass: 0.88,
                             }
                     }
+                    role="button"
+                    tabIndex={isCenter ? 0 : -1}
+                    aria-label={
+                      isCenter
+                        ? `${projData.title || proj.key} — ${t('viewProject')}`
+                        : projData.title || proj.key
+                    }
+                    aria-current={isCenter ? 'true' : undefined}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (isCenter) {
+                          router.push(`/${locale}/projects/${proj.slug}`);
+                        } else {
+                          goToIndex(idx);
+                        }
+                      }
+                    }}
                     onClick={() => {
                       if (pointerStateRef.current.didSwipe) {
                         pointerStateRef.current.didSwipe = false;
@@ -332,21 +385,21 @@ export default function Projects() {
                       willChange: 'transform, opacity',
                       pointerEvents: absRel > 2 || (isMobile && absRel > 1) ? 'none' : 'auto',
                     }}
-                    className={`project-cover-frame group/card absolute w-[min(84vw,360px)] sm:w-[500px] md:w-[620px] lg:w-[680px] aspect-[16/10] rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer ${
-                      isCenter
-                        ? 'border border-[#636363]/55 portfolio-light:shadow-paper'
-                        : 'border border-[#636363]/25'
-                    }`}
+                    className="group/card absolute w-[min(84vw,360px)] sm:w-[500px] md:w-[620px] lg:w-[680px] cursor-pointer"
                   >
-                    <img
-                      src={imgSrc}
-                      alt={projData.title || proj.key}
-                      className="w-full h-full object-cover select-none pointer-events-none bg-[#232323] portfolio-light:bg-paper-raised transition-transform duration-500 group-hover/card:scale-[1.02]"
-                      draggable={false}
-                    />
-                    {!isCenter && (
-                      <div className="absolute inset-0 bg-[#0E0E0E]/45 group-hover/card:bg-[#0E0E0E]/20 portfolio-light:hidden transition-colors duration-300" />
-                    )}
+                    <MuseumEngravedFrame variant="gallery" active={isCenter}>
+                      <div className="project-cover-viewport relative w-full aspect-[16/10] overflow-hidden bg-[#0E0E0E] portfolio-light:bg-paper-raised">
+                        <img
+                          src={imgSrc}
+                          alt={projData.title || proj.key}
+                          className="w-full h-full object-cover object-top select-none pointer-events-none bg-[#232323] portfolio-light:bg-paper-raised transition-transform duration-500 group-hover/card:scale-[1.02]"
+                          draggable={false}
+                        />
+                        {!isCenter && (
+                          <div className="absolute inset-0 bg-[#0E0E0E]/45 group-hover/card:bg-[#0E0E0E]/20 portfolio-light:hidden transition-colors duration-300" />
+                        )}
+                      </div>
+                    </MuseumEngravedFrame>
                   </motion.div>
                 );
               })}

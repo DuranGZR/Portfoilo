@@ -895,7 +895,7 @@
     "getInTouch": "İletişime Geç",
     "getInTouchDesc": "Junior AI mühendisi rolleri ve çözülecek ilginç problemler için açığım.",
     "sendMessage": "Mesaj Gönder",
-    "builtWith": "ile inşa edildi"
+    "signature": "© 2025 Duran Gezer · İzmir, Türkiye"
   },
   "aiAssistant": {
     "badge": "AI asistan",
@@ -908,10 +908,10 @@
     "status": "Çevrimiçi",
     "sampleQuestionsTitle": "Sorabileceğiniz örnek sorular:",
     "sampleQuestions": {
-      "q1": "En gurur duyduğun projeler hangileri?",
-      "q2": "Yeni teknolojileri öğrenmeye nasıl yaklaşıyorsun?",
-      "q3": "AI'ın geleceği hakkında ne düşünüyorsun?",
-      "q4": "Mühendislik sürecini anlatır mısın?"
+      "q1": "Duran’ın öne çıkan güncel projeleri neler?",
+      "q2": "AskDocs ve AliağaAI mimarisi nasıl çalışıyor?",
+      "q3": "Eğitimi, GPA’sı ve topluluk rolleri neler?",
+      "q4": "Hangi rollere açık; CV ve iletişim bilgileri neler?"
     },
     "inDevelopment": "Geliştirme Aşamasında",
     "inDevelopmentDesc": "Bilgi tabanı; projelerim, yazı örneklerim ve mühendislik yaklaşımımla hazırlanıyor",

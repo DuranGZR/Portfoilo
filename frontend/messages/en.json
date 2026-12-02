@@ -764,12 +764,12 @@
       "poweredBy": "Powered by my knowledge base"
     },
     "status": "Online",
-    "sampleQuestionsTitle": "Sample questions you'll be able to ask:",
+    "sampleQuestionsTitle": "Sample questions you can ask:",
     "sampleQuestions": {
-      "q1": "What projects are you most proud of?",
-      "q2": "How do you approach learning new technologies?",
-      "q3": "What's your take on the future of AI?",
-      "q4": "Walk me through your engineering process"
+      "q1": "What are Duran’s featured projects?",
+      "q2": "How do AskDocs and AliağaAI work?",
+      "q3": "What are his education, skills, and roles?",
+      "q4": "What roles is he open to, and where is his CV?"
     },
     "inDevelopment": "In Development",
     "inDevelopmentDesc": "Its knowledge base is being prepared from my projects, writing samples, and engineering approach",
@@ -803,7 +803,7 @@
     "getInTouch": "Get In Touch",
     "getInTouchDesc": "Open to junior AI engineer roles and interesting problems to solve.",
     "sendMessage": "Send a Message",
-    "builtWith": "Built with"
+    "signature": "© 2025 Duran Gezer · İzmir, Türkiye"
   },
   "contact": {
     "title": "Get In Touch",

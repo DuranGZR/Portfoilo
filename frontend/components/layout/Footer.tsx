@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowUpRight, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 const socialLinks = [
@@ -22,7 +22,6 @@ const quickLinks = [
 export default function Footer() {
   const t = useTranslations('footer');
   const tNav = useTranslations('navigation');
-  const currentYear = new Date().getFullYear();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('#')) {
@@ -40,7 +39,7 @@ export default function Footer() {
         <div className="relative z-10 max-w-[1100px] mx-auto px-4 md:px-6">
           
           {/* ===== MOBILE LAYOUT ===== */}
-          <div className="md:hidden py-8">
+          <div className="md:hidden pt-8 pb-3">
             {/* Brand + Social Row */}
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-display font-bold text-[#CDCDCD] portfolio-light:text-ink">
@@ -92,8 +91,8 @@ export default function Footer() {
 
             {/* Copyright */}
             <div className="text-center">
-              <p className="text-[10px] text-[#636363] portfolio-light:text-ink-muted">
-                © {currentYear} Duran Gezer • Next.js <Heart className="w-2.5 h-2.5 text-[#636363] portfolio-light:text-ink-accent inline mx-0.5" />
+              <p className="text-[10px] text-[#CDCDCD]/55 portfolio-light:text-ink-muted">
+                {t('signature')}
               </p>
             </div>
           </div>
@@ -101,7 +100,7 @@ export default function Footer() {
           {/* ===== DESKTOP LAYOUT ===== */}
           <div className="hidden md:block">
             {/* Main Footer Content */}
-            <div className="py-16 grid grid-cols-12 gap-12">
+            <div className="pt-14 lg:pt-16 pb-4 lg:pb-6 grid grid-cols-12 gap-12">
 
               {/* Brand Section */}
               <div className="col-span-5">
@@ -138,6 +137,10 @@ export default function Footer() {
                       </motion.a>
                     ))}
                   </div>
+
+                  <p className="mt-6 text-xs text-[#CDCDCD]/55 portfolio-light:text-ink-muted">
+                    {t('signature')}
+                  </p>
                 </motion.div>
               </div>
 
@@ -196,16 +199,32 @@ export default function Footer() {
                 </motion.div>
               </div>
             </div>
-
-            {/* Bottom Bar */}
-            <div className="py-6 border-t border-[#636363]/25 portfolio-light:border-paper-line flex flex-row items-center justify-between gap-4">
-              <p className="text-xs text-[#636363] portfolio-light:text-ink-muted flex items-center gap-1">
-                © {currentYear} Duran Gezer. {t('builtWith')}
-                <Heart className="w-3 h-3 text-[#636363] portfolio-light:text-ink-accent inline mx-1" />
-                Next.js
-              </p>
-            </div>
           </div>
+        </div>
+
+        {/* Full-bleed Izmir Pasaport Pier & Bay engraving spanning the footer bottom */}
+        <div
+          aria-hidden="true"
+          className="relative z-0 w-full pointer-events-none select-none overflow-hidden -mt-1 sm:-mt-2 md:-mt-6 xl:-mt-10"
+        >
+          <img
+            src="/images/footer/izmir-pasaport-dark.webp"
+            alt=""
+            width={2064}
+            height={778}
+            loading="lazy"
+            decoding="async"
+            className="footer-artwork-dark w-full h-auto"
+          />
+          <img
+            src="/images/footer/izmir-pasaport-light.webp"
+            alt=""
+            width={2064}
+            height={778}
+            loading="lazy"
+            decoding="async"
+            className="footer-artwork-light w-full h-auto"
+          />
         </div>
       </footer>
     </>

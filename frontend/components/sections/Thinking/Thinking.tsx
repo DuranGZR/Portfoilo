@@ -1,17 +1,33 @@
 "use client";
 
-import { useState, useRef } from 'react';
-import { Brain, Target, Zap, GitBranch, Users, Lightbulb, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import {
+  Brain,
+  Target,
+  Zap,
+  GitBranch,
+  Users,
+  Lightbulb,
+  ChevronLeft,
+  ChevronRight,
+  type LucideIcon,
+} from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import SectionReveal from '@/components/animations/SectionReveal';
+import { SectionIndex } from '@/components/ui/SectionIndex';
 
-const principles = [
-  { key: "firstPrinciples", icon: Brain },
-  { key: "outcome", icon: Target },
-  { key: "iterations", icon: Zap },
-  { key: "systems", icon: GitBranch },
-  { key: "debugging", icon: Users },
-  { key: "curiosity", icon: Lightbulb }
+interface PrincipleMeta {
+  key: string;
+  icon: LucideIcon;
+}
+
+const principles: PrincipleMeta[] = [
+  { key: 'firstPrinciples', icon: Brain },
+  { key: 'outcome', icon: Target },
+  { key: 'iterations', icon: Zap },
+  { key: 'systems', icon: GitBranch },
+  { key: 'debugging', icon: Users },
+  { key: 'curiosity', icon: Lightbulb },
 ];
 
 export default function Thinking() {
@@ -19,6 +35,13 @@ export default function Thinking() {
   const locale = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) cancelAnimationFrame(scrollRafRef.current);
+    };
+  }, []);
 
   const scrollToCard = (index: number) => {
     if (!carouselRef.current) return;
@@ -26,47 +49,98 @@ export default function Thinking() {
     const children = Array.from(container.children) as HTMLElement[];
     const target = children[index];
     if (target) {
-      const targetCenter = target.offsetLeft + target.offsetWidth / 2;
-      const scrollPosition = targetCenter - container.offsetWidth / 2;
       container.scrollTo({
-        left: scrollPosition,
-        behavior: 'smooth'
+        left: target.offsetLeft,
+        behavior: 'smooth',
       });
       setActiveIndex(index);
     }
   };
 
   const handleScroll = () => {
-    if (!carouselRef.current) return;
-    const container = carouselRef.current;
-    const scrollCenter = container.scrollLeft + container.offsetWidth / 2;
-    const children = Array.from(container.children) as HTMLElement[];
-    let closestIndex = 0;
-    let minDistance = Infinity;
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const container = carouselRef.current;
+      if (!container) return;
+      const scrollCenter = container.scrollLeft + container.offsetWidth / 2;
+      const children = Array.from(container.children) as HTMLElement[];
+      let closestIndex = 0;
+      let minDistance = Infinity;
 
-    children.forEach((child, idx) => {
-      const childCenter = child.offsetLeft + child.offsetWidth / 2;
-      const distance = Math.abs(scrollCenter - childCenter);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = idx;
-      }
+      children.forEach((child, idx) => {
+        const childCenter = child.offsetLeft + child.offsetWidth / 2;
+        const distance = Math.abs(scrollCenter - childCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = idx;
+        }
+      });
+
+      setActiveIndex((prev) => (prev !== closestIndex ? closestIndex : prev));
     });
+  };
 
-    if (closestIndex !== activeIndex) {
-      setActiveIndex(closestIndex);
-    }
+  const renderPrincipleContent = (
+    principle: PrincipleMeta,
+    index: number,
+    variant: 'mobile' | 'desktop'
+  ) => {
+    const Icon = principle.icon;
+
+    return (
+      <div>
+        {/* Üst Satır: Numara + Minimal İkon */}
+        <div className="flex items-center justify-between mb-4">
+          <span className="font-mono text-xs font-semibold text-[#636363] portfolio-light:text-ink-accent tracking-widest tabular-nums select-none">
+            {variant === 'mobile'
+              ? `0${index + 1} / 0${principles.length}`
+              : `0${index + 1}`}
+          </span>
+          <div
+            className={`rounded-xl border border-[#636363]/35 portfolio-light:border-paper-line flex items-center justify-center transition-all ${
+              variant === 'mobile'
+                ? 'w-8 h-8 text-[#CDCDCD] portfolio-light:text-ink-accent'
+                : 'w-9 h-9 bg-[#232323] portfolio-light:bg-paper-tint text-[#CDCDCD]/80 portfolio-light:text-ink-accent group-hover:text-[#CDCDCD] portfolio-light:group-hover:text-ink group-hover:border-[#CDCDCD]/45 portfolio-light:group-hover:border-paper-line-strong'
+            }`}
+          >
+            <Icon className="w-4 h-4" aria-hidden="true" />
+          </div>
+        </div>
+
+        {/* İlke Başlığı */}
+        <h3
+          className={`font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink mb-2.5 leading-snug ${
+            variant === 'mobile' ? 'text-lg' : 'text-lg sm:text-xl'
+          }`}
+        >
+          {t(`principles.${principle.key}.title`)}
+        </h3>
+
+        {/* İlke Açıklaması */}
+        <p
+          className={`text-[#CDCDCD]/65 portfolio-light:text-ink-muted ${
+            variant === 'mobile'
+              ? 'text-[13.5px] leading-[1.75]'
+              : 'text-[14.5px] leading-[1.75]'
+          }`}
+        >
+          {t(`principles.${principle.key}.description`)}
+        </p>
+      </div>
+    );
   };
 
   return (
-    <section id="thinking" className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-6 bg-[#0E0E0E] portfolio-light:bg-paper content-visibility-auto">
+    <section
+      id="thinking"
+      className="relative md:min-h-screen flex flex-col justify-center py-20 sm:py-24 md:py-28 lg:py-32 px-4 md:px-6 bg-[#0E0E0E] portfolio-light:bg-paper content-visibility-auto"
+    >
       <div className="relative z-10 max-w-[1100px] w-full mx-auto md:my-auto">
-        {/* Section Header (Hakkımda & Deneyim ile aynı tipografi) */}
+        {/* Section Header */}
         <SectionReveal delay={0}>
           <div className="mb-6 sm:mb-16">
-            <div className="font-mono text-xs sm:text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-1.5 sm:mb-2">
-              {t('badge')}
-            </div>
+            <SectionIndex index="05" label={t('badge')} />
             <h2 className="text-2xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.1] mb-2 sm:mb-3">
               {t('title')}
             </h2>
@@ -76,123 +150,73 @@ export default function Thinking() {
           </div>
         </SectionReveal>
 
-        {/* ========================================================
-            MOBİL GÖRÜNÜM: Swipeable Kartlar (md:hidden)
-           ======================================================== */}
+        {/* MOBİL GÖRÜNÜM: Kutusuz Tam Genişlikte Çizgisel Akış (md:hidden) */}
         <div className="md:hidden">
-          {/* Swipeable Snap Carousel */}
           <div
             ref={carouselRef}
             onScroll={handleScroll}
-            className="flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-none py-1 -mx-4 px-4"
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none py-1 items-start"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {principles.map((principle, index) => {
-              const Icon = principle.icon;
-              const isActive = activeIndex === index;
-              return (
-                <div
-                  key={principle.key}
-                  className={`snap-center shrink-0 w-[84vw] max-w-[320px] rounded-2xl p-5 border transition-all duration-300 flex flex-col justify-between ${
-                    isActive
-                      ? 'bg-[#232323] portfolio-light:bg-paper-raised border-[#636363]/55 portfolio-light:border-paper-line-strong shadow-lg portfolio-light:shadow-paper'
-                      : 'bg-[#232323]/60 portfolio-light:bg-paper-tint border-[#636363]/25 portfolio-light:border-paper-line opacity-70'
-                  }`}
-                >
-                  <div>
-                    {/* Top row: Number & Icon */}
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-xs font-semibold text-[#636363] portfolio-light:text-ink-accent tracking-widest select-none">
-                        0{index + 1} / 0{principles.length}
-                      </span>
-                      <div className="w-8 h-8 rounded-xl bg-[#0E0E0E]/60 portfolio-light:bg-paper-tint border border-[#636363]/35 portfolio-light:border-paper-line flex items-center justify-center text-[#CDCDCD] portfolio-light:text-ink-accent">
-                        <Icon className="w-4 h-4" />
-                      </div>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-base font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink mb-2 leading-snug">
-                      {t(`principles.${principle.key}.title`)}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-[13px] leading-[1.7] text-[#CDCDCD]/70 portfolio-light:text-ink-muted">
-                      {t(`principles.${principle.key}.description`)}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+            {principles.map((principle, index) => (
+              <div
+                key={principle.key}
+                className="snap-center shrink-0 w-full pt-5 pb-2 border-t border-[#CDCDCD]/45 portfolio-light:border-paper-line-strong flex flex-col justify-between"
+              >
+                {renderPrincipleContent(principle, index, 'mobile')}
+              </div>
+            ))}
           </div>
 
-          {/* Bottom Bar: Prev / Next + Dots Indicator */}
-          <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#636363]/30 portfolio-light:border-paper-line px-1">
+          {/* Bottom Bar: Prev / Next + Hairline Segment Indicator */}
+          <div className="flex items-center justify-between mt-5 pt-3 border-t border-[#636363]/30 portfolio-light:border-paper-line">
             <button
+              type="button"
               onClick={() => scrollToCard(Math.max(0, activeIndex - 1))}
               disabled={activeIndex === 0}
-              className="text-xs font-mono font-medium text-[#CDCDCD]/65 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink disabled:opacity-20 flex items-center gap-1 transition-colors px-2 py-1"
+              className="text-xs font-mono font-medium text-[#CDCDCD]/65 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink disabled:opacity-20 flex items-center gap-1 transition-colors py-1"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{locale === 'tr' ? 'Önceki' : 'Prev'}</span>
             </button>
 
-            {/* Dots */}
             <div className="flex items-center gap-1.5">
               {principles.map((_, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => scrollToCard(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeIndex === idx ? 'w-5 bg-[#CDCDCD] portfolio-light:bg-ink-accent' : 'w-1.5 bg-[#636363]/50 portfolio-light:bg-paper-line-strong'
+                  className={`h-[2px] transition-all duration-300 ${
+                    activeIndex === idx
+                      ? 'w-6 bg-[#CDCDCD] portfolio-light:bg-ink-accent'
+                      : 'w-2 bg-[#636363]/45 portfolio-light:bg-paper-line-strong'
                   }`}
-                  aria-label={`Kart 0${idx + 1}`}
+                  aria-label={`${locale === 'tr' ? 'İlke' : 'Principle'} 0${idx + 1}`}
                 />
               ))}
             </div>
 
             <button
+              type="button"
               onClick={() => scrollToCard(Math.min(principles.length - 1, activeIndex + 1))}
               disabled={activeIndex === principles.length - 1}
-              className="text-xs font-mono font-medium text-[#CDCDCD]/65 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink disabled:opacity-20 flex items-center gap-1 transition-colors px-2 py-1"
+              className="text-xs font-mono font-medium text-[#CDCDCD]/65 portfolio-light:text-ink-muted hover:text-[#CDCDCD] portfolio-light:hover:text-ink disabled:opacity-20 flex items-center gap-1 transition-colors py-1"
             >
               <span>{locale === 'tr' ? 'Sonraki' : 'Next'}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* ========================================================
-            MASAÜSTÜ GÖRÜNÜM: 6 İlke - Editoryal Numaralandırılmış Grid (Kutusuz, Çizgili, Ferah)
-           ======================================================== */}
+        {/* MASAÜSTÜ GÖRÜNÜM: 6 İlke — Editoryal Numaralandırılmış Grid (Kutusuz, Çizgili, Ferah) */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-          {principles.map((principle, index) => {
-            const Icon = principle.icon;
-            return (
-              <SectionReveal key={principle.key} delay={0.06 + index * 0.05}>
-                <div className="group relative flex flex-col pt-6 border-t border-[#636363]/30 portfolio-light:border-paper-line hover:border-[#CDCDCD]/50 portfolio-light:hover:border-paper-line-strong transition-all duration-300">
-                  {/* Üst Satır: Numara (01-06) ve Minimal İkon */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-semibold text-[#636363] portfolio-light:text-ink-accent tracking-widest select-none">
-                      0{index + 1}
-                    </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#232323] portfolio-light:bg-paper-tint border border-[#636363]/35 portfolio-light:border-paper-line flex items-center justify-center text-[#CDCDCD]/80 portfolio-light:text-ink-accent group-hover:text-[#CDCDCD] portfolio-light:group-hover:text-ink group-hover:border-[#CDCDCD]/45 portfolio-light:group-hover:border-paper-line-strong transition-all">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                  </div>
-
-                  {/* İlke Başlığı */}
-                  <h3 className="text-lg sm:text-xl font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink mb-2.5 group-hover:text-[#CDCDCD] portfolio-light:group-hover:text-ink transition-colors">
-                    {t(`principles.${principle.key}.title`)}
-                  </h3>
-
-                  {/* İlke Açıklaması */}
-                  <p className="text-[14.5px] leading-[1.75] text-[#CDCDCD]/65 portfolio-light:text-ink-muted">
-                    {t(`principles.${principle.key}.description`)}
-                  </p>
-                </div>
-              </SectionReveal>
-            );
-          })}
+          {principles.map((principle, index) => (
+            <SectionReveal key={principle.key} delay={0.06 + index * 0.05}>
+              <div className="group relative flex flex-col pt-6 border-t border-[#636363]/30 portfolio-light:border-paper-line hover:border-[#CDCDCD]/50 portfolio-light:hover:border-paper-line-strong transition-all duration-300">
+                {renderPrincipleContent(principle, index, 'desktop')}
+              </div>
+            </SectionReveal>
+          ))}
         </div>
       </div>
     </section>

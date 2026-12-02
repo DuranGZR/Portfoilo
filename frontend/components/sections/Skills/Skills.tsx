@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations, useMessages } from 'next-intl';
 import SectionReveal from '@/components/animations/SectionReveal';
+import { SectionIndex } from '@/components/ui/SectionIndex';
 import SkillVisual from './SkillVisual';
 
 interface TechItem {
@@ -176,9 +177,7 @@ export default function Skills() {
           {/* Left Column (what-i-can-do-left) */}
           <SectionReveal delay={0} direction="left">
             <div className="flex flex-col">
-              <div className="font-mono text-xs font-medium tracking-normal text-[#636363] portfolio-light:text-ink-accent normal-case mb-2 sm:mb-3">
-                {t('badge')}
-              </div>
+              <SectionIndex index="03" label={t('badge')} />
               <h2 className="text-2xl sm:text-5xl md:text-[54px] font-display font-semibold text-[#CDCDCD] portfolio-light:text-ink tracking-tight leading-[1.08] mb-3 sm:mb-4">
                 {t('title')}
               </h2>
